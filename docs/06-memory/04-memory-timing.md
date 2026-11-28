@@ -120,6 +120,8 @@ Memory is an asynchronous part with separate write-enable timing. The interface 
 | Address access | 35 ns |
 | Output-enable access | 15 ns |
 
+These are the figures of the reference device, the Everspin MR256A08B, with which the [timing budget](../../tools/timing-budget/README.md) checks every memory read and write. A device within them meets every timing limit. The budget also reports the slowest address access the timing allows, 168.7 ns, so a slower device can qualify by rerunning the budget with its figures.
+
 A 3.3 V device needs level translation, and any persistent device needs write protection while power rises and falls.
 
 ---

@@ -1,4 +1,4 @@
-"""Slice C3 (option2/plan.md phase 8), run on the packed v2 images: OPR Group 3 completes in FETCH.
+"""OPR Group 3, run on the packed v2 images: OPR Group 3 completes in FETCH.
 
 - docs/03-microarchitecture/07-opr/03-group3-execution.md §3, §4 (CLA and MQL zero AC, MQA ORs MQ;
   MQ loads from the pass unit's MQ output, which is MQ itself without MQL)

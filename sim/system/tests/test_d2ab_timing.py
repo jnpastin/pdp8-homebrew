@@ -1,4 +1,4 @@
-"""MAINDEC-8E-D2AB PRG0 instruction timing, on the reference model alone (option2/plan.md phase 0).
+"""MAINDEC-8E-D2AB PRG0 instruction timing, on the reference model alone.
 
 D2AB PRG0 routines 4 and 5 time the Teletype printer flag with ISZ/JMP delay loops calibrated to
 PDP-8/E instruction timing; the flag must set no earlier than 9 and no later than about 9.55 bit

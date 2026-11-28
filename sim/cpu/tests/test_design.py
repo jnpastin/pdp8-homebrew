@@ -1,4 +1,4 @@
-"""Control-design selection (pdp8_cpu/design.py; option2/plan.md phase 2) and the per-TS time base."""
+"""Control-design selection (pdp8_cpu/design.py) and the per-TS time base."""
 
 import os
 import unittest

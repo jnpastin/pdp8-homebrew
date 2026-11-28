@@ -35,11 +35,12 @@ Each major toolchain resides in a dedicated subdirectory under `tools/`.
 ```text
 tools/
 ├── README.md
-├── rom-generation/
+├── rom-generation/      the control ROM pipeline
 │   ├── README.md
 │   ├── common/
 │   └── ...
-└── ...
+├── timing-budget/       worst-case timing of every timing state
+└── doc-checks/          the link check and the JSON artifact comparison
 ```
 
 A toolchain may contain multiple independently executable tools.

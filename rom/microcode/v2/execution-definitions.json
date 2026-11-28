@@ -8,7 +8,7 @@
       "id": "fetch-defer:3.1",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 56
+        "line": 58
       },
       "execution_model": "major-state",
       "context": [
@@ -30,7 +30,7 @@
       "id": "fetch-defer:3.2",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 74
+        "line": 76
       },
       "execution_model": "major-state",
       "context": [
@@ -47,7 +47,7 @@
       "id": "fetch-defer:3.3",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 85
+        "line": 88
       },
       "execution_model": "major-state",
       "context": [
@@ -80,7 +80,7 @@
       "id": "fetch-defer:3.4",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 115
+        "line": 118
       },
       "execution_model": "major-state",
       "context": [
@@ -107,7 +107,7 @@
       "id": "fetch-defer:4.2",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 153
+        "line": 156
       },
       "execution_model": "major-state",
       "context": [
@@ -123,7 +123,7 @@
       "id": "fetch-defer:4.3",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 163
+        "line": 166
       },
       "execution_model": "major-state",
       "context": [
@@ -139,7 +139,7 @@
       "id": "fetch-defer:4.4",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 173
+        "line": 176
       },
       "execution_model": "major-state",
       "context": [
@@ -162,7 +162,7 @@
       "id": "fetch-defer:4.5",
       "source": {
         "path": "docs/03-microarchitecture/04-fetch-defer.md",
-        "line": 189
+        "line": 192
       },
       "execution_model": "major-state",
       "context": [

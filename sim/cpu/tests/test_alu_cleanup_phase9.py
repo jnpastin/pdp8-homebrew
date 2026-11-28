@@ -1,11 +1,9 @@
-"""Phase 9 ALU cleanup (option2/spec.md decision 13), v2: the OPR-only ALU codes are gone.
+"""ALU encodings, v2: OPR's functions are in the pass unit, so the ALU has no OPR-only codes.
 
 - MCS ALU_OP (2 bits: ADD, AND, INC, CLEAR), ALU_B_SRC (1 bit: NONE, MB); AC_SRC 5, reserved by
-  decision 13, is ZERO since review item D2
-- MCS §7.3.1 (the operations that remain)
-- CSO §7.2 (40 datapath bits in five devices since SKIP_LOAD was removed; 41 after the /DB_READ
-  and /DB_WRITE fields were removed; 43 after
-  docs review C3.7 removed PC_TO_EA_ADDR)
+  ZERO
+- MCS §7.3.1 (the ALU operations)
+- CSO §7.2 (40 datapath bits in five devices)
 """
 
 import unittest
