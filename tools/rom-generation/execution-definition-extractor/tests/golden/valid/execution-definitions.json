@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "execution-definitions",
   "extraction_stage": "documentation-extraction",
   "cases": [

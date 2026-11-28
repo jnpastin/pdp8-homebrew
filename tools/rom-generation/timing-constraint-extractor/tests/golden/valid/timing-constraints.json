@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "timing-constraints",
   "extraction_stage": "documentation-extraction",
   "sources": [

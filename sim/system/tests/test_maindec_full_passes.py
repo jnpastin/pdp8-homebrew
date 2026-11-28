@@ -31,7 +31,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from pdp8_system import maindec  # noqa: E402
 
 MODE = os.environ.get("PDP8_FULL_PASSES", "").lower()
-DESIGN = os.environ.get("PDP8_DESIGN", "v1")   # V1-ONLY: the selector's default
 
 # (name, instruction limit, what ends the pass). Limits are about 1.3 times the pass length
 # observed on the reference model (maindec.DIAGNOSTICS comments).
@@ -53,8 +52,6 @@ LONG = (
     ("d1aa", 165_000_000, "marker"),        # first "5" after 127,159,300 instructions
     ("d2ab-prg0", 60_000_000, "end halt"),  # about 32 million
 )
-# V1-ONLY: v1's state durations make D2AB PRG0's flag test fail (test_d2ab_timing.py).
-D2AB_V1_HALT = "at 2607"
 
 
 def selected():
@@ -80,12 +77,8 @@ class FullPasses(unittest.TestCase):
         with ProcessPoolExecutor(max_workers=min(len(jobs), os.cpu_count() or 1)) as pool:
             results = list(pool.map(run_one, jobs))
         for (name, limit, end), (outcome, seconds) in zip(jobs, results):
-            print(f"\n  {DESIGN} {outcome.summary()[:150]} ({seconds:.0f} s)", file=sys.stderr, end="")
+            print(f"\n  {outcome.summary()[:150]} ({seconds:.0f} s)", file=sys.stderr, end="")
             with self.subTest(program=name):
-                if name == "d2ab-prg0" and DESIGN == "v1":                       # V1-ONLY
-                    self.assertTrue(outcome.halt and outcome.halt.startswith(D2AB_V1_HALT),  # V1-ONLY
-                                    outcome.summary())                           # V1-ONLY
-                    continue                                                     # V1-ONLY
                 self.assertTrue(outcome.passed, outcome.summary())
                 if end == "marker":
                     self.assertGreaterEqual(outcome.markers, 1, outcome.summary())

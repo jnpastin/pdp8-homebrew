@@ -71,8 +71,7 @@ CONTROL_METADATA_KEYS = (
 
 SCHEMA_TYPE = "control-word-schema"
 SCHEMA_VERSION = 1
-CONTROL_DESIGN_VERSION = DESIGN.name
-SCHEMA_DESCRIPTION = "Logical symbolic control-word schema for version 1 CPU control."
+SCHEMA_DESCRIPTION = "Logical symbolic control-word schema for CPU control."
 CONTROL_WORD_ROLES = frozenset({"encoded", "derived", "external_input"})
 
 # ---------------------------------------------------------------------------
@@ -629,13 +628,6 @@ def validate_maintained(
                 "Maintained schema uses an unsupported schema_version.",
             )
         )
-    if data.get("control_design_version") != CONTROL_DESIGN_VERSION:
-        diagnostics.append(
-            make_error(
-                "INVALID_MAINTAINED_DESIGN_VERSION",
-                "Maintained schema uses a different control_design_version.",
-            )
-        )
 
     fields = data.get("fields")
 
@@ -823,7 +815,6 @@ def build_candidate(
     candidate = {
         "specification_type": SCHEMA_TYPE,
         "schema_version": SCHEMA_VERSION,
-        "control_design_version": CONTROL_DESIGN_VERSION,
         "description": SCHEMA_DESCRIPTION,
         "source": {
             "specification_type": EXTRACTOR_TYPE,

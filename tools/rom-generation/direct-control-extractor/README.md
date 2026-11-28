@@ -160,7 +160,6 @@ Each run first deletes the JSON and report from any earlier run (see the shared 
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "direct-control-definitions",
   "extraction_stage": "documentation-extraction",
   "sources": [
@@ -255,4 +254,4 @@ The implementation is one Python source file, `src/extract_direct_control.py`, o
 
 ## 10. Relationship to Later Stages
 
-The direct-control generator reads this output, validates each definition's contexts and assignments against the maintained control-input and control-word schemas and the micro-operation mapping, and writes a candidate for `rom/microcode/v1/direct-control-definitions.json`. The symbolic control-word generator then uses the maintained definitions' `applicable_context`, `direct_assignments`, and `control_supplied_values` to compose complete control words.
+The direct-control generator reads this output, validates each definition's contexts and assignments against the maintained control-input and control-word schemas and the micro-operation mapping, and writes a candidate for `rom/microcode/direct-control-definitions.json`. The symbolic control-word generator then uses the maintained definitions' `applicable_context`, `direct_assignments`, and `control_supplied_values` to compose complete control words.

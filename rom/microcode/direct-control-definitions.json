@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "direct-control-definitions",
   "generation_stage": "candidate-generation",
   "sources": [
@@ -14,10 +13,10 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 134
+        "line": 149
       },
       "applicable_context": [
-        "RUN = 1\nMS = FETCH\nTS = 4\nIR_INDIRECT = 0"
+        "RUN = 1\nMS = FETCH\nTS = 4\nIR_INDIRECT = 0\nIR_NO_EXECUTE = 0"
       ],
       "direct_assignments": [
         "MS_NEXT = EXECUTE"
@@ -32,7 +31,7 @@
       "constraints": [],
       "sources": [
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -47,7 +46,7 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 163
+        "line": 179
       },
       "applicable_context": [
         "RUN = 1\nMS = FETCH\nTS = 4\nIR_INDIRECT = 1"
@@ -65,7 +64,7 @@
       "constraints": [],
       "sources": [
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -76,14 +75,14 @@
     },
     {
       "id": "01:3.2.4",
-      "title": "3.2.4 DEFER Completion",
+      "title": "3.2.4 DEFER to EXECUTE",
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 192
+        "line": 208
       },
       "applicable_context": [
-        "RUN = 1\nMS = DEFER\nTS = 4"
+        "RUN = 1\nMS = DEFER\nTS = 4\nIR_NO_EXECUTE = 0"
       ],
       "direct_assignments": [
         "MS_NEXT = EXECUTE"
@@ -98,7 +97,7 @@
       "constraints": [],
       "sources": [
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -109,14 +108,14 @@
     },
     {
       "id": "01:3.2.5",
-      "title": "3.2.5 EXECUTE Completion With Valid Interrupt",
+      "title": "3.2.5 Instruction Completion With Valid Interrupt",
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 220
+        "line": 237
       },
       "applicable_context": [
-        "RUN = 1\nMS = EXECUTE\nTS = 4\nINTERRUPT_REQUEST_VALID = 1\nIR_IS_CAF = 0"
+        "RUN = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)\nINTERRUPT_REQUEST_VALID = 1\nIR_IS_CAF = 0"
       ],
       "direct_assignments": [
         "MS_NEXT = INTERRUPT"
@@ -129,7 +128,7 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "CAF never selects INTERRUPT: its `/INITIALIZE` clears IE and every controller request at the same TP4, and on the PDP-8/e CAF's INITIALIZE clears the interrupt logic before TP4 (sections 3.2.6 and 3.2.7)."
+        "CAF never selects INTERRUPT: its `/INITIALIZE` clears IE and every controller request at the same TP4, and on the PDP-8/E CAF asserts INITIALIZE from its TP3, which clears the interrupt enable before TP4 (PDP-8/E Maintenance Manual, volume 1, §3.41.4, p. 3-149, and §3.42.1, p. 3-152; sections 3.2.6 and 3.2.7)."
       ],
       "sources": [
         {
@@ -152,14 +151,14 @@
     },
     {
       "id": "01:3.2.6",
-      "title": "3.2.6 EXECUTE Completion With DMA Request",
+      "title": "3.2.6 Instruction Completion With DMA Request",
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 256
+        "line": 277
       },
       "applicable_context": [
-        "RUN = 1\nMS = EXECUTE\nTS = 4\nAND (\n    INTERRUPT_REQUEST_VALID = 0\n    OR IR_IS_CAF = 1\n)\n/DMA_REQ = 0"
+        "RUN = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)\nAND (\n    INTERRUPT_REQUEST_VALID = 0\n    OR IR_IS_CAF = 1\n)\n/DMA_REQ = 0"
       ],
       "direct_assignments": [
         "MS_NEXT = DMA"
@@ -173,7 +172,7 @@
       "widths": [],
       "constraints": [
         "The interrupt decision has priority over DMA entry.",
-        "`/DMA_REQ` must be established before TS4.",
+        "`/DMA_REQ` must be stable at least `T_CS` before TP4 (section 3.2.9).",
         "DMA entry must be selected through the control word.",
         "The DMA arbiter does not modify `MS_NEXT`."
       ],
@@ -198,14 +197,14 @@
     },
     {
       "id": "01:3.2.7",
-      "title": "3.2.7 EXECUTE Completion Without Interrupt or DMA",
+      "title": "3.2.7 Instruction Completion Without Interrupt or DMA",
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 298
+        "line": 323
       },
       "applicable_context": [
-        "RUN = 1\nMS = EXECUTE\nTS = 4\nAND (\n    INTERRUPT_REQUEST_VALID = 0\n    OR IR_IS_CAF = 1\n)\n/DMA_REQ = 1"
+        "RUN = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)\nAND (\n    INTERRUPT_REQUEST_VALID = 0\n    OR IR_IS_CAF = 1\n)\n/DMA_REQ = 1"
       ],
       "direct_assignments": [
         "MS_NEXT = FETCH"
@@ -239,7 +238,7 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 332
+        "line": 361
       },
       "applicable_context": [
         "RUN = 1\nMS = INTERRUPT\nTS = 4"
@@ -272,7 +271,7 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 360
+        "line": 389
       },
       "applicable_context": [
         "RUN = 1\nMS = DMA\nTS = 4\n/DMA_REQ = 0"
@@ -289,7 +288,7 @@
       "widths": [],
       "constraints": [
         "`/DMA_REQ` is the aggregate CPU-facing request.",
-        "The request value used by CPU control must settle before TP4.",
+        "The request must be stable at least `T_CS` before TP4, the TP that accepts it ([External Inputs §2](../10-control-input-definitions/04-external-inputs.md#2-timing-model)).",
         "DMA continuation must be selected through the control word.",
         "External DMA ownership must not modify `MS_NEXT`."
       ],
@@ -314,7 +313,7 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 397
+        "line": 426
       },
       "applicable_context": [
         "RUN = 1\nMS = DMA\nTS = 4\n/DMA_REQ = 1"
@@ -355,7 +354,7 @@
       "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 433
+        "line": 462
       },
       "applicable_context": [
         "RUN = 1\nTS = 4"
@@ -373,7 +372,7 @@
       "constraints": [
         "Every major-state transition while running loads `MS` at TP4.",
         "This includes the TP4 at which the processor halts, so the halted `MS` is the state in which execution resumes.",
-        "While halted, `MS` is held except when START loads it."
+        "While halted, `MS` is held except when START, EXAMINE, or DEPOSIT loads it with FETCH (sections 3.2.12 and 3.3.3)."
       ],
       "sources": [
         {
@@ -391,15 +390,52 @@
       "derived_values": []
     },
     {
-      "id": "01:3.3.2",
-      "title": "3.3.2 Continued Running",
-      "group": "3.3 Run-State Sequencing",
+      "id": "01:3.2.12",
+      "title": "3.2.12 Examine and Deposit Return to FETCH",
+      "group": "3.2 Next Major State",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
         "line": 496
       },
       "applicable_context": [
-        "RUN = 1\nNOT (\n    HLT_REQ = 1\n    AND MS = EXECUTE\n    AND TS = 4\n)\nNOT (\n    FP_SINGLE_INSTRUCTION = 1\n    AND MS = EXECUTE\n    AND TS = 4\n)\nNOT (\n    FP_SINGLE_STEP = 1\n    AND TS = 4\n)"
+        "RUN = 0\n(FP_EXAMINE = 1 OR FP_DEPOSIT = 1)"
+      ],
+      "direct_assignments": [
+        "MS_NEXT = FETCH\nMS_LOAD = 1"
+      ],
+      "control_supplied_values": [],
+      "micro_operation_assignments": [],
+      "state_commits": [
+        "MS <- FETCH at TP_FP"
+      ],
+      "value_relationships": [],
+      "widths": [],
+      "constraints": [],
+      "sources": [
+        {
+          "label": "Console Execution",
+          "target": "../../03-microarchitecture/09-console-execution.md#3-console-operation-execution-model"
+        },
+        {
+          "label": "External Inputs",
+          "target": "../10-control-input-definitions/04-external-inputs.md"
+        }
+      ],
+      "drive_states": [],
+      "external_ownership": [],
+      "memory_behavior": [],
+      "derived_values": []
+    },
+    {
+      "id": "01:3.3.2",
+      "title": "3.3.2 Continued Running",
+      "group": "3.3 Run-State Sequencing",
+      "source": {
+        "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
+        "line": 558
+      },
+      "applicable_context": [
+        "RUN = 1\nNOT (\n    HLT_REQ = 1\n    AND (\n        TS = 4\n        AND (\n            MS = EXECUTE\n            OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n            OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n        )\n    )\n)\nNOT (\n    FP_SINGLE_INSTRUCTION = 1\n    AND (\n        TS = 4\n        AND (\n            MS = EXECUTE\n            OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n            OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n        )\n    )\n)\nNOT (\n    FP_SINGLE_STEP = 1\n    AND TS = 4\n)"
       ],
       "direct_assignments": [
         "RUN_NEXT = 1"
@@ -435,7 +471,7 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 550
+        "line": 624
       },
       "applicable_context": [
         "RUN = 0\nFP_START = 1"
@@ -446,7 +482,7 @@
       "control_supplied_values": [],
       "micro_operation_assignments": [],
       "state_commits": [
-        "RUN <- 1 at TPC\nMS  <- FETCH at TPC"
+        "RUN <- 1 at TP_FP\nMS  <- FETCH at TP_FP"
       ],
       "value_relationships": [],
       "widths": [],
@@ -472,7 +508,7 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 585
+        "line": 659
       },
       "applicable_context": [
         "RUN = 0\nFP_CONTINUE = 1\nFP_START = 0"
@@ -483,7 +519,7 @@
       "control_supplied_values": [],
       "micro_operation_assignments": [],
       "state_commits": [
-        "RUN <- 1 at TPC"
+        "RUN <- 1 at TP_FP"
       ],
       "value_relationships": [],
       "widths": [],
@@ -509,10 +545,10 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 631
+        "line": 705
       },
       "applicable_context": [
-        "RUN = 1\nHLT_REQ = 1\nMS = EXECUTE\nTS = 4"
+        "RUN = 1\nHLT_REQ = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)"
       ],
       "direct_assignments": [
         "RUN_NEXT     = 0\nHLT_REQ_NEXT = 0"
@@ -552,10 +588,10 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 671
+        "line": 749
       },
       "applicable_context": [
-        "RUN = 1\nFP_SINGLE_INSTRUCTION = 1\nMS = EXECUTE\nTS = 4"
+        "RUN = 1\nFP_SINGLE_INSTRUCTION = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)"
       ],
       "direct_assignments": [
         "RUN_NEXT = 0"
@@ -596,7 +632,7 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 724
+        "line": 816
       },
       "applicable_context": [
         "RUN = 1\nFP_SINGLE_STEP = 1\nTS = 4"
@@ -641,7 +677,7 @@
       "group": "3.3 Run-State Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 802
+        "line": 895
       },
       "applicable_context": [
         "RUN = 0\nFP_START = 0\nFP_CONTINUE = 0"
@@ -652,7 +688,7 @@
       "control_supplied_values": [],
       "micro_operation_assignments": [],
       "state_commits": [
-        "RUN <- 0 at TPC"
+        "RUN <- 0 at TP_FP"
       ],
       "value_relationships": [],
       "widths": [],
@@ -682,10 +718,10 @@
       "group": "3.4 Halt-Request Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 867
+        "line": 960
       },
       "applicable_context": [
-        "HLT_REQ = 0\nNOT (\n    RUN = 1\n    AND (\n        IR_OPR_HLT = 1\n        OR FP_STOP = 1\n    )\n)"
+        "HLT_REQ = 0\nNOT (RUN = 1 AND MS = FETCH AND TS = 3 AND IR_OPR_HLT = 1)\nNOT (\n    RUN = 1\n    AND FP_STOP = 1\n    AND NOT (\n        TS = 4\n        AND (\n            MS = EXECUTE\n            OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n            OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n        )\n    )\n)"
       ],
       "direct_assignments": [
         "HLT_REQ_NEXT = 0"
@@ -699,7 +735,7 @@
       "widths": [],
       "constraints": [
         "Preservation of the clear state is explicit.",
-        "While running, the clear state is preserved only when neither a HLT instruction nor STOP is present.",
+        "While running, the clear state is preserved everywhere except the two capture contexts: a HLT at FETCH TS3 (section 3.4.4), and STOP at any TP other than an instruction-completion TP4 (section 3.4.3). A HLT in IR at any other TS, and STOP at instruction completion, therefore preserve it explicitly.",
         "While halted, the clear state is preserved at every console TP; STOP and HLT requests are not captured while halted."
       ],
       "sources": [],
@@ -714,10 +750,10 @@
       "group": "3.4 Halt-Request Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 902
+        "line": 1001
       },
       "applicable_context": [
-        "RUN = 1\nFP_STOP = 1\nNOT (\n    MS = EXECUTE\n    AND TS = 4\n)"
+        "RUN = 1\nFP_STOP = 1\nNOT (\n    TS = 4\n    AND (\n        MS = EXECUTE\n        OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n        OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n    )\n)"
       ],
       "direct_assignments": [
         "HLT_REQ_NEXT = 1"
@@ -757,10 +793,10 @@
       "group": "3.4 Halt-Request Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 944
+        "line": 1047
       },
       "applicable_context": [
-        "MS = EXECUTE\nTS = 3\nIR_OPR_HLT = 1"
+        "MS = FETCH\nTS = 3\nIR_OPR_HLT = 1"
       ],
       "direct_assignments": [
         "HLT_REQ_NEXT = 1"
@@ -773,7 +809,7 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "The request committed at TP3 is available as `HLT_REQ = 1` to the subsequent EXECUTE TP4 control decision.",
+        "The request committed at TP3 is available as `HLT_REQ = 1` to the subsequent FETCH TP4 instruction-completion decision, where it is consumed by [Pending-Halt Consumption](#346-pending-halt-consumption).",
         "This definition covers only capture of the HLT request.",
         "The subsequent run-state transition and request consumption are defined separately by [Pending-Halt Consumption](#346-pending-halt-consumption).",
         "Request capture is independent of whether normal running, Single Instruction mode, or Single Step mode is active."
@@ -803,10 +839,10 @@
       "group": "3.4 Halt-Request Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 981
+        "line": 1084
       },
       "applicable_context": [
-        "HLT_REQ = 1\nNOT (\n    RUN = 1\n    AND MS = EXECUTE\n    AND TS = 4\n)"
+        "HLT_REQ = 1\nNOT (\n    RUN = 1\n    AND (\n        TS = 4\n        AND (\n            MS = EXECUTE\n            OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n            OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n        )\n    )\n)"
       ],
       "direct_assignments": [
         "HLT_REQ_NEXT = 1"
@@ -846,10 +882,10 @@
       "group": "3.4 Halt-Request Sequencing",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1021
+        "line": 1130
       },
       "applicable_context": [
-        "RUN = 1\nHLT_REQ = 1\nMS = EXECUTE\nTS = 4"
+        "RUN = 1\nHLT_REQ = 1\nTS = 4\nAND (\n    MS = EXECUTE\n    OR (MS = FETCH AND IR_NO_EXECUTE = 1 AND IR_INDIRECT = 0)\n    OR (MS = DEFER AND IR_NO_EXECUTE = 1)\n)"
       ],
       "direct_assignments": [
         "RUN_NEXT     = 0\nHLT_REQ_NEXT = 0"
@@ -865,7 +901,7 @@
         "The halt request is cleared only when consumed.",
         "Consumption and transition to the halted state commit at the same TP.",
         "Consumption applies regardless of whether another run-state halt condition also applies at that boundary.",
-        "Single Instruction completion and EXECUTE Single Step completion do not prevent consumption of an existing pending halt request.",
+        "Single Instruction completion and Single Step completion at an instruction's completion do not prevent consumption of an existing pending halt request.",
         "A `HLT_REQ_NEXT = 1` value committed at the current TP is not available as `HLT_REQ = 1` for another decision at that same TP."
       ],
       "sources": [
@@ -885,42 +921,11 @@
     },
     {
       "id": "01:4.2.1",
-      "title": "4.2.1 Instruction Fetch",
+      "title": "4.2.1 Console Examine",
       "group": "4.2 Program-Counter Address Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1156
-      },
-      "applicable_context": [
-        "MS = FETCH\nTS = 2"
-      ],
-      "direct_assignments": [
-        "AB_SRC = PC"
-      ],
-      "control_supplied_values": [],
-      "micro_operation_assignments": [],
-      "state_commits": [],
-      "value_relationships": [],
-      "widths": [],
-      "constraints": [],
-      "sources": [
-        {
-          "label": "Fetch & Defer",
-          "target": "../../03-microarchitecture/04-fetch-defer.md"
-        }
-      ],
-      "drive_states": [],
-      "external_ownership": [],
-      "memory_behavior": [],
-      "derived_values": []
-    },
-    {
-      "id": "01:4.2.2",
-      "title": "4.2.2 Console Examine",
-      "group": "4.2 Program-Counter Address Context",
-      "source": {
-        "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1175
+        "line": 1269
       },
       "applicable_context": [
         "RUN = 0\nFP_EXAMINE = 1"
@@ -946,12 +951,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.2.3",
-      "title": "4.2.3 Console Deposit",
+      "id": "01:4.2.2",
+      "title": "4.2.2 Console Deposit",
       "group": "4.2 Program-Counter Address Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1194
+        "line": 1288
       },
       "applicable_context": [
         "RUN = 0\nFP_DEPOSIT = 1"
@@ -981,11 +986,42 @@
     },
     {
       "id": "01:4.3.1",
-      "title": "4.3.1 DEFER Pointer Read",
+      "title": "4.3.1 Instruction Fetch",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1222
+        "line": 1316
+      },
+      "applicable_context": [
+        "MS = FETCH\nTS = 2"
+      ],
+      "direct_assignments": [
+        "AB_SRC = MA"
+      ],
+      "control_supplied_values": [],
+      "micro_operation_assignments": [],
+      "state_commits": [],
+      "value_relationships": [],
+      "widths": [],
+      "constraints": [],
+      "sources": [
+        {
+          "label": "FETCH and DEFER Execution",
+          "target": "../../03-microarchitecture/04-fetch-defer.md"
+        }
+      ],
+      "drive_states": [],
+      "external_ownership": [],
+      "memory_behavior": [],
+      "derived_values": []
+    },
+    {
+      "id": "01:4.3.2",
+      "title": "4.3.2 DEFER Pointer Read",
+      "group": "4.3 Memory-Address Register Context",
+      "source": {
+        "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
+        "line": 1337
       },
       "applicable_context": [
         "RUN = 1\nMS = DEFER\nTS = 2"
@@ -1006,12 +1042,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.2",
-      "title": "4.3.2 DEFER Auto-Index Writeback",
+      "id": "01:4.3.3",
+      "title": "4.3.3 DEFER Auto-Index Write-Back",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1238
+        "line": 1353
       },
       "applicable_context": [
         "RUN = 1\nMS = DEFER\nTS = 4\nAUTO_INDEX_REQUIRED = 1"
@@ -1032,12 +1068,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.3",
-      "title": "4.3.3 MRI Memory Read",
+      "id": "01:4.3.4",
+      "title": "4.3.4 MRI Memory Read",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1255
+        "line": 1370
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 2\nIR_IS_MRI = 1\nIR_MRI_OPCODE = 000",
@@ -1060,12 +1096,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.4",
-      "title": "4.3.4 ISZ Writeback",
+      "id": "01:4.3.5",
+      "title": "4.3.5 ISZ Write-Back",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1293
+        "line": 1408
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 4\nIR_IS_MRI = 1\nIR_MRI_OPCODE = 010"
@@ -1086,12 +1122,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.5",
-      "title": "4.3.5 DCA Write",
+      "id": "01:4.3.6",
+      "title": "4.3.6 DCA Write",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1311
+        "line": 1426
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 3\nIR_IS_MRI = 1\nIR_MRI_OPCODE = 011"
@@ -1112,12 +1148,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.6",
-      "title": "4.3.6 JMS Write",
+      "id": "01:4.3.7",
+      "title": "4.3.7 JMS Write",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1329
+        "line": 1444
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 3\nIR_IS_MRI = 1\nIR_MRI_OPCODE = 100"
@@ -1138,12 +1174,12 @@
       "derived_values": []
     },
     {
-      "id": "01:4.3.7",
-      "title": "4.3.7 Interrupt Return-Address Write",
+      "id": "01:4.3.8",
+      "title": "4.3.8 Interrupt Return-Address Write",
       "group": "4.3 Memory-Address Register Context",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1347
+        "line": 1462
       },
       "applicable_context": [
         "RUN = 1\nMS = INTERRUPT\nTS = 3"
@@ -1162,7 +1198,7 @@
       ],
       "sources": [
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         },
         {
@@ -1185,7 +1221,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1407
+        "line": 1522
       },
       "applicable_context": [
         "MS = FETCH\nTS = 2"
@@ -1201,7 +1237,7 @@
       "constraints": [],
       "sources": [
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -1216,7 +1252,7 @@
       "group": "4.5.2 Direct MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1451
+        "line": 1566
       },
       "applicable_context": [
         "MS = EXECUTE\nTS = 2\nIR_IS_MRI = 1\nIR_INDIRECT = 0\nAND (\n    IR_MRI_OPCODE = 000\n    OR IR_MRI_OPCODE = 001\n    OR IR_MRI_OPCODE = 010\n)"
@@ -1238,11 +1274,11 @@
     },
     {
       "id": "01:4.5.2.2",
-      "title": "4.5.2.2 Direct ISZ Writeback",
+      "title": "4.5.2.2 Direct ISZ Write-Back",
       "group": "4.5.2 Direct MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1473
+        "line": 1588
       },
       "applicable_context": [
         "MS = EXECUTE\nTS = 4\nIR_IS_MRI = 1\nIR_INDIRECT = 0\nIR_MRI_OPCODE = 010"
@@ -1268,7 +1304,7 @@
       "group": "4.5.2 Direct MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1491
+        "line": 1606
       },
       "applicable_context": [
         "MS = EXECUTE\nTS = 3\nIR_IS_MRI = 1\nIR_INDIRECT = 0\nAND (\n    IR_MRI_OPCODE = 011\n    OR IR_MRI_OPCODE = 100\n)"
@@ -1294,7 +1330,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1516
+        "line": 1631
       },
       "applicable_context": [
         "MS = DEFER\nTS = 2\nIR_IS_MRI = 1"
@@ -1317,7 +1353,7 @@
           "target": "../../02-isa/05-addressing-model.md"
         },
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -1328,11 +1364,11 @@
     },
     {
       "id": "01:4.5.4",
-      "title": "4.5.4 Indirect Autoindex Writeback",
+      "title": "4.5.4 Indirect Auto-Index Write-Back",
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1546
+        "line": 1661
       },
       "applicable_context": [
         "MS = DEFER\nTS = 4\nAUTO_INDEX_REQUIRED = 1"
@@ -1346,8 +1382,8 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "Pointer read and autoindex writeback use the same field.",
-        "Autoindex processing does not change the pointer-location field from `IF` to `DF`."
+        "Pointer read and auto-index write-back use the same field.",
+        "Auto-index processing does not change the pointer-location field from `IF` to `DF`."
       ],
       "sources": [
         {
@@ -1355,7 +1391,7 @@
           "target": "../../02-isa/05-addressing-model.md"
         },
         {
-          "label": "Fetch & Defer",
+          "label": "FETCH and DEFER Execution",
           "target": "../../03-microarchitecture/04-fetch-defer.md"
         }
       ],
@@ -1367,10 +1403,10 @@
     {
       "id": "01:4.5.5.1",
       "title": "4.5.5.1 Indirect MRI Read",
-      "group": "4.5 Memory Field Selection Rules",
+      "group": "4.5.5 Final Indirect MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1599
+        "line": 1714
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 2\nIR_IS_MRI = 1\nIR_INDIRECT = 1\nAND (\n    IR_MRI_OPCODE = 000\n    OR IR_MRI_OPCODE = 001\n    OR IR_MRI_OPCODE = 010\n)"
@@ -1392,11 +1428,11 @@
     },
     {
       "id": "01:4.5.5.2",
-      "title": "4.5.5.2 Indirect ISZ Writeback",
-      "group": "4.5 Memory Field Selection Rules",
+      "title": "4.5.5.2 Indirect ISZ Write-Back",
+      "group": "4.5.5 Final Indirect MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1622
+        "line": 1737
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 4\nIR_IS_MRI = 1\nIR_INDIRECT = 1\nIR_MRI_OPCODE = 010"
@@ -1419,10 +1455,10 @@
     {
       "id": "01:4.5.5.3",
       "title": "4.5.5.3 Indirect DCA Write",
-      "group": "4.5 Memory Field Selection Rules",
+      "group": "4.5.5 Final Indirect MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1641
+        "line": 1756
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 3\nIR_IS_MRI = 1\nIR_INDIRECT = 1\nIR_MRI_OPCODE = 011"
@@ -1445,10 +1481,10 @@
     {
       "id": "01:4.5.5.4",
       "title": "4.5.5.4 Indirect JMS Write",
-      "group": "4.5 Memory Field Selection Rules",
+      "group": "4.5.5 Final Indirect MRI Access",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1660
+        "line": 1775
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nTS = 3\nIR_IS_MRI = 1\nIR_INDIRECT = 1\nIR_MRI_OPCODE = 100"
@@ -1474,7 +1510,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1683
+        "line": 1798
       },
       "applicable_context": [
         "RUN = 1\nMS = INTERRUPT\nTS = 3"
@@ -1505,7 +1541,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1707
+        "line": 1822
       },
       "applicable_context": [
         "RUN = 0\nFP_EXAMINE = 1"
@@ -1536,7 +1572,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1730
+        "line": 1845
       },
       "applicable_context": [
         "RUN = 0\nFP_DEPOSIT = 1"
@@ -1567,7 +1603,7 @@
       "group": "4.5 Memory Field Selection Rules",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1753
+        "line": 1868
       },
       "applicable_context": [
         "MS = DMA"
@@ -1602,7 +1638,7 @@
       "group": "5.5 Pending External-IOT Transfer Value",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1887
+        "line": 1998
       },
       "applicable_context": [
         "IR_IS_EXTERNAL_IOT = 1\nMS = EXECUTE\nIO_READ_REQ = 1"
@@ -1648,7 +1684,7 @@
       "group": "5.5 Pending External-IOT Transfer Value",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1916
+        "line": 2027
       },
       "applicable_context": [
         "IR_IS_EXTERNAL_IOT = 1\nMS = EXECUTE\nIO_WRITE_REQ = 1"
@@ -1694,7 +1730,7 @@
       "group": "5.5 Pending External-IOT Transfer Value",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1945
+        "line": 2056
       },
       "applicable_context": [
         "(\n    IOT_READ_PENDING = 1\n    OR IOT_WRITE_PENDING = 1\n)\nIR_IS_EXTERNAL_IOT = 1\nMS = EXECUTE\nIO_READ_REQ = 0\nIO_WRITE_REQ = 0"
@@ -1740,7 +1776,7 @@
       "group": "5.5 Pending External-IOT Transfer Value",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 1982
+        "line": 2093
       },
       "applicable_context": [
         "(\n    IOT_READ_PENDING = 1\n    OR IOT_WRITE_PENDING = 1\n)\nIR_IS_EXTERNAL_IOT = 1\nMS = EXECUTE\nIO_READ_REQ = 1"
@@ -1787,7 +1823,7 @@
       "group": "5.5 Pending External-IOT Transfer Value",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md",
-        "line": 2019
+        "line": 2130
       },
       "applicable_context": [
         "(\n    IOT_READ_PENDING = 1\n    OR IOT_WRITE_PENDING = 1\n)\nIR_IS_EXTERNAL_IOT = 1\nMS = EXECUTE\nIO_WRITE_REQ = 1"
@@ -2129,9 +2165,8 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "Memory is the sole `MDB` producer.",
-        "The selected controller must not drive `MDB`.",
-        "The controller captures `MDB` at TP2.",
+        "For a read, memory is the sole `MDB` producer, the selected controller must not drive `MDB`, and the controller captures `MDB` at TP2.",
+        "For a write, the selected controller is the sole `MDB` producer, and memory stores `MDB` during `/WR_PULSE` at TP2.",
         "No CPU control assignment may replace the controller-supplied address, field, or direction."
       ],
       "sources": [
@@ -2155,10 +2190,10 @@
       "group": "6 System Data Bus Ownership",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 543
+        "line": 552
       },
       "applicable_context": [
-        "DB_WRITE_FROM_AC is not selected"
+        "IOT_WRITE_PENDING = 0"
       ],
       "direct_assignments": [],
       "control_supplied_values": [],
@@ -2199,16 +2234,14 @@
       "group": "6 System Data Bus Ownership",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 572
+        "line": 581
       },
       "applicable_context": [
-        "DB_WRITE_FROM_AC is selected"
+        "IOT_WRITE_PENDING = 1"
       ],
       "direct_assignments": [],
       "control_supplied_values": [],
-      "micro_operation_assignments": [
-        "/DB_READ  = 1\n/DB_WRITE = 0"
-      ],
+      "micro_operation_assignments": [],
       "state_commits": [],
       "value_relationships": [],
       "widths": [],
@@ -2216,8 +2249,7 @@
         "`/DB_READ` and `/DB_WRITE` must not both be asserted.",
         "The CPU is the sole `DB` driver.",
         "External controllers must not drive `DB`.",
-        "`/DB_WRITE` must be paired with `DB_WRITE_FROM_AC`.",
-        "The `/DB_WRITE` assignment and AC-to-DB datapath selection remain owned by the `DB_WRITE_FROM_AC` micro-operation mapping rather than a separate direct-control result."
+        "`/DB_WRITE` and the CPU DB driver are decoded from `IOT_TRANSFER = WRITE` within `DB_VALID`; neither is a control-word field or a direct-control assignment."
       ],
       "sources": [
         {
@@ -2234,7 +2266,9 @@
       ],
       "external_ownership": [],
       "memory_behavior": [],
-      "derived_values": []
+      "derived_values": [
+        "/DB_READ  = 1\n/DB_WRITE = 0"
+      ]
     },
     {
       "id": "02:6.3",
@@ -2242,16 +2276,14 @@
       "group": "6 System Data Bus Ownership",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 608
+        "line": 616
       },
       "applicable_context": [
         "DB_READ_TO_AC is selected"
       ],
       "direct_assignments": [],
       "control_supplied_values": [],
-      "micro_operation_assignments": [
-        "/DB_READ  = 0\n/DB_WRITE = 1"
-      ],
+      "micro_operation_assignments": [],
       "state_commits": [],
       "value_relationships": [],
       "widths": [],
@@ -2260,7 +2292,7 @@
         "`/DB_READ` must be paired with `DB_READ_TO_AC`.",
         "The CPU must not drive `DB`.",
         "At most one selected external controller may drive `DB`.",
-        "The `/DB_READ` assignment and DB-to-AC datapath selection remain owned by the `DB_READ_TO_AC` micro-operation mapping rather than a separate direct-control result."
+        "`/DB_READ` is decoded from `IOT_TRANSFER = READ` within `DB_VALID`; it is not a control-word field. The DB-to-AC datapath selection remains owned by the `DB_READ_TO_AC` micro-operation mapping."
       ],
       "sources": [
         {
@@ -2279,7 +2311,9 @@
         "the selected controller may drive DB"
       ],
       "memory_behavior": [],
-      "derived_values": []
+      "derived_values": [
+        "/DB_READ  = 0\n/DB_WRITE = 1"
+      ]
     },
     {
       "id": "02:7.2",
@@ -2287,7 +2321,7 @@
       "group": "7 External-IOT Qualification",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 671
+        "line": 679
       },
       "applicable_context": [
         "RUN = 1\nMS = EXECUTE\nIR_IS_EXTERNAL_IOT = 1"
@@ -2302,7 +2336,7 @@
         "`IOT_ACTIVE`, `IOA`, and `IOP` are derived outputs rather than direct-control assignments.",
         "Only the address-matched controller may respond.",
         "Controller response inputs are valid only while `IOT_ACTIVE = 1`.",
-        "`IOT_ACTIVE` does not itself determine whether a read, write, skip, clear-AC, or wait response is accepted.",
+        "`IOT_ACTIVE` does not itself determine whether a read, write, skip, or clear-AC response is accepted.",
         "DB ownership remains governed by `/DB_READ`, `/DB_WRITE`, and the accepted transfer state."
       ],
       "sources": [
@@ -2332,7 +2366,7 @@
       "group": "7 External-IOT Qualification",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 705
+        "line": 713
       },
       "applicable_context": [
         "NOT (\n    RUN = 1\n    AND MS = EXECUTE\n    AND IR_IS_EXTERNAL_IOT = 1\n)"
@@ -2371,7 +2405,7 @@
       "group": "8 System Initialization",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 762
+        "line": 770
       },
       "applicable_context": [
         "MS = EXECUTE\nTS = 4\nIR_IS_CAF = 1"
@@ -2418,7 +2452,7 @@
       "group": "8 System Initialization",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 800
+        "line": 808
       },
       "applicable_context": [
         "RUN = 0\nFP_CLEAR = 1"
@@ -2432,7 +2466,7 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "`/INITIALIZE` is asserted for the console transaction and its effects commit at TPC.",
+        "`/INITIALIZE` is asserted for the console transaction and its effects commit at TP_FP.",
         "The associated CPU-state changes remain represented by their selected micro-operations and sequencing results.",
         "`/INITIALIZE` does not replace those internal state assignments.",
         "Controller initialization behavior remains defined by each controller contract."
@@ -2460,14 +2494,59 @@
     },
     {
       "id": "02:8.4",
-      "title": "8.4 Inactive Initialization Output",
+      "title": "8.4 Front-Panel Start Initialization",
       "group": "8 System Initialization",
       "source": {
         "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
-        "line": 836
+        "line": 844
       },
       "applicable_context": [
-        "NOT (\n    MS = EXECUTE\n    AND TS = 4\n    AND IR_IS_CAF = 1\n)\nNOT (\n    RUN = 0\n    AND FP_CLEAR = 1\n)"
+        "RUN = 0\nFP_START = 1"
+      ],
+      "direct_assignments": [
+        "/INITIALIZE = 0"
+      ],
+      "control_supplied_values": [],
+      "micro_operation_assignments": [],
+      "state_commits": [],
+      "value_relationships": [],
+      "widths": [],
+      "constraints": [
+        "START is CLEAR then CONTINUE in one key. `/INITIALIZE` is asserted for the console transaction and its effects commit at TP_FP, the TP at which `RUN` also becomes 1 ([Sequencing and Internal Direct Control §3.3.3](./01-sequencing-and-internal-control.md#333-start)).",
+        "The associated CPU-state changes remain represented by their selected micro-operations and sequencing results.",
+        "Controller initialization behavior remains defined by each controller contract."
+      ],
+      "sources": [
+        {
+          "label": "Console Execution",
+          "target": "../../03-microarchitecture/09-console-execution.md#10-start-operation"
+        },
+        {
+          "label": "External Inputs",
+          "target": "../10-control-input-definitions/04-external-inputs.md#fp_start"
+        },
+        {
+          "label": "Architectural Control Signals",
+          "target": "../20-control-output-definitions/02-architectural-control-signals.md#49-system-initialization-initialize"
+        }
+      ],
+      "drive_states": [
+        "CPU /INITIALIZE driver = DRIVE_LOW"
+      ],
+      "external_ownership": [],
+      "memory_behavior": [],
+      "derived_values": []
+    },
+    {
+      "id": "02:8.5",
+      "title": "8.5 Inactive Initialization Output",
+      "group": "8 System Initialization",
+      "source": {
+        "path": "docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md",
+        "line": 879
+      },
+      "applicable_context": [
+        "NOT (\n    MS = EXECUTE\n    AND TS = 4\n    AND IR_IS_CAF = 1\n)\nNOT (\n    RUN = 0\n    AND FP_CLEAR = 1\n)\nNOT (\n    RUN = 0\n    AND FP_START = 1\n)"
       ],
       "direct_assignments": [
         "/INITIALIZE = 1"
@@ -2478,7 +2557,7 @@
       "value_relationships": [],
       "widths": [],
       "constraints": [
-        "`/INITIALIZE` must not be asserted outside the TS or console transaction defined in sections 8.2 and 8.3."
+        "`/INITIALIZE` must not be asserted outside the TS or console transaction defined in sections 8.2 to 8.4."
       ],
       "sources": [
         {

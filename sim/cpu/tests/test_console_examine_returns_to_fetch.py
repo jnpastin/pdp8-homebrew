@@ -1,4 +1,4 @@
-"""CONTINUE after EXAMINE or DEPOSIT starts a FETCH, on the packed v2 images (review item C11).
+"""CONTINUE after EXAMINE or DEPOSIT starts a FETCH, on the packed images (review item C11).
 
 - docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md §3.2.12
 - docs/03-microarchitecture/09-console-execution.md §3
@@ -22,7 +22,7 @@ _STORE = None
 def store():
     global _STORE
     if _STORE is None:
-        _STORE = ControlStore.load(design=D.select("v2"))
+        _STORE = ControlStore.load(design=D.DESIGN)
     return _STORE
 
 

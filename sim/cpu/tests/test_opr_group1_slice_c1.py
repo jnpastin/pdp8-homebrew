@@ -1,4 +1,4 @@
-"""OPR Group 1, run on the packed v2 images: OPR Group 1 completes in FETCH
+"""OPR Group 1, run on the packed images: OPR Group 1 completes in FETCH
 through the OPR pass unit.
 
 - docs/03-microarchitecture/07-opr/01-group1-execution.md §3, §4 (the pass and its stages)
@@ -80,8 +80,8 @@ class Targeted(unittest.TestCase):
         self.check(0o7201, 0o5555, 1, 0o0001, 1)
 
     def test_group1_costs_one_fetch(self):
-        d = D.select("v2")
-        self.assertEqual(D.major_states(d, 0o7041), ("FETCH",))
+        d = D.DESIGN
+        self.assertEqual(D.major_states(0o7041), ("FETCH",))
         cpu = machine({0o200: 0o7041, 0o201: HLT})
         while True:
             r = cpu.step_ts()

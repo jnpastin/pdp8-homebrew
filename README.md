@@ -40,12 +40,13 @@ Defined:
 - Buses and signals, memory, I/O and DMA interfaces, interrupts and skip, and timing (`docs/05` to `docs/09`)
 
 Implemented:
-- ROM-generation toolchain: extracts the control specifications from the documentation, generates and validates symbolic control words, and packs them into verified logical control-store images (`tools/rom-generation`, `rom/microcode/v1`)
+- ROM-generation toolchain: extracts the control specifications from the documentation, generates and validates symbolic control words, and packs them into verified logical control-store images (`tools/rom-generation`, `rom/microcode`)
+- Simulation of the packed control store, in lock-step with an instruction-level reference model, running the DEC MAINDEC-8E diagnostics (`sim/`)
+- Timing budget of every timing state (`tools/timing-budget`)
 
 Not yet started:
-- Simulation against the packed control store (`sim/`)
 - Physical ROM image format
-- Front panel, backplane and physical design, verification plan, and implementation plan (`docs/10` to `docs/13`)
+- Front panel, backplane and physical design, verification plan, and implementation plan
 - Hardware design (`hardware/`)
 
 ---

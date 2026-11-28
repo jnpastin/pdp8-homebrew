@@ -45,7 +45,7 @@ python -I tools/doc-checks/src/json_content_diff.py OLD.json NEW.json [LIMIT]
 - **Output:** `N differences`, then up to LIMIT lines (default 60), each `+` (added), `-` (removed), or `~` (changed) with its JSON path.
 - **Exit status:** 0 when the files agree, 1 when they differ, 2 on a usage error.
 
-Typical use, when a pipeline stage reports a material change: copy `rom/microcode/v2` aside, run the pipeline, and compare each file with its copy.
+Typical use, when a pipeline stage reports a material change: copy `rom/microcode` aside, run the pipeline, and compare each file with its copy.
 
 ---
 

@@ -8,7 +8,7 @@ Sources (paths relative to the repository root):
 - CSO  = docs/04-control/08-control-store-organization.md
 
 `check_against_schema` compares these definitions with the promoted
-`rom/microcode/v1/control-word-schema.json`, so a disagreement between the documentation as read
+`rom/microcode/control-word-schema.json`, so a disagreement between the documentation as read
 here and the extracted artifact stops the simulator at startup.
 """
 
@@ -43,7 +43,7 @@ def _f(name, width, values, cite):
 
 
 # Datapath-slice fields (CSO §4.2), encodings from MCS §5 and ACS §4.1-§4.2. /DB_READ and
-# /DB_WRITE are decoded from IOT_TRANSFER, not control-word fields (ACS §3.2), except in v1.
+# /DB_WRITE are decoded from IOT_TRANSFER, not control-word fields (ACS §3.2).
 DATAPATH_FIELDS = {f.name: f for f in [
     _f("/RD", 1, ACTIVE_LOW, "ACS §4.1"),
     _f("/WR", 1, ACTIVE_LOW, "ACS §4.2"),
@@ -95,39 +95,6 @@ DATAPATH_FIELDS = {f.name: f for f in [
                      3: "reserved"}, "MCS PC_SRC"),
 ]}
 
-# Fields whose definition differs by control design, keyed by design name (design.py).
-_DESIGN_OVERRIDES = {
-    "v1": {  # V1-ONLY
-        "PC_SRC": _f("PC_SRC", 1, {0: "IDB", 1: "Constant 0001 (hardwired)"}, "MCS PC_SRC"),
-        "AC_SRC": _f("AC_SRC", 3, {0: "IDB", 1: "DB", 2: "IF (field-merge)", 3: "DF (field-merge)",
-                                   4: "IB (field-merge)", 5: "MQ", 6: "GTF_FLAGS", 7: "reserved"},
-                     "MCS AC_SRC"),
-        "ALU_B_SRC": _f("ALU_B_SRC", 2, {0: "NONE", 1: "MB", 2: "MQ", 3: "FP_SR"}, "MCS ALU_B_SRC"),
-        "ALU_OP": _f("ALU_OP", 4, {0: "ADD", 1: "AND", 2: "OR", 3: "NOT", 4: "INC", 5: "ROR", 6: "ROL",
-                                   7: "RTR", 0o10: "RTL", 0o11: "BSW", 0o12: "CLEAR",
-                                   **{c: "reserved" for c in range(0o13, 0o20)}}, "MCS ALU_OP"),
-        "L_OP": _f("L_OP", 2, {0: "CLEAR", 1: "COMP", 2: "ALU_LINK", 3: "AC[11]"}, "MCS L_OP"),
-        "MQ_SRC": _f("MQ_SRC", 1, {0: "IDB", 1: "AC"}, "MCS MQ_SRC"),
-        "IDB_SRC": _f("IDB_SRC", 3, {0: "AC", 1: "PC", 2: "MB", 3: "MQ", 4: "FP_SR", 5: "EA_ADDR",
-                                     6: "IR", 7: "ALU"}, "MCS IDB_SRC"),
-        "MDB_SRC": _f("MDB_SRC", 2, {0: "Memory", 1: "MB", 2: "FP_SR", 3: "DMA"}, "MCS MDB_SRC"),
-        "/DB_READ": _f("/DB_READ", 1, ACTIVE_LOW, "ACS §4.3"),
-        "/DB_WRITE": _f("/DB_WRITE", 1, ACTIVE_LOW, "ACS §4.4"),
-    },
-}
-
-
-# Fields a control design does not have.
-_DESIGN_ABSENT: dict = {}
-
-
-def datapath_fields(design_name: str) -> dict:
-    """The datapath-slice field definitions of a control design."""
-    fields = {**DATAPATH_FIELDS, **_DESIGN_OVERRIDES.get(design_name, {})}
-    for name in _DESIGN_ABSENT.get(design_name, ()):
-        del fields[name]
-    return fields
-
 # Sequencer-slice fields (CSO §4.1), encodings from SCS §4 and ACS §4.9.
 SEQUENCER_FIELDS = {f.name: f for f in [
     _f("MS_NEXT", 3, {0: "FETCH", 1: "DEFER", 2: "EXECUTE", 3: "INTERRUPT", 4: "DMA"}, "SCS §4.1"),
@@ -148,25 +115,13 @@ MS_NAMES = {FETCH: "FETCH", DEFER: "DEFER", EXECUTE: "EXECUTE", INTERRUPT: "INTE
 FP_CMD_CODES = {None: 0, "START": 1, "CONTINUE": 2, "CLEAR": 3, "LOAD_ADDRESS": 4,
                 "EXAMINE": 5, "DEPOSIT": 6}
 
-# ALU operations (MCS ALU_OP). The numbers are the v2 codes.
+# ALU operations (MCS ALU_OP): each is its own code.
 ADD, AND, INC, CLEAR = range(4)
-OR, NOT, ROR, ROL, RTR, RTL, BSW = range(4, 11)  # V1-ONLY: operations, not codes
-_V1_ALU_OPS = (ADD, AND, OR, NOT, INC, ROR, ROL, RTR, RTL, BSW, CLEAR)  # V1-ONLY: in code order
 
 
-def alu_operation(design_name: str, code: int) -> int:
-    """The operation that a design's ALU_OP code selects."""
-    return _V1_ALU_OPS[code] if design_name == "v1" else code  # V1-ONLY: the v1 translation
-
-
-def field_code(design_name: str, name: str, meaning: str) -> int:
-    """The code of field `name` whose meaning is `meaning`, in a design."""
-    return next(c for c, m in datapath_fields(design_name)[name].values.items() if m == meaning)
-
-
-def alu_code(design_name: str, operation: int) -> int:
-    """The ALU_OP code that selects an operation in a design."""
-    return _V1_ALU_OPS.index(operation) if design_name == "v1" else operation  # V1-ONLY: the v1 translation
+def field_code(name: str, meaning: str) -> int:
+    """The code of datapath field `name` whose meaning is `meaning`."""
+    return next(c for c, m in DATAPATH_FIELDS[name].values.items() if m == meaning)
 
 # IOT_TRANSFER encoding (Registers, IOT_TRANSFER).
 IOT_NONE, IOT_READ, IOT_WRITE = 0, 1, 2
@@ -183,7 +138,7 @@ def check_against_schema(schema_path: Path) -> list[str]:
     """Return every disagreement between these definitions and the control-word schema."""
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
     by_name = {f["name"]: f for f in schema["fields"] if f["control_word_role"] == "encoded"}
-    fields = {**datapath_fields(schema.get("control_design_version", "")), **SEQUENCER_FIELDS}
+    fields = {**DATAPATH_FIELDS, **SEQUENCER_FIELDS}
     problems = []
     for name, fd in fields.items():
         sf = by_name.get(name)

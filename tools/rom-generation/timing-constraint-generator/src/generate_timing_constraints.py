@@ -56,7 +56,6 @@ EXTRACTION_STAGE = "documentation-extraction"
 GENERATION_STAGE = "candidate-generation"
 REQUIRED_TOP_LEVEL = (
     "format_version",
-    "control_design_version",
     "artifact",
     "extraction_stage",
     "sources",
@@ -351,23 +350,9 @@ def validate_maintained(
     if data is None:
         return [], {}
 
-    diagnostics: list[Diagnostic] = []
-
-    if data.get("control_design_version") != extracted.get(
-        "control_design_version"
-    ):
-        diagnostics.append(
-            make_error(
-                "CONTROL_DESIGN_VERSION_MISMATCH",
-                "Maintained and extracted artifacts have different "
-                "control_design_version values.",
-            )
-        )
-
-    index_diagnostics, constraints = index_constraints(
+    return index_constraints(
         data, "Maintained artifact", "INVALID_MAINTAINED_CONSTRAINTS"
     )
-    return diagnostics + index_diagnostics, constraints
 
 
 # ---------------------------------------------------------------------------
@@ -434,7 +419,6 @@ def build_candidate(
 
     candidate = {
         "format_version": extracted["format_version"],
-        "control_design_version": extracted["control_design_version"],
         "artifact": ARTIFACT,
         "generation_stage": GENERATION_STAGE,
         "sources": extracted["sources"],

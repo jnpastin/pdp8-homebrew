@@ -41,38 +41,25 @@ def alu(op, a, b, lin):
     """MCS §7.3.1. Returns (ALU_RESULT, ALU_LINK); None for an undefined result."""
     if op == E.CLEAR:
         return 0, lin
-    if op in (E.ADD, E.AND, E.OR):                          # V1-ONLY: OR
+    if op in (E.ADD, E.AND):
         if a is None or b is None:
             return None, None if op == E.ADD else lin
         if op == E.ADD:
             s = a + b
             return s & MASK12, u(lambda l: l ^ (s >> 12), lin)
-        return (a & b, lin) if op == E.AND else (a | b, lin)  # V1-ONLY: OR
+        return a & b, lin
     if a is None:
-        return None, None if op in (E.INC, E.ROR, E.ROL, E.RTR, E.RTL) else lin  # V1-ONLY: rotates
-    if op == E.NOT:                                         # V1-ONLY
-        return ~a & MASK12, lin                             # V1-ONLY
+        return None, None if op == E.INC else lin
     if op == E.INC:
         s = a + 1
         return s & MASK12, u(lambda l: l ^ (s >> 12), lin)
-    if op == E.BSW:                                         # V1-ONLY
-        return ((a & 0o77) << 6) | (a >> 6), lin            # V1-ONLY
-    # V1-ONLY: rotates move LIN·A as a 13-bit ring.
-    if op == E.ROR:                                         # V1-ONLY
-        return u(lambda l: (l << 11) | (a >> 1), lin), a & 1  # V1-ONLY
-    if op == E.ROL:                                         # V1-ONLY
-        return u(lambda l: ((a << 1) & MASK12) | l, lin), (a >> 11) & 1  # V1-ONLY
-    if op == E.RTR:                                         # V1-ONLY
-        return u(lambda l: ((a & 1) << 11) | (l << 10) | (a >> 2), lin), (a >> 1) & 1  # V1-ONLY
-    if op == E.RTL:                                         # V1-ONLY
-        return u(lambda l: ((a & 0o1777) << 2) | (l << 1) | (a >> 11), lin), (a >> 10) & 1  # V1-ONLY
     raise SpecViolation(f"reserved ALU_OP {op:o}", "MCS ALU_OP")
 
 
 class _Eval:
-    def __init__(self, f, st, ext, panel, memory, cond, mseff, design):
+    def __init__(self, f, st, ext, panel, memory, cond, mseff):
         self.f, self.st, self.ext, self.panel, self.memory = f, st, ext, panel, memory
-        self.cond, self.mseff, self.design = cond, mseff, design
+        self.cond, self.mseff = cond, mseff
         self.fx = Effects()
         self._alu = None
         self._mdb = None
@@ -82,7 +69,7 @@ class _Eval:
     def sel(self, name):
         """Read a select field that is being interpreted; reserved encodings are violations."""
         code = self.f[name]
-        fd = E.datapath_fields(self.design.name)[name]
+        fd = E.DATAPATH_FIELDS[name]
         if fd.is_reserved(code):
             raise SpecViolation(f"{name} = {code:o} is reserved", fd.cite)
         return code
@@ -91,10 +78,7 @@ class _Eval:
         return self.f[name] == 0  # active-low strobes (ACS §3.1)
 
     def db_strobes(self):
-        """ACS §3.2: /DB_READ and /DB_WRITE, decoded from IOT_TRANSFER (READ, WRITE) within DB_VALID.
-        In v1 they are control-word fields."""
-        if self.design.name == "v1":                     # V1-ONLY
-            return self.asserted("/DB_READ"), self.asserted("/DB_WRITE")
+        """ACS §3.2: /DB_READ and /DB_WRITE, decoded from IOT_TRANSFER (READ, WRITE) within DB_VALID."""
         transfer = self.st["IOT_TRANSFER"]
         return transfer == E.IOT_READ, transfer == E.IOT_WRITE
 
@@ -103,14 +87,12 @@ class _Eval:
         if self._alu is None:
             st = self.st
             a = {0: st["AC"], 1: st["MB"], 2: st["PC"]}[self.sel("ALU_A_SRC")]
-            op = E.alu_operation(self.design.name, self.sel("ALU_OP"))
+            op = self.sel("ALU_OP")
             b_src = self.sel("ALU_B_SRC")
-            if b_src == 0 and op in (E.ADD, E.AND, E.OR):  # V1-ONLY: OR
+            if b_src == 0 and op in (E.ADD, E.AND):
                 raise SpecViolation(f"binary ALU_OP {op:o} with ALU_B_SRC = NONE",
                                     "MCS ALU_B_SRC (NONE is for unary operations), §9.5.2")
-            b = {0: None, 1: st["MB"],
-                 2: st["MQ"], 3: self.panel.sr,          # V1-ONLY
-                 }[b_src]
+            b = {0: None, 1: st["MB"]}[b_src]
             self._alu = alu(op, a, b, st["L"])
         return self._alu
 
@@ -119,12 +101,12 @@ class _Eval:
         if self.f["IDB_DRIVE"] != 1:
             raise SpecViolation("a register loads from the IDB while IDB_DRIVE = 0", "MCS IDB_DRIVE, §7.12")
         st = self.st
-        source = E.datapath_fields(self.design.name)["IDB_SRC"].meaning(self.sel("IDB_SRC"))
+        source = E.DATAPATH_FIELDS["IDB_SRC"].meaning(self.sel("IDB_SRC"))
         if source == "ALU":
             return self.alu()[0]
         if source == "FP_SR":
             return self.panel.sr
-        return st[source]           # AC, PC, MB, EA_ADDR (v1 also MQ and IR)
+        return st[source]           # AC, PC, MB, EA_ADDR
 
     def memory_address(self, purpose):
         """MEM §3: MEM_ADDR = {MFB, AB}; AB by AB_SRC, MFB by MFB_SRC."""
@@ -146,7 +128,7 @@ class _Eval:
         return False, None
 
     def mdb(self):
-        """The value on MDB this TS, for a consumer that loads it (MB_SRC = MDB, or IR in v2)."""
+        """The value on MDB this TS, for a consumer that loads it (MB_SRC = MDB, or IR)."""
         if self._mdb is None:
             cpu_drives, cpu_value = self.cpu_mdb_drive()
             if self.asserted("/RD"):
@@ -178,8 +160,6 @@ class _Eval:
 
     def run(self) -> Effects:
         f, st, fx = self.f, self.st, self.fx
-        if self.design.name == "v1":                     # V1-ONLY: the strobe fields
-            D.check_db_strobes(f["/DB_READ"], f["/DB_WRITE"], st["IOT_TRANSFER"])
         D.check_iot_gate(int(self.mseff == E.EXECUTE), self.cond.get("IR_IS_IOT"),
                          self.asserted("/RD"), self.cpu_mdb_drive()[0])
         if self.mseff == E.DMA:
@@ -217,11 +197,11 @@ class _Eval:
         if f["MQ_LOAD"]:
             fx.loads["MQ"] = self.idb() if self.sel("MQ_SRC") == 0 else self.mq_input()
         if f["IR_LOAD"]:
-            fx.loads["IR"] = IR_SOURCES[self.design.ir_source](self)
+            fx.loads["IR"] = self.mdb()             # MDB_TO_IR: IR <- MDB, with MB, during the FETCH read
         if f["PC_INC"] and f["PC_LOAD"]:
             raise SpecViolation("PC_INC and PC_LOAD asserted together", "MCS PC_INC, PC_LOAD")
         if f["PC_INC"]:
-            if (E.alu_operation(self.design.name, self.sel("ALU_OP")) != E.INC
+            if (self.sel("ALU_OP") != E.INC
                     or self.sel("ALU_A_SRC") != 2):
                 raise SpecViolation("PC_INC without ALU_OP = INC and ALU_A_SRC = PC", "MCS PC_INC")
             fx.loads["PC"] = self.alu()[0]
@@ -274,8 +254,6 @@ class _Eval:
         if src == 4:                                     # IB_TO_AC: AC[5:0] <- AC[5:0] OR IB
             return u(lambda a, b: a | b, ac, st["IB"])
         if src == 5:
-            if self.design.name == "v1":                 # V1-ONLY: AC_MQ_SWAP: AC <- MQ
-                return st["MQ"]
             return 0                                     # ZERO: AC_CLEAR's hardwired 0, not the ALU
         if src == 7:                                     # OPR_PASS: AC <- the OPR pass unit
             return self.opr_pass()[0]
@@ -293,18 +271,14 @@ class _Eval:
         op = self.sel("L_OP")
         if op == 0:
             return 0
-        if op == 1 and self.design.opr_pass:            # OPR_PASS: L <- the pass unit's link
+        if op == 1:                                      # OPR_PASS: L <- the pass unit's link
             return self.opr_pass()[1]
-        if op == 1:                                      # V1-ONLY: L_COMP
-            return u(lambda l: 1 - l, self.st["L"])
         if op == 2:
             return self.alu()[1]
         return bit(self.st["AC"], 11)
 
     def mq_input(self):
-        """MCS MQ_SRC = 1: the OPR pass unit's MQ output (OPR_PASS_TO_MQ), or AC in v1."""
-        if not self.design.opr_pass:                     # V1-ONLY: MQ <- AC
-            return self.st["AC"]
+        """MCS MQ_SRC = 1: the OPR pass unit's MQ output (OPR_PASS_TO_MQ)."""
         return self.opr_pass_mq()
 
     def opr_pass_mq(self):
@@ -368,8 +342,8 @@ class _Eval:
 
     def ea_formed(self):
         """IR_ADDR_TO_EA_ADDR: zero page (0 || IR[6:0]) or current page (page || IR[6:0]), the
-        page being bits 11:7 of the design's page register: MA (v2) or PC (v1)."""
-        ir, page_reg = self.st["IR"], self.st[self.design.ea_page]
+        page being MA[11:7], the instruction's address (PC has already advanced at FETCH TP1)."""
+        ir, page_reg = self.st["IR"], self.st["MA"]
         zero_page = self.cond.get("IR_ZERO_PAGE")
         if ir is None or zero_page is None:
             return None
@@ -378,12 +352,6 @@ class _Eval:
         return u(lambda p: (p & 0o7600) | (ir & 0o177), page_reg)
 
 
-# IR's wired load input (MCS IR_LOAD; docs/01-architecture/01-registers.md, IR).
-IR_SOURCES = {
-    "MDB": lambda ev: ev.mdb(),          # MDB_TO_IR: IR <- MDB, with MB, during the FETCH read
-    "MB": lambda ev: ev.st["MB"],        # V1-ONLY: MB_TO_IR: IR <- MB
-}
 
-
-def evaluate(fields, st, ext, panel, memory, cond, mseff, design) -> Effects:
-    return _Eval(fields, st, ext, panel, memory, cond, mseff, design).run()
+def evaluate(fields, st, ext, panel, memory, cond, mseff) -> Effects:
+    return _Eval(fields, st, ext, panel, memory, cond, mseff).run()

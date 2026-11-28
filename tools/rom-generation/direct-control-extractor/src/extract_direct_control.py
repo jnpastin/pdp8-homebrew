@@ -53,7 +53,6 @@ DEFAULT_REPORT_OUTPUT = OUTPUT_DIRECTORY / "extraction-report.txt"
 # ---------------------------------------------------------------------------
 
 FORMAT_VERSION = 1
-CONTROL_DESIGN_VERSION = DESIGN.name
 ARTIFACT = "direct-control-definitions"
 EXTRACTION_STAGE = "documentation-extraction"
 
@@ -508,7 +507,6 @@ def build_json_result(
 
     return {
         "format_version": FORMAT_VERSION,
-        "control_design_version": CONTROL_DESIGN_VERSION,
         "artifact": ARTIFACT,
         "extraction_stage": EXTRACTION_STAGE,
         "sources": list(source_paths),

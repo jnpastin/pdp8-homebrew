@@ -17,10 +17,10 @@ The generator does not:
 | Input | Default path | Required |
 |---|---|---|
 | extracted definitions | `build/simulation_outputs/rom-generation/direct-control-extractor/direct-control-definitions.json` | yes |
-| maintained artifact | `rom/microcode/v1/direct-control-definitions.json` | no; missing or blank is treated as absent |
-| control-input schema | `rom/microcode/v1/control-input-schema.json` | yes |
-| control-word schema | `rom/microcode/v1/control-word-schema.json` | yes |
-| micro-operation mapping | `rom/microcode/v1/micro-operation-mapping.json` | yes |
+| maintained artifact | `rom/microcode/direct-control-definitions.json` | no; missing or blank is treated as absent |
+| control-input schema | `rom/microcode/control-input-schema.json` | yes |
+| control-word schema | `rom/microcode/control-word-schema.json` | yes |
+| micro-operation mapping | `rom/microcode/micro-operation-mapping.json` | yes |
 
 The extracted definitions' layout is described in the direct-control extractor README. Of each definition, the generator reads `id`, `applicable_context`, `direct_assignments`, `micro_operation_assignments` and `control_supplied_values`; the maintained artifact is compared in full.
 
@@ -56,7 +56,6 @@ The report is written on every run. The candidate is written only when the run r
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "direct-control-definitions",
   "generation_stage": "candidate-generation",
   "sources": [],
@@ -65,7 +64,7 @@ The report is written on every run. The candidate is written only when the run r
 }
 ```
 
-`format_version`, `control_design_version` and `sources` are copied from the extracted artifact, and `definitions` holds the extracted definitions unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
+`format_version` and `sources` are copied from the extracted artifact, and `definitions` holds the extracted definitions unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
 
 ## 5. Structural Validation
 
@@ -73,7 +72,7 @@ These checks run first. Any error stops the run before the review and definition
 
 Extracted artifact:
 
-- every top-level property present: `format_version`, `control_design_version`, `artifact`, `extraction_stage`, `sources`, `definitions`, `diagnostics`
+- every top-level property present: `format_version`, `artifact`, `extraction_stage`, `sources`, `definitions`, `diagnostics`
 - `artifact` equal to `direct-control-definitions`, `format_version` equal to `1`, and `extraction_stage` equal to `documentation-extraction`
 - a `diagnostics` array with no `ERROR` or `FATAL` entries; warnings are allowed
 - a `definitions` array of objects with non-empty, unique `id` values
@@ -81,13 +80,11 @@ Extracted artifact:
 
 Maintained artifact, when present:
 
-- the same `control_design_version` as the extracted artifact
 - a `definitions` array of objects with non-empty, unique `id` values
 
 Reference specifications:
 
 - `specification_type` equal to `control-input-schema`, `control-word-schema` and `micro-operation-mapping`
-- the same `control_design_version` as the extracted artifact
 
 The reference specifications' contents are validated by the tools that generate them; here, malformed entries are skipped.
 
@@ -175,10 +172,10 @@ Optional overrides:
 
 ```text
 --extracted INPUT_PATH                default: the extractor output (section 2)
---maintained INPUT_PATH               default: rom/microcode/v1/direct-control-definitions.json
---control-input-schema INPUT_PATH     default: rom/microcode/v1/control-input-schema.json
---control-word-schema INPUT_PATH      default: rom/microcode/v1/control-word-schema.json
---micro-operation-mapping INPUT_PATH  default: rom/microcode/v1/micro-operation-mapping.json
+--maintained INPUT_PATH               default: rom/microcode/direct-control-definitions.json
+--control-input-schema INPUT_PATH     default: rom/microcode/control-input-schema.json
+--control-word-schema INPUT_PATH      default: rom/microcode/control-word-schema.json
+--micro-operation-mapping INPUT_PATH  default: rom/microcode/micro-operation-mapping.json
 --candidate-output OUTPUT_PATH        default: <output directory>/direct-control-definitions.candidate.json
 --report-output OUTPUT_PATH           default: <output directory>/generation-report.txt
 ```
@@ -230,7 +227,7 @@ The implementation is one Python source file, `src/generate_direct_control.py`, 
 3. Run the direct-control generator.
 4. Resolve any errors, normally by correcting the documentation or a maintained specification.
 5. Review the new, changed, and stale definitions.
-6. Promote the reviewed candidate to `rom/microcode/v1/direct-control-definitions.json`.
+6. Promote the reviewed candidate to `rom/microcode/direct-control-definitions.json`.
 
 The generator never promotes its candidate.
 

@@ -1,8 +1,7 @@
 {
   "specification_type": "control-word-schema",
   "schema_version": 1,
-  "control_design_version": "v1",
-  "description": "Logical symbolic control-word schema for version 1 CPU control.",
+  "description": "Logical symbolic control-word schema for CPU control.",
   "source": {
     "specification_type": "control-output-extractor",
     "format_version": 1,
@@ -29,7 +28,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 361
+            "line": 360
           }
         },
         {
@@ -37,12 +36,20 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 362
+            "line": 361
           }
         }
       ],
       "constraints": [],
       "used_by_micro_operations": [
+        {
+          "micro_operation": "OPR_PASS",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 367
+          }
+        },
         {
           "micro_operation": "AC_AND_MB",
           "value": "1",
@@ -52,7 +59,7 @@
           }
         },
         {
-          "micro_operation": "AC_BSW",
+          "micro_operation": "AC_CLEAR",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -60,7 +67,7 @@
           }
         },
         {
-          "micro_operation": "AC_CLEAR",
+          "micro_operation": "ADD_AC_MB",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -68,7 +75,7 @@
           }
         },
         {
-          "micro_operation": "AC_COMP",
+          "micro_operation": "DB_READ_TO_AC",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -76,7 +83,7 @@
           }
         },
         {
-          "micro_operation": "AC_INC",
+          "micro_operation": "DF_TO_AC",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -84,7 +91,7 @@
           }
         },
         {
-          "micro_operation": "AC_MQ_SWAP",
+          "micro_operation": "GTF_FLAGS_TO_AC",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -92,7 +99,7 @@
           }
         },
         {
-          "micro_operation": "AC_OR_FP_SR",
+          "micro_operation": "IB_TO_AC",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
@@ -100,99 +107,11 @@
           }
         },
         {
-          "micro_operation": "AC_OR_MQ",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 375
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 376
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 377
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 378
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 379
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 380
-          }
-        },
-        {
-          "micro_operation": "ADD_AC_MB",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 381
-          }
-        },
-        {
-          "micro_operation": "DB_READ_TO_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 382
-          }
-        },
-        {
-          "micro_operation": "DF_TO_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 383
-          }
-        },
-        {
-          "micro_operation": "GTF_FLAGS_TO_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 384
-          }
-        },
-        {
-          "micro_operation": "IB_TO_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 385
-          }
-        },
-        {
           "micro_operation": "IF_TO_AC",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 386
+            "line": 375
           }
         }
       ],
@@ -204,7 +123,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "AC_LOAD",
-          "line": 346
+          "line": 345
         }
       }
     },
@@ -228,7 +147,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 606
+            "line": 538
           }
         },
         {
@@ -236,7 +155,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 607
+            "line": 539
           }
         }
       ],
@@ -245,7 +164,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 611
+            "line": 543
           }
         }
       ],
@@ -255,7 +174,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 614
+            "line": 546
           }
         },
         {
@@ -263,7 +182,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 615
+            "line": 547
           }
         }
       ],
@@ -275,7 +194,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "CIFP_LOAD",
-          "line": 592
+          "line": 524
         }
       }
     },
@@ -299,7 +218,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 686
+            "line": 617
           }
         },
         {
@@ -307,7 +226,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 687
+            "line": 618
           }
         }
       ],
@@ -316,7 +235,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 691
+            "line": 622
           }
         }
       ],
@@ -326,7 +245,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 694
+            "line": 625
           }
         },
         {
@@ -334,7 +253,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 695
+            "line": 626
           }
         },
         {
@@ -342,7 +261,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 696
+            "line": 627
           }
         },
         {
@@ -350,7 +269,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 697
+            "line": 628
           }
         },
         {
@@ -358,7 +277,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 698
+            "line": 629
           }
         }
       ],
@@ -370,7 +289,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "DF_LOAD",
-          "line": 672
+          "line": 603
         }
       }
     },
@@ -394,7 +313,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 752
+            "line": 683
           }
         },
         {
@@ -402,7 +321,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 753
+            "line": 684
           }
         }
       ],
@@ -411,7 +330,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 757
+            "line": 688
           }
         }
       ],
@@ -421,7 +340,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 760
+            "line": 691
           }
         },
         {
@@ -429,7 +348,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 761
+            "line": 692
           }
         },
         {
@@ -437,7 +356,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 762
+            "line": 693
           }
         },
         {
@@ -445,7 +364,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 763
+            "line": 694
           }
         },
         {
@@ -453,7 +372,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 764
+            "line": 695
           }
         }
       ],
@@ -465,7 +384,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "DIF_LOAD",
-          "line": 738
+          "line": 669
         }
       }
     },
@@ -489,7 +408,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 818
+            "line": 749
           }
         },
         {
@@ -497,7 +416,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 819
+            "line": 750
           }
         }
       ],
@@ -506,7 +425,7 @@
           "text": "Must not conflict with other EA writers",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 823
+            "line": 754
           }
         }
       ],
@@ -516,7 +435,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 826
+            "line": 757
           }
         },
         {
@@ -524,15 +443,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 827
-          }
-        },
-        {
-          "micro_operation": "PC_TO_EA_ADDR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 828
+            "line": 758
           }
         }
       ],
@@ -544,7 +455,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "EA_ADDR_LOAD",
-          "line": 804
+          "line": 735
         }
       }
     },
@@ -568,7 +479,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 919
+            "line": 848
           }
         },
         {
@@ -576,7 +487,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 920
+            "line": 849
           }
         }
       ],
@@ -585,7 +496,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 924
+            "line": 853
           }
         }
       ],
@@ -595,7 +506,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 927
+            "line": 856
           }
         }
       ],
@@ -607,7 +518,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IB_LOAD",
-          "line": 905
+          "line": 834
         }
       }
     },
@@ -631,7 +542,7 @@
           "meaning": "no drive",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 945
+            "line": 874
           }
         },
         {
@@ -639,7 +550,7 @@
           "meaning": "drive IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 946
+            "line": 875
           }
         }
       ],
@@ -648,14 +559,14 @@
           "text": "Must be asserted when IDB_SRC is used",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 950
+            "line": 879
           }
         },
         {
           "text": "Only one source may drive the IDB per cycle",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 951
+            "line": 880
           }
         }
       ],
@@ -665,95 +576,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 954
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 955
-          }
-        },
-        {
-          "micro_operation": "AC_CLEAR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 956
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 957
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 958
-          }
-        },
-        {
-          "micro_operation": "AC_MQ_SWAP",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 959
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 960
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 961
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 962
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 963
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 964
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 965
+            "line": 883
           }
         },
         {
@@ -761,15 +584,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 966
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 967
+            "line": 884
           }
         },
         {
@@ -777,7 +592,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 968
+            "line": 885
           }
         },
         {
@@ -785,7 +600,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 969
+            "line": 886
           }
         },
         {
@@ -793,7 +608,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 970
+            "line": 887
           }
         },
         {
@@ -801,7 +616,15 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 971
+            "line": 888
+          }
+        },
+        {
+          "micro_operation": "MB_TO_PC",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 889
           }
         },
         {
@@ -809,7 +632,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 972
+            "line": 890
           }
         },
         {
@@ -817,15 +640,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 973
-          }
-        },
-        {
-          "micro_operation": "PC_TO_EA_ADDR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 974
+            "line": 891
           }
         },
         {
@@ -833,7 +648,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 975
+            "line": 892
           }
         }
       ],
@@ -845,7 +660,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IDB_DRIVE",
-          "line": 931
+          "line": 860
         }
       }
     },
@@ -869,7 +684,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1050
+            "line": 955
           }
         },
         {
@@ -877,7 +692,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1051
+            "line": 956
           }
         }
       ],
@@ -886,7 +701,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1055
+            "line": 960
           }
         }
       ],
@@ -896,7 +711,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1058
+            "line": 963
           }
         },
         {
@@ -904,7 +719,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1059
+            "line": 964
           }
         }
       ],
@@ -916,7 +731,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IE_LOAD",
-          "line": 1036
+          "line": 941
         }
       }
     },
@@ -940,7 +755,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1128
+            "line": 1034
           }
         },
         {
@@ -948,7 +763,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1129
+            "line": 1035
           }
         }
       ],
@@ -957,7 +772,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1133
+            "line": 1039
           }
         }
       ],
@@ -967,7 +782,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1136
+            "line": 1042
           }
         },
         {
@@ -975,7 +790,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1137
+            "line": 1043
           }
         },
         {
@@ -983,7 +798,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1138
+            "line": 1044
           }
         }
       ],
@@ -995,7 +810,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IF_LOAD",
-          "line": 1114
+          "line": 1020
         }
       }
     },
@@ -1019,7 +834,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1186
+            "line": 1092
           }
         },
         {
@@ -1027,7 +842,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1187
+            "line": 1093
           }
         }
       ],
@@ -1036,7 +851,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1191
+            "line": 1097
           }
         }
       ],
@@ -1046,7 +861,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1194
+            "line": 1100
           }
         },
         {
@@ -1054,7 +869,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1195
+            "line": 1101
           }
         }
       ],
@@ -1066,7 +881,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "II_LOAD",
-          "line": 1172
+          "line": 1078
         }
       }
     },
@@ -1090,7 +905,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1241
+            "line": 1147
           }
         },
         {
@@ -1098,7 +913,7 @@
           "meaning": "load IOT_TRANSFER",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1242
+            "line": 1148
           }
         }
       ],
@@ -1107,63 +922,53 @@
           "text": "May be asserted only during external-IOT EXECUTE.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1247
+            "line": 1153
           }
         },
         {
           "text": "At TP2 or TP3, it may capture an accepted transfer request.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1248
+            "line": 1154
           }
         },
         {
           "text": "At the commit TP of a pending transfer, it clears the completed transfer or replaces it with a newly accepted transfer.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1249
+            "line": 1155
           }
         },
         {
           "text": "A transfer accepted at TP2 executes during TS3 and commits at TP3.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1250
+            "line": 1156
           }
         },
         {
           "text": "A transfer accepted at TP3 executes during TS4 and commits at TP4.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1251
+            "line": 1157
           }
         },
         {
           "text": "It uses a direct load path and does not involve the ALU or IDB.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1252
-          }
-        }
-      ],
-      "used_by_micro_operations": [
-        {
-          "micro_operation": "IOT_TRANSFER_CAPTURE",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1256
+            "line": 1158
           }
         },
         {
-          "micro_operation": "IOT_TRANSFER_CLEAR",
-          "value": "1",
+          "text": "Assigned only by direct control ([Pending External-IOT Transfer Value](../30-direct-control-definitions/01-sequencing-and-internal-control.md#55-pending-external-iot-transfer-value)); no micro-operation loads IOT_TRANSFER.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1257
+            "line": 1159
           }
         }
       ],
+      "used_by_micro_operations": [],
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
@@ -1172,7 +977,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IOT_TRANSFER_LOAD",
-          "line": 1226
+          "line": 1132
         }
       }
     },
@@ -1196,7 +1001,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1311
+            "line": 1210
           }
         },
         {
@@ -1204,26 +1009,26 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1312
+            "line": 1211
           }
         }
       ],
       "constraints": [
         {
-          "text": "Requires valid instruction present in MB",
+          "text": "Requires a memory read in the same TS (IR's input is MDB)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1316
+            "line": 1215
           }
         }
       ],
       "used_by_micro_operations": [
         {
-          "micro_operation": "MB_TO_IR",
+          "micro_operation": "MDB_TO_IR",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1319
+            "line": 1218
           }
         }
       ],
@@ -1235,7 +1040,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IR_LOAD",
-          "line": 1297
+          "line": 1196
         }
       }
     },
@@ -1259,7 +1064,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1337
+            "line": 1236
           }
         },
         {
@@ -1267,58 +1072,26 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1338
+            "line": 1237
           }
         }
       ],
       "constraints": [
         {
-          "text": "Typically used with ALU operations affecting carry or rotate",
+          "text": "Typically used with ALU operations affecting carry, or with the OPR pass unit",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1342
+            "line": 1241
           }
         }
       ],
       "used_by_micro_operations": [
         {
-          "micro_operation": "AC_INC",
+          "micro_operation": "OPR_PASS",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1345
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1346
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1347
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1348
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1349
+            "line": 1244
           }
         },
         {
@@ -1326,7 +1099,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1350
+            "line": 1245
           }
         },
         {
@@ -1334,7 +1107,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1351
+            "line": 1246
           }
         },
         {
@@ -1342,15 +1115,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1352
-          }
-        },
-        {
-          "micro_operation": "L_COMP",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1353
+            "line": 1247
           }
         }
       ],
@@ -1362,7 +1127,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "L_LOAD",
-          "line": 1323
+          "line": 1222
         }
       }
     },
@@ -1386,7 +1151,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1408
+            "line": 1297
           }
         },
         {
@@ -1394,7 +1159,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1409
+            "line": 1298
           }
         }
       ],
@@ -1403,7 +1168,7 @@
           "text": "Must not conflict with other MA writers",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1413
+            "line": 1302
           }
         }
       ],
@@ -1413,7 +1178,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1416
+            "line": 1305
           }
         },
         {
@@ -1421,7 +1186,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1417
+            "line": 1306
           }
         },
         {
@@ -1429,7 +1194,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1418
+            "line": 1307
           }
         }
       ],
@@ -1441,7 +1206,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MA_LOAD",
-          "line": 1394
+          "line": 1283
         }
       }
     },
@@ -1465,7 +1230,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1465
+            "line": 1354
           }
         },
         {
@@ -1473,7 +1238,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1466
+            "line": 1355
           }
         }
       ],
@@ -1482,7 +1247,7 @@
           "text": "Must not conflict with other MB writers",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1470
+            "line": 1359
           }
         }
       ],
@@ -1492,7 +1257,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1473
+            "line": 1362
           }
         },
         {
@@ -1500,7 +1265,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1474
+            "line": 1363
           }
         },
         {
@@ -1508,7 +1273,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1475
+            "line": 1364
           }
         },
         {
@@ -1516,7 +1281,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1476
+            "line": 1365
           }
         },
         {
@@ -1524,7 +1289,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1477
+            "line": 1366
           }
         }
       ],
@@ -1536,7 +1301,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MB_LOAD",
-          "line": 1451
+          "line": 1340
         }
       }
     },
@@ -1560,7 +1325,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1610
+            "line": 1500
           }
         },
         {
@@ -1568,7 +1333,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1611
+            "line": 1501
           }
         }
       ],
@@ -1577,25 +1342,17 @@
           "text": "Requires a valid source",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1615
+            "line": 1505
           }
         }
       ],
       "used_by_micro_operations": [
         {
-          "micro_operation": "AC_MQ_SWAP",
+          "micro_operation": "OPR_PASS_TO_MQ",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1618
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1619
+            "line": 1508
           }
         },
         {
@@ -1603,7 +1360,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1620
+            "line": 1509
           }
         }
       ],
@@ -1615,7 +1372,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MQ_LOAD",
-          "line": 1596
+          "line": 1486
         }
       }
     },
@@ -1639,7 +1396,7 @@
           "meaning": "no increment",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1665
+            "line": 1553
           }
         },
         {
@@ -1647,7 +1404,7 @@
           "meaning": "increment",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1666
+            "line": 1554
           }
         }
       ],
@@ -1656,35 +1413,35 @@
           "text": "Requires ALU to be configured with:",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1670
+            "line": 1558
           }
         },
         {
           "text": "ALU_OP = INC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1671
+            "line": 1559
           }
         },
         {
           "text": "ALU_A_SRC = PC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1672
+            "line": 1560
           }
         },
         {
           "text": "Loads PC with ALU_RESULT at TP through a dedicated increment path, not through the IDB; PC_SRC does not apply",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1673
+            "line": 1561
           }
         },
         {
           "text": "Must not be asserted simultaneously with PC_LOAD",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1674
+            "line": 1562
           }
         }
       ],
@@ -1694,7 +1451,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1677
+            "line": 1565
           }
         }
       ],
@@ -1706,7 +1463,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "PC_INC",
-          "line": 1651
+          "line": 1539
         }
       }
     },
@@ -1730,7 +1487,7 @@
           "meaning": "no load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1695
+            "line": 1583
           }
         },
         {
@@ -1738,7 +1495,7 @@
           "meaning": "load",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1696
+            "line": 1584
           }
         }
       ],
@@ -1747,14 +1504,14 @@
           "text": "Must not be asserted simultaneously with PC_INC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1700
+            "line": 1588
           }
         },
         {
           "text": "Exactly one source must drive PC input when asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1701
+            "line": 1589
           }
         }
       ],
@@ -1764,7 +1521,23 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1704
+            "line": 1592
+          }
+        },
+        {
+          "micro_operation": "IR_ADDR_TO_PC",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1593
+          }
+        },
+        {
+          "micro_operation": "MB_TO_PC",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1594
           }
         },
         {
@@ -1772,7 +1545,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1705
+            "line": 1595
           }
         },
         {
@@ -1780,7 +1553,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1706
+            "line": 1596
           }
         }
       ],
@@ -1792,7 +1565,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "PC_LOAD",
-          "line": 1681
+          "line": 1569
         }
       }
     },
@@ -1835,6 +1608,13 @@
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
             "line": 340
           }
+        },
+        {
+          "text": "Assigned only by direct control ([Address Bus Source](../30-direct-control-definitions/01-sequencing-and-internal-control.md#41-address-bus-source)); no micro-operation assigns it",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 341
+          }
         }
       ],
       "used_by_micro_operations": [],
@@ -1870,7 +1650,7 @@
           "meaning": "IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 405
+            "line": 394
           }
         },
         {
@@ -1878,7 +1658,7 @@
           "meaning": "DB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 406
+            "line": 395
           }
         },
         {
@@ -1886,7 +1666,7 @@
           "meaning": "IF (field-merge)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 407
+            "line": 396
           }
         },
         {
@@ -1894,7 +1674,7 @@
           "meaning": "DF (field-merge)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 408
+            "line": 397
           }
         },
         {
@@ -1902,15 +1682,15 @@
           "meaning": "IB (field-merge)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 409
+            "line": 398
           }
         },
         {
           "encoding": "5",
-          "meaning": "MQ",
+          "meaning": "ZERO",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 410
+            "line": 399
           }
         },
         {
@@ -1918,172 +1698,92 @@
           "meaning": "GTF_FLAGS",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 411
+            "line": 400
           }
         },
         {
           "encoding": "7",
-          "meaning": "reserved",
+          "meaning": "OPR pass unit (OPR)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 412
+            "line": 401
           }
         }
       ],
       "constraints": [
         {
-          "text": "ALU is the source for all arithmetic/logical AC loads via the IDB",
+          "text": "The ALU, through the IDB, is the source of arithmetic and logical AC loads, except an OPR's, which come from the OPR pass unit (AC_SRC = 7)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 416
+            "line": 405
           }
         },
         {
           "text": "DB is the source for I/O data ingestion (DB_READ_TO_AC); the DB value is OR'd into AC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 417
+            "line": 406
           }
         },
         {
           "text": "Field-merge encodings OR the selected field into its DEC-defined AC bit positions and preserve all other AC bits:",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 418
+            "line": 407
           }
         },
         {
           "text": "IF, DF → AC[5:3]",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 419
+            "line": 408
           }
         },
         {
           "text": "IB → AC[5:3] (saved IF), AC[2:0] (saved DF)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 420
-          }
-        },
-        {
-          "text": "MQ replaces AC in full (AC ← MQ), not a merge or OR; used by AC_MQ_SWAP",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 421
+            "line": 409
           }
         },
         {
           "text": "GTF_FLAGS is ORed into AC and is used only after AC_CLEAR has committed at the preceding TP.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 422
+            "line": 410
+          }
+        },
+        {
+          "text": "ZERO is a hardwired 0. AC_CLEAR uses it, not the ALU, so an AC clear can commit at the same TP as an ALU operation such as PC_INC.",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 411
           }
         }
       ],
       "used_by_micro_operations": [
         {
+          "micro_operation": "OPR_PASS",
+          "value": "7",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 414
+          }
+        },
+        {
           "micro_operation": "AC_AND_MB",
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 425
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 426
+            "line": 415
           }
         },
         {
           "micro_operation": "AC_CLEAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 427
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 428
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 429
-          }
-        },
-        {
-          "micro_operation": "AC_MQ_SWAP",
           "value": "5",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 430
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 431
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 432
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 433
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 434
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 435
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 436
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 437
+            "line": 416
           }
         },
         {
@@ -2091,7 +1791,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 438
+            "line": 417
           }
         },
         {
@@ -2099,7 +1799,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 439
+            "line": 418
           }
         },
         {
@@ -2107,7 +1807,7 @@
           "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 440
+            "line": 419
           }
         },
         {
@@ -2115,7 +1815,7 @@
           "value": "6",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 441
+            "line": 420
           }
         },
         {
@@ -2123,7 +1823,7 @@
           "value": "4",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 442
+            "line": 421
           }
         },
         {
@@ -2131,7 +1831,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 443
+            "line": 422
           }
         }
       ],
@@ -2143,7 +1843,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "AC_SRC",
-          "line": 390
+          "line": 379
         }
       }
     },
@@ -2154,7 +1854,7 @@
       "control_word_role": "encoded",
       "default_value": "0",
       "explicit_value_required": "Conditionally",
-      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=7) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
+      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=5) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
       "attributes": {
         "mnemonic": "ALU_A_SRC",
         "display_name": "ALU Input A Select",
@@ -2167,7 +1867,7 @@
           "meaning": "AC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 461
+            "line": 440
           }
         },
         {
@@ -2175,7 +1875,7 @@
           "meaning": "MB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 462
+            "line": 441
           }
         },
         {
@@ -2183,7 +1883,7 @@
           "meaning": "PC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 463
+            "line": 442
           }
         },
         {
@@ -2191,30 +1891,30 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 464
+            "line": 443
           }
         }
       ],
       "constraints": [
         {
-          "text": "Must be valid every cycle",
+          "text": "Must be valid wherever its Value Required When condition holds",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 468
+            "line": 447
           }
         },
         {
           "text": "Required for all ALU operations",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 469
+            "line": 448
           }
         },
         {
           "text": "L is not an operand; the ALU reads L on its dedicated link input ([§7.3.1](#731-alu-evaluation))",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 470
+            "line": 449
           }
         }
       ],
@@ -2224,95 +1924,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 473
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 474
-          }
-        },
-        {
-          "micro_operation": "AC_CLEAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 475
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 476
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 477
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 478
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 479
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 480
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 481
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 482
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 483
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 484
+            "line": 452
           }
         },
         {
@@ -2320,12 +1932,121 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 485
+            "line": 453
           }
         },
         {
           "micro_operation": "MB_INC",
           "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 454
+          }
+        },
+        {
+          "micro_operation": "MQ_CLEAR",
+          "value": "0",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 455
+          }
+        },
+        {
+          "micro_operation": "PC_INC",
+          "value": "2",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 456
+          }
+        }
+      ],
+      "sources": {
+        "index": {
+          "document": "docs/04-control/20-control-output-definitions/00-index.md",
+          "line": 61
+        },
+        "definition": {
+          "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+          "section": "ALU_A_SRC",
+          "line": 426
+        }
+      }
+    },
+    {
+      "name": "ALU_B_SRC",
+      "category": "Select Signals",
+      "width": 1,
+      "control_word_role": "encoded",
+      "default_value": "0",
+      "explicit_value_required": "Conditionally",
+      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=5) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
+      "attributes": {
+        "mnemonic": "ALU_B_SRC",
+        "display_name": "ALU Input B Select",
+        "signal_class": "Select",
+        "purpose": "Select secondary ALU operand."
+      },
+      "values": [
+        {
+          "encoding": "0",
+          "meaning": "NONE",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 474
+          }
+        },
+        {
+          "encoding": "1",
+          "meaning": "MB",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 475
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "text": "NONE required for unary operations",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 479
+          }
+        },
+        {
+          "text": "AC and PC are not B operands; no micro-operation combines either with a second operand",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 480
+          }
+        },
+        {
+          "text": "L is not an operand; the ALU reads L on its dedicated link input ([§7.3.1](#731-alu-evaluation))",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 481
+          }
+        }
+      ],
+      "used_by_micro_operations": [
+        {
+          "micro_operation": "AC_AND_MB",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 484
+          }
+        },
+        {
+          "micro_operation": "ADD_AC_MB",
+          "value": "1",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 485
+          }
+        },
+        {
+          "micro_operation": "MB_INC",
+          "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
             "line": 486
@@ -2341,223 +2062,10 @@
         },
         {
           "micro_operation": "PC_INC",
-          "value": "2",
+          "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
             "line": 488
-          }
-        }
-      ],
-      "sources": {
-        "index": {
-          "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 61
-        },
-        "definition": {
-          "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-          "section": "ALU_A_SRC",
-          "line": 447
-        }
-      }
-    },
-    {
-      "name": "ALU_B_SRC",
-      "category": "Select Signals",
-      "width": 2,
-      "control_word_role": "encoded",
-      "default_value": "0",
-      "explicit_value_required": "Conditionally",
-      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=7) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
-      "attributes": {
-        "mnemonic": "ALU_B_SRC",
-        "display_name": "ALU Input B Select",
-        "signal_class": "Select",
-        "purpose": "Select secondary ALU operand."
-      },
-      "values": [
-        {
-          "encoding": "0",
-          "meaning": "NONE",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 506
-          }
-        },
-        {
-          "encoding": "1",
-          "meaning": "MB",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 507
-          }
-        },
-        {
-          "encoding": "2",
-          "meaning": "MQ",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 508
-          }
-        },
-        {
-          "encoding": "3",
-          "meaning": "FP_SR",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 509
-          }
-        }
-      ],
-      "constraints": [
-        {
-          "text": "NONE required for unary operations",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 513
-          }
-        },
-        {
-          "text": "AC and PC are not B operands; no micro-operation combines either with a second operand",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 514
-          }
-        },
-        {
-          "text": "L is not an operand; the ALU reads L on its dedicated link input ([§7.3.1](#731-alu-evaluation))",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 515
-          }
-        }
-      ],
-      "used_by_micro_operations": [
-        {
-          "micro_operation": "AC_AND_MB",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 518
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 519
-          }
-        },
-        {
-          "micro_operation": "AC_CLEAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 520
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 521
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 522
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "3",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 523
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 524
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 525
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 526
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 527
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 528
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 529
-          }
-        },
-        {
-          "micro_operation": "ADD_AC_MB",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 530
-          }
-        },
-        {
-          "micro_operation": "MB_INC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 531
-          }
-        },
-        {
-          "micro_operation": "MQ_CLEAR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 532
-          }
-        },
-        {
-          "micro_operation": "PC_INC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 533
           }
         }
       ],
@@ -2569,18 +2077,18 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "ALU_B_SRC",
-          "line": 492
+          "line": 460
         }
       }
     },
     {
       "name": "ALU_OP",
       "category": "Select Signals",
-      "width": 4,
+      "width": 2,
       "control_word_role": "encoded",
       "default_value": "0",
       "explicit_value_required": "Conditionally",
-      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=7) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
+      "value_required_when": "(IDB_DRIVE=1 AND IDB_SRC=5) OR PC_INC=1 OR (L_LOAD=1 AND L_OP=2)",
       "attributes": {
         "mnemonic": "ALU_OP",
         "display_name": "ALU Operation",
@@ -2593,7 +2101,7 @@
           "meaning": "ADD",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 551
+            "line": 506
           }
         },
         {
@@ -2601,119 +2109,23 @@
           "meaning": "AND",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 552
+            "line": 507
           }
         },
         {
           "encoding": "2",
-          "meaning": "OR",
+          "meaning": "INC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 553
+            "line": 508
           }
         },
         {
           "encoding": "3",
-          "meaning": "NOT",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 554
-          }
-        },
-        {
-          "encoding": "4",
-          "meaning": "INC",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 555
-          }
-        },
-        {
-          "encoding": "5",
-          "meaning": "ROR",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 556
-          }
-        },
-        {
-          "encoding": "6",
-          "meaning": "ROL",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 557
-          }
-        },
-        {
-          "encoding": "7",
-          "meaning": "RTR",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 558
-          }
-        },
-        {
-          "encoding": "10",
-          "meaning": "RTL",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 559
-          }
-        },
-        {
-          "encoding": "11",
-          "meaning": "BSW",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 560
-          }
-        },
-        {
-          "encoding": "12",
           "meaning": "CLEAR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 561
-          }
-        },
-        {
-          "encoding": "13",
-          "meaning": "reserved",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 562
-          }
-        },
-        {
-          "encoding": "14",
-          "meaning": "reserved",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 563
-          }
-        },
-        {
-          "encoding": "15",
-          "meaning": "reserved",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 564
-          }
-        },
-        {
-          "encoding": "16",
-          "meaning": "reserved",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 565
-          }
-        },
-        {
-          "encoding": "17",
-          "meaning": "reserved",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 566
+            "line": 509
           }
         }
       ],
@@ -2722,7 +2134,7 @@
           "text": "Result valid only if captured by a load signal",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 570
+            "line": 513
           }
         }
       ],
@@ -2732,95 +2144,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 573
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "11",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 574
-          }
-        },
-        {
-          "micro_operation": "AC_CLEAR",
-          "value": "12",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 575
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "3",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 576
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "4",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 577
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 578
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 579
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "6",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 580
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "5",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 581
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "10",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 582
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 583
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "12",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 584
+            "line": 516
           }
         },
         {
@@ -2828,31 +2152,31 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 585
+            "line": 517
           }
         },
         {
           "micro_operation": "MB_INC",
-          "value": "4",
+          "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 586
+            "line": 518
           }
         },
         {
           "micro_operation": "MQ_CLEAR",
-          "value": "12",
+          "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 587
+            "line": 519
           }
         },
         {
           "micro_operation": "PC_INC",
-          "value": "4",
+          "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 588
+            "line": 520
           }
         }
       ],
@@ -2864,7 +2188,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "ALU_OP",
-          "line": 537
+          "line": 492
         }
       }
     },
@@ -2888,7 +2212,7 @@
           "meaning": "Zero (hardwired 000)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 716
+            "line": 647
           }
         },
         {
@@ -2896,7 +2220,7 @@
           "meaning": "IB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 717
+            "line": 648
           }
         },
         {
@@ -2904,7 +2228,7 @@
           "meaning": "FP_DF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 718
+            "line": 649
           }
         },
         {
@@ -2912,7 +2236,7 @@
           "meaning": "AC[2:0]",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 719
+            "line": 650
           }
         },
         {
@@ -2920,7 +2244,7 @@
           "meaning": "IR_DF (IR[5:3])",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 720
+            "line": 651
           }
         },
         {
@@ -2928,7 +2252,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 721
+            "line": 652
           }
         },
         {
@@ -2936,7 +2260,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 722
+            "line": 653
           }
         },
         {
@@ -2944,7 +2268,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 723
+            "line": 654
           }
         }
       ],
@@ -2953,7 +2277,7 @@
           "text": "Sources 0 and 4 are hardwired datapath inputs; no control-word value field supplies them.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 727
+            "line": 658
           }
         }
       ],
@@ -2963,7 +2287,7 @@
           "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 730
+            "line": 661
           }
         },
         {
@@ -2971,7 +2295,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 731
+            "line": 662
           }
         },
         {
@@ -2979,7 +2303,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 732
+            "line": 663
           }
         },
         {
@@ -2987,7 +2311,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 733
+            "line": 664
           }
         },
         {
@@ -2995,7 +2319,7 @@
           "value": "4",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 734
+            "line": 665
           }
         }
       ],
@@ -3007,7 +2331,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "DF_SRC",
-          "line": 702
+          "line": 633
         }
       }
     },
@@ -3031,7 +2355,7 @@
           "meaning": "IB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 782
+            "line": 713
           }
         },
         {
@@ -3039,7 +2363,7 @@
           "meaning": "Zero (hardwired 000)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 783
+            "line": 714
           }
         },
         {
@@ -3047,7 +2371,7 @@
           "meaning": "FP_IF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 784
+            "line": 715
           }
         },
         {
@@ -3055,7 +2379,7 @@
           "meaning": "AC[5:3]",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 785
+            "line": 716
           }
         },
         {
@@ -3063,7 +2387,7 @@
           "meaning": "IR_IF (IR[5:3])",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 786
+            "line": 717
           }
         },
         {
@@ -3071,7 +2395,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 787
+            "line": 718
           }
         },
         {
@@ -3079,7 +2403,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 788
+            "line": 719
           }
         },
         {
@@ -3087,7 +2411,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 789
+            "line": 720
           }
         }
       ],
@@ -3096,7 +2420,7 @@
           "text": "Sources 1 and 4 are hardwired datapath inputs; no control-word value field supplies them.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 793
+            "line": 724
           }
         }
       ],
@@ -3106,7 +2430,7 @@
           "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 796
+            "line": 727
           }
         },
         {
@@ -3114,7 +2438,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 797
+            "line": 728
           }
         },
         {
@@ -3122,7 +2446,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 798
+            "line": 729
           }
         },
         {
@@ -3130,7 +2454,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 799
+            "line": 730
           }
         },
         {
@@ -3138,7 +2462,7 @@
           "value": "4",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 800
+            "line": 731
           }
         }
       ],
@@ -3150,7 +2474,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "DIF_SRC",
-          "line": 768
+          "line": 699
         }
       }
     },
@@ -3166,7 +2490,7 @@
         "mnemonic": "EA_ADDR_SRC",
         "display_name": "EA_ADDR Source Select",
         "signal_class": "Select",
-        "purpose": "Selects the source input for EA_ADDR."
+        "purpose": "Selects the source input for EA_ADDR. The IR address formation unit forms IR[6:0] with the page from MA[11:7], or zero."
       },
       "values": [
         {
@@ -3174,7 +2498,7 @@
           "meaning": "IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 846
+            "line": 776
           }
         },
         {
@@ -3182,7 +2506,7 @@
           "meaning": "IR address formation unit",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 847
+            "line": 777
           }
         }
       ],
@@ -3191,7 +2515,7 @@
           "text": "IDB path requires IDB_DRIVE asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 851
+            "line": 781
           }
         }
       ],
@@ -3201,7 +2525,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 854
+            "line": 784
           }
         },
         {
@@ -3209,15 +2533,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 855
-          }
-        },
-        {
-          "micro_operation": "PC_TO_EA_ADDR",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 856
+            "line": 785
           }
         }
       ],
@@ -3229,7 +2545,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "EA_ADDR_SRC",
-          "line": 832
+          "line": 762
         }
       }
     },
@@ -3253,7 +2569,7 @@
           "meaning": "Zero (hardwired 000)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1156
+            "line": 1062
           }
         },
         {
@@ -3261,7 +2577,7 @@
           "meaning": "DIF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1157
+            "line": 1063
           }
         },
         {
@@ -3269,7 +2585,7 @@
           "meaning": "FP_IF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1158
+            "line": 1064
           }
         },
         {
@@ -3277,7 +2593,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1159
+            "line": 1065
           }
         }
       ],
@@ -3286,7 +2602,7 @@
           "text": "Source 0 is a hardwired constant; no control-word value field supplies it.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1163
+            "line": 1069
           }
         }
       ],
@@ -3296,7 +2612,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1166
+            "line": 1072
           }
         },
         {
@@ -3304,7 +2620,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1167
+            "line": 1073
           }
         },
         {
@@ -3312,7 +2628,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1168
+            "line": 1074
           }
         }
       ],
@@ -3324,7 +2640,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IF_SRC",
-          "line": 1142
+          "line": 1048
         }
       }
     },
@@ -3348,7 +2664,7 @@
           "meaning": "AC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 993
+            "line": 910
           }
         },
         {
@@ -3356,7 +2672,7 @@
           "meaning": "PC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 994
+            "line": 911
           }
         },
         {
@@ -3364,47 +2680,47 @@
           "meaning": "MB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 995
+            "line": 912
           }
         },
         {
           "encoding": "3",
-          "meaning": "MQ",
+          "meaning": "FP_SR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 996
+            "line": 913
           }
         },
         {
           "encoding": "4",
-          "meaning": "FP_SR",
+          "meaning": "EA_ADDR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 997
+            "line": 914
           }
         },
         {
           "encoding": "5",
-          "meaning": "EA_ADDR",
+          "meaning": "ALU",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 998
+            "line": 915
           }
         },
         {
           "encoding": "6",
-          "meaning": "IR",
+          "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 999
+            "line": 916
           }
         },
         {
           "encoding": "7",
-          "meaning": "ALU",
+          "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1000
+            "line": 917
           }
         }
       ],
@@ -3413,119 +2729,31 @@
           "text": "Requires IDB_DRIVE = 1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1004
+            "line": 921
           }
         },
         {
           "text": "Exactly one source selected per cycle",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1005
+            "line": 922
           }
         },
         {
           "text": "Reserved values must not be used",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1006
+            "line": 923
           }
         }
       ],
       "used_by_micro_operations": [
         {
           "micro_operation": "AC_AND_MB",
-          "value": "7",
+          "value": "5",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1009
-          }
-        },
-        {
-          "micro_operation": "AC_BSW",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1010
-          }
-        },
-        {
-          "micro_operation": "AC_CLEAR",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1011
-          }
-        },
-        {
-          "micro_operation": "AC_COMP",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1012
-          }
-        },
-        {
-          "micro_operation": "AC_INC",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1013
-          }
-        },
-        {
-          "micro_operation": "AC_MQ_SWAP",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1014
-          }
-        },
-        {
-          "micro_operation": "AC_OR_FP_SR",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1015
-          }
-        },
-        {
-          "micro_operation": "AC_OR_MQ",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1016
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1017
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1018
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1019
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1020
+            "line": 926
           }
         },
         {
@@ -3533,39 +2761,31 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1021
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "7",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1022
+            "line": 927
           }
         },
         {
           "micro_operation": "ADD_AC_MB",
-          "value": "7",
+          "value": "5",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1023
+            "line": 928
           }
         },
         {
           "micro_operation": "FP_SR_TO_PC",
-          "value": "4",
+          "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1024
+            "line": 929
           }
         },
         {
           "micro_operation": "MB_INC",
-          "value": "7",
+          "value": "5",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1025
+            "line": 930
           }
         },
         {
@@ -3573,31 +2793,31 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1026
+            "line": 931
+          }
+        },
+        {
+          "micro_operation": "MB_TO_PC",
+          "value": "2",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 932
           }
         },
         {
           "micro_operation": "MQ_CLEAR",
-          "value": "7",
+          "value": "5",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1027
+            "line": 933
           }
         },
         {
           "micro_operation": "PC_LOAD_EA_ADDR",
-          "value": "5",
+          "value": "4",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1028
-          }
-        },
-        {
-          "micro_operation": "PC_TO_EA_ADDR",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1029
+            "line": 934
           }
         },
         {
@@ -3605,7 +2825,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1030
+            "line": 935
           }
         }
       ],
@@ -3617,7 +2837,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IDB_SRC",
-          "line": 979
+          "line": 896
         }
       }
     },
@@ -3641,15 +2861,15 @@
           "meaning": "CLEAR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1371
+            "line": 1265
           }
         },
         {
           "encoding": "1",
-          "meaning": "COMP",
+          "meaning": "OPR pass unit link (OPR)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1372
+            "line": 1266
           }
         },
         {
@@ -3657,7 +2877,7 @@
           "meaning": "ALU_LINK",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1373
+            "line": 1267
           }
         },
         {
@@ -3665,7 +2885,7 @@
           "meaning": "AC[11]",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1374
+            "line": 1268
           }
         }
       ],
@@ -3674,56 +2894,24 @@
           "text": "ALU_LINK loads the ALU link output ([§7.3.1](#731-alu-evaluation)) into L",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1378
+            "line": 1272
           }
         },
         {
           "text": "AC[11] loads the pre-TP value of AC[11] into L without modifying AC.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1379
+            "line": 1273
           }
         }
       ],
       "used_by_micro_operations": [
         {
-          "micro_operation": "AC_INC",
-          "value": "2",
+          "micro_operation": "OPR_PASS",
+          "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1382
-          }
-        },
-        {
-          "micro_operation": "AC_RAL",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1383
-          }
-        },
-        {
-          "micro_operation": "AC_RAR",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1384
-          }
-        },
-        {
-          "micro_operation": "AC_RTL",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1385
-          }
-        },
-        {
-          "micro_operation": "AC_RTR",
-          "value": "2",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1386
+            "line": 1276
           }
         },
         {
@@ -3731,7 +2919,7 @@
           "value": "3",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1387
+            "line": 1277
           }
         },
         {
@@ -3739,7 +2927,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1388
+            "line": 1278
           }
         },
         {
@@ -3747,15 +2935,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1389
-          }
-        },
-        {
-          "micro_operation": "L_COMP",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1390
+            "line": 1279
           }
         }
       ],
@@ -3767,7 +2947,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "L_OP",
-          "line": 1357
+          "line": 1251
         }
       }
     },
@@ -3791,7 +2971,7 @@
           "meaning": "PC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1436
+            "line": 1325
           }
         },
         {
@@ -3799,7 +2979,7 @@
           "meaning": "EA_ADDR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1437
+            "line": 1326
           }
         },
         {
@@ -3807,7 +2987,7 @@
           "meaning": "Zero (hardwired 0000)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1438
+            "line": 1327
           }
         },
         {
@@ -3815,7 +2995,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1439
+            "line": 1328
           }
         }
       ],
@@ -3826,7 +3006,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1445
+            "line": 1334
           }
         },
         {
@@ -3834,7 +3014,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1446
+            "line": 1335
           }
         },
         {
@@ -3842,7 +3022,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1447
+            "line": 1336
           }
         }
       ],
@@ -3854,7 +3034,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MA_SRC",
-          "line": 1422
+          "line": 1311
         }
       }
     },
@@ -3878,7 +3058,7 @@
           "meaning": "IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1495
+            "line": 1384
           }
         },
         {
@@ -3886,7 +3066,7 @@
           "meaning": "MDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1496
+            "line": 1385
           }
         },
         {
@@ -3894,7 +3074,7 @@
           "meaning": "FP_SR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1497
+            "line": 1386
           }
         },
         {
@@ -3902,7 +3082,7 @@
           "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1498
+            "line": 1387
           }
         }
       ],
@@ -3911,14 +3091,14 @@
           "text": "IDB path requires IDB_DRIVE asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1502
+            "line": 1391
           }
         },
         {
           "text": "MDB path used for memory reads",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1503
+            "line": 1392
           }
         }
       ],
@@ -3928,7 +3108,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1506
+            "line": 1395
           }
         },
         {
@@ -3936,7 +3116,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1507
+            "line": 1396
           }
         },
         {
@@ -3944,7 +3124,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1508
+            "line": 1397
           }
         },
         {
@@ -3952,7 +3132,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1509
+            "line": 1398
           }
         },
         {
@@ -3960,7 +3140,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1510
+            "line": 1399
           }
         }
       ],
@@ -3972,7 +3152,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MB_SRC",
-          "line": 1481
+          "line": 1370
         }
       }
     },
@@ -3996,7 +3176,7 @@
           "meaning": "Memory",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1554
+            "line": 1442
           }
         },
         {
@@ -4004,7 +3184,7 @@
           "meaning": "MB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1555
+            "line": 1443
           }
         },
         {
@@ -4012,15 +3192,15 @@
           "meaning": "FP_SR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1556
+            "line": 1444
           }
         },
         {
           "encoding": "3",
-          "meaning": "DMA",
+          "meaning": "reserved",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1557
+            "line": 1445
           }
         }
       ],
@@ -4029,7 +3209,21 @@
           "text": "Must contain a valid encoding in every control word",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1561
+            "line": 1449
+          }
+        },
+        {
+          "text": "Memory means the CPU does not drive MDB: memory drives it for a read, or a DMA controller in DMA",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1450
+          }
+        },
+        {
+          "text": "In DMA the CPU's MDB driver is released and the controller drives MDB; no encoding selects a DMA source",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1451
           }
         }
       ],
@@ -4039,7 +3233,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1564
+            "line": 1454
           }
         },
         {
@@ -4047,7 +3241,7 @@
           "value": "2",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1565
+            "line": 1455
           }
         },
         {
@@ -4055,7 +3249,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1566
+            "line": 1456
           }
         }
       ],
@@ -4067,7 +3261,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MDB_SRC",
-          "line": 1540
+          "line": 1428
         }
       }
     },
@@ -4091,7 +3285,7 @@
           "meaning": "IF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1584
+            "line": 1474
           }
         },
         {
@@ -4099,7 +3293,7 @@
           "meaning": "DF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1585
+            "line": 1475
           }
         }
       ],
@@ -4108,28 +3302,28 @@
           "text": "Selects the MFB driver during CPU-initiated memory operations",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1589
+            "line": 1479
           }
         },
         {
           "text": "Governs the address field only; must not be conflated with data-side selects (MDB_SRC)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1590
+            "line": 1480
           }
         },
         {
-          "text": "Console EXAM/DEP use MFB_SRC = IF",
+          "text": "Console EXAMINE and DEPOSIT use MFB_SRC = IF",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1591
+            "line": 1481
           }
         },
         {
           "text": "During MS = DMA, the CPU does not drive MFB; MFB_SRC has no effect",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1592
+            "line": 1482
           }
         }
       ],
@@ -4142,7 +3336,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MFB_SRC",
-          "line": 1570
+          "line": 1460
         }
       }
     },
@@ -4166,34 +3360,26 @@
           "meaning": "IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1638
+            "line": 1527
           }
         },
         {
           "encoding": "1",
-          "meaning": "AC",
+          "meaning": "OPR pass unit MQ output",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1639
+            "line": 1528
           }
         }
       ],
       "constraints": [],
       "used_by_micro_operations": [
         {
-          "micro_operation": "AC_MQ_SWAP",
+          "micro_operation": "OPR_PASS_TO_MQ",
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1645
-          }
-        },
-        {
-          "micro_operation": "AC_TO_MQ_AND_CLEAR_AC",
-          "value": "1",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1646
+            "line": 1534
           }
         },
         {
@@ -4201,7 +3387,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1647
+            "line": 1535
           }
         }
       ],
@@ -4213,14 +3399,14 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MQ_SRC",
-          "line": 1624
+          "line": 1513
         }
       }
     },
     {
       "name": "PC_SRC",
       "category": "Select Signals",
-      "width": 1,
+      "width": 2,
       "control_word_role": "encoded",
       "default_value": "0",
       "explicit_value_required": "Conditionally",
@@ -4237,7 +3423,7 @@
           "meaning": "IDB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1724
+            "line": 1614
           }
         },
         {
@@ -4245,7 +3431,23 @@
           "meaning": "Constant 0001 (hardwired)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1725
+            "line": 1615
+          }
+        },
+        {
+          "encoding": "2",
+          "meaning": "IR address formation unit",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1616
+          }
+        },
+        {
+          "encoding": "3",
+          "meaning": "reserved",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1617
           }
         }
       ],
@@ -4254,14 +3456,14 @@
           "text": "When PC_LOAD = 1:",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1729
+            "line": 1621
           }
         },
         {
           "text": "selected source must be fully driven and valid",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1730
+            "line": 1622
           }
         }
       ],
@@ -4271,7 +3473,23 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1733
+            "line": 1625
+          }
+        },
+        {
+          "micro_operation": "IR_ADDR_TO_PC",
+          "value": "2",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1626
+          }
+        },
+        {
+          "micro_operation": "MB_TO_PC",
+          "value": "0",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1627
           }
         },
         {
@@ -4279,7 +3497,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1734
+            "line": 1628
           }
         },
         {
@@ -4287,7 +3505,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1735
+            "line": 1629
           }
         }
       ],
@@ -4299,7 +3517,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "PC_SRC",
-          "line": 1710
+          "line": 1600
         }
       }
     },
@@ -4323,7 +3541,7 @@
           "meaning": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 633
+            "line": 565
           }
         },
         {
@@ -4331,7 +3549,7 @@
           "meaning": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 634
+            "line": 566
           }
         }
       ],
@@ -4340,7 +3558,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 638
+            "line": 570
           }
         }
       ],
@@ -4350,7 +3568,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 641
+            "line": 573
           }
         },
         {
@@ -4358,7 +3576,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 642
+            "line": 574
           }
         }
       ],
@@ -4370,7 +3588,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "CIFP_VAL",
-          "line": 619
+          "line": 551
         }
       }
     },
@@ -4394,14 +3612,21 @@
           "text": "Must be stable when sampled",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 665
+            "line": 597
           }
         },
         {
           "text": "No effect unless explicitly consumed",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 666
+            "line": 598
+          }
+        },
+        {
+          "text": "Supplied by the selected controller on DB, not by the control word; read through AC_SRC = DB (DB_READ_TO_AC)",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 599
           }
         }
       ],
@@ -4414,7 +3639,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "DB_INPUT",
-          "line": 646
+          "line": 578
         }
       }
     },
@@ -4438,42 +3663,42 @@
           "text": "GTF_FLAGS is a combinational datapath value and is not stored state.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 894
+            "line": 823
           }
         },
         {
-          "text": "/INT_REQ must be synchronized and stable when GTF_FLAGS is consumed.",
+          "text": "/INT_REQ must be stable when GTF_FLAGS is consumed ([External Inputs §7](../10-control-input-definitions/04-external-inputs.md#int_req)).",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 895
+            "line": 824
           }
         },
         {
           "text": "GTF_FLAGS has no effect unless AC_SRC selects GTF_FLAGS and AC_LOAD is asserted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 896
+            "line": 825
           }
         },
         {
           "text": "GTF_FLAGS is ORed into AC.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 897
+            "line": 826
           }
         },
         {
           "text": "AC must have been cleared at the preceding TP when GTF_FLAGS is consumed by GTF.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 898
+            "line": 827
           }
         },
         {
           "text": "Observing /INT_REQ does not acknowledge, clear, or consume any controller interrupt condition.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 899
+            "line": 828
           }
         }
       ],
@@ -4486,7 +3711,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "GTF_FLAGS",
-          "line": 860
+          "line": 789
         }
       }
     },
@@ -4510,7 +3735,7 @@
           "meaning": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1077
+            "line": 982
           }
         },
         {
@@ -4518,7 +3743,7 @@
           "meaning": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1078
+            "line": 983
           }
         }
       ],
@@ -4527,7 +3752,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1082
+            "line": 987
           }
         }
       ],
@@ -4537,7 +3762,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1085
+            "line": 990
           }
         },
         {
@@ -4545,7 +3770,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1086
+            "line": 991
           }
         }
       ],
@@ -4557,7 +3782,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IE_VAL",
-          "line": 1063
+          "line": 968
         }
       }
     },
@@ -4576,7 +3801,15 @@
         "purpose": "Represents the concatenation of IF and DF"
       },
       "values": [],
-      "constraints": [],
+      "constraints": [
+        {
+          "text": "Supplied by the datapath, not by the control word; read by IF_DF_TO_IB",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1016
+          }
+        }
+      ],
       "used_by_micro_operations": [],
       "sources": {
         "index": {
@@ -4586,7 +3819,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IF_DF_COMBINED",
-          "line": 1090
+          "line": 995
         }
       }
     },
@@ -4610,7 +3843,7 @@
           "meaning": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1213
+            "line": 1119
           }
         },
         {
@@ -4618,7 +3851,7 @@
           "meaning": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1214
+            "line": 1120
           }
         }
       ],
@@ -4627,7 +3860,7 @@
           "text": "Uses direct load path (no ALU or IDB involvement)",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1218
+            "line": 1124
           }
         }
       ],
@@ -4637,7 +3870,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1221
+            "line": 1127
           }
         },
         {
@@ -4645,7 +3878,7 @@
           "value": "1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1222
+            "line": 1128
           }
         }
       ],
@@ -4657,7 +3890,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "II_VAL",
-          "line": 1199
+          "line": 1105
         }
       }
     },
@@ -4681,7 +3914,7 @@
           "meaning": "NONE",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1276
+            "line": 1178
           }
         },
         {
@@ -4689,7 +3922,7 @@
           "meaning": "READ",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1277
+            "line": 1179
           }
         },
         {
@@ -4697,7 +3930,7 @@
           "meaning": "WRITE",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1278
+            "line": 1180
           }
         },
         {
@@ -4705,7 +3938,7 @@
           "meaning": "invalid",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1279
+            "line": 1181
           }
         }
       ],
@@ -4714,55 +3947,53 @@
           "text": "READ is selected when IO_READ_REQ is accepted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1284
+            "line": 1186
           }
         },
         {
           "text": "WRITE is selected when IO_WRITE_REQ is accepted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1285
+            "line": 1187
           }
         },
         {
           "text": "NONE is selected when a completed transfer is cleared without replacement.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1286
+            "line": 1188
           }
         },
         {
           "text": "If completion and request acceptance occur at the same TP, the newly accepted direction is selected instead of NONE.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1287
+            "line": 1189
           }
         },
         {
           "text": "Encoding 3 must never be selected.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1288
+            "line": 1190
           }
         },
         {
           "text": "The value has no effect unless IOT_TRANSFER_LOAD is asserted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1289
+            "line": 1191
           }
-        }
-      ],
-      "used_by_micro_operations": [
+        },
         {
-          "micro_operation": "IOT_TRANSFER_CLEAR",
-          "value": "0",
+          "text": "Assigned only by direct control ([Pending External-IOT Transfer Value](../30-direct-control-definitions/01-sequencing-and-internal-control.md#55-pending-external-iot-transfer-value)).",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1293
+            "line": 1192
           }
         }
       ],
+      "used_by_micro_operations": [],
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
@@ -4771,7 +4002,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "IOT_TRANSFER_VAL",
-          "line": 1261
+          "line": 1163
         }
       }
     },
@@ -4795,21 +4026,28 @@
           "text": "Must be valid when sampled",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1532
+            "line": 1421
           }
         },
         {
           "text": "Only used during memory read operations",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1533
+            "line": 1422
           }
         },
         {
           "text": "Not interchangeable with IDB or DB sources",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
-            "line": 1534
+            "line": 1423
+          }
+        },
+        {
+          "text": "Supplied by the datapath, not by the control word; read through MB_SRC = MDB (MEM_READ_TO_MB) and by IR's instruction load (MDB_TO_IR)",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
+            "line": 1424
           }
         }
       ],
@@ -4822,7 +4060,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/01-microarchitectural-control-signals.md",
           "section": "MDB_INPUT",
-          "line": 1514
+          "line": 1403
         }
       }
     },
@@ -4847,7 +4085,7 @@
           "meaning": "asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 109
+            "line": 111
           }
         },
         {
@@ -4855,7 +4093,7 @@
           "meaning": "deasserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 110
+            "line": 112
           }
         }
       ],
@@ -4864,42 +4102,42 @@
           "text": "must not be asserted simultaneously with /WR",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 128
+            "line": 130
           }
         },
         {
           "text": "does not imply data transfer into any register",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 129
+            "line": 131
           }
         },
         {
           "text": "does not define MDB validity or timing behavior",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 130
+            "line": 132
           }
         },
         {
           "text": "does not select the memory address source",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 131
+            "line": 133
           }
         },
         {
           "text": "does not select the MDB data source",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 132
+            "line": 134
           }
         },
         {
           "text": "must be paired with [MEM_READ_TO_MB](../../03-microarchitecture/02-micro-operations.md#mem_read_to_mb) or DMA",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 133
+            "line": 135
           }
         }
       ],
@@ -4909,7 +4147,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 136
+            "line": 138
           }
         }
       ],
@@ -4921,7 +4159,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "Memory Read (/RD)",
-          "line": 94
+          "line": 96
         }
       }
     },
@@ -4946,7 +4184,7 @@
           "meaning": "asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 155
+            "line": 157
           }
         },
         {
@@ -4954,7 +4192,7 @@
           "meaning": "deasserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 156
+            "line": 158
           }
         }
       ],
@@ -4963,28 +4201,28 @@
           "text": "must not be asserted simultaneously with /RD",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 174
+            "line": 176
           }
         },
         {
           "text": "does not select the memory address source",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 175
+            "line": 177
           }
         },
         {
           "text": "does not select the MDB data source",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 176
+            "line": 178
           }
         },
         {
           "text": "must be paired with a valid memory-write μop or DMA",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 177
+            "line": 179
           }
         }
       ],
@@ -4994,7 +4232,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 180
+            "line": 182
           }
         },
         {
@@ -5002,7 +4240,7 @@
           "value": "0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 181
+            "line": 183
           }
         }
       ],
@@ -5014,87 +4252,7 @@
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "Memory Write (/WR)",
-          "line": 140
-        }
-      }
-    },
-    {
-      "name": "/DMA_GRANT",
-      "category": "Memory Interface",
-      "width": 1,
-      "control_word_role": "derived",
-      "default_value": "1",
-      "explicit_value_required": "No",
-      "value_required_when": "Always",
-      "attributes": {
-        "mnemonic": "/DMA_GRANT",
-        "display_name": "DMA Grant",
-        "polarity": "Active-low",
-        "domain": "Architectural",
-        "description": "Indicates that the CPU is in MS = DMA and has released normal CPU ownership of the memory interface."
-      },
-      "values": [],
-      "constraints": [
-        {
-          "text": "must be generated only by the MS_EFF decode",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 314
-          }
-        },
-        {
-          "text": "must not be asserted during normal instruction execution",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 315
-          }
-        },
-        {
-          "text": "must not be asserted concurrently with CPU-initiated /RD or /WR",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 316
-          }
-        },
-        {
-          "text": "does not itself define DMA address, data, direction, or device selection",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 317
-          }
-        },
-        {
-          "text": "does not modify CPU architectural state",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 318
-          }
-        },
-        {
-          "text": "does not modify RUN or HLT_REQ",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 319
-          }
-        },
-        {
-          "text": "external DMA ownership and multi-device arbitration are outside CPU control and must be resolved before or during DMA service",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 320
-          }
-        }
-      ],
-      "used_by_micro_operations": [],
-      "sources": {
-        "index": {
-          "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 104
-        },
-        "definition": {
-          "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-          "section": "/DMA_GRANT",
-          "line": 268
+          "line": 142
         }
       }
     },
@@ -5102,14 +4260,14 @@
       "name": "/DB_READ",
       "category": "I/O Interface",
       "width": 1,
-      "control_word_role": "encoded",
+      "control_word_role": "derived",
       "default_value": "1",
-      "explicit_value_required": "Yes",
+      "explicit_value_required": "No",
       "value_required_when": "Always",
       "attributes": {
         "mnemonic": "/DB_READ",
         "display_name": "DB Read",
-        "description": "Indicates that the CPU is performing an I/O read operation and will sample the System Data Bus (DB) during this timing state.",
+        "description": "Indicates that the CPU is performing an I/O read operation and will sample the System Data Bus (DB) during this timing state. It is decoded from IOT_TRANSFER = READ within DB_VALID (section 3.2), not stored in the control word.",
         "polarity": "Active-low (/DB_READ)"
       },
       "values": [
@@ -5118,7 +4276,7 @@
           "meaning": "asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 199
+            "line": 201
           }
         },
         {
@@ -5126,7 +4284,7 @@
           "meaning": "deasserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 200
+            "line": 202
           }
         }
       ],
@@ -5135,50 +4293,41 @@
           "text": "Must not be asserted concurrently with /DB_WRITE",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 216
+            "line": 218
           }
         },
         {
           "text": "Must not be asserted without DB_READ_TO_AC",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 217
+            "line": 219
           }
         },
         {
           "text": "CPU must not drive DB while /DB_READ is asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 218
+            "line": 220
           }
         },
         {
           "text": "DB must be driven by at most one external device",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 219
+            "line": 221
           }
         }
       ],
-      "used_by_micro_operations": [
-        {
-          "micro_operation": "DB_READ_TO_AC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 222
-          }
-        }
-      ],
+      "used_by_micro_operations": [],
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 110
+          "line": 109
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "/DB_READ",
-          "line": 185
+          "line": 187
         }
       }
     },
@@ -5186,14 +4335,14 @@
       "name": "/DB_WRITE",
       "category": "I/O Interface",
       "width": 1,
-      "control_word_role": "encoded",
+      "control_word_role": "derived",
       "default_value": "1",
-      "explicit_value_required": "Yes",
+      "explicit_value_required": "No",
       "value_required_when": "Always",
       "attributes": {
         "mnemonic": "/DB_WRITE",
         "display_name": "DB Write",
-        "description": "Indicates that the CPU is performing an I/O write operation and will drive the System Data Bus (DB) during this timing state.",
+        "description": "Indicates that the CPU is performing an I/O write operation and will drive the System Data Bus (DB) during this timing state. It is decoded from IOT_TRANSFER = WRITE within DB_VALID (section 3.2), not stored in the control word, and the same decode enables the CPU's drive of AC onto DB. No micro-operation is involved.",
         "polarity": "Active-low (/DB_WRITE)"
       },
       "values": [
@@ -5202,7 +4351,7 @@
           "meaning": "asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 240
+            "line": 239
           }
         },
         {
@@ -5210,7 +4359,7 @@
           "meaning": "deasserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 241
+            "line": 240
           }
         }
       ],
@@ -5219,50 +4368,34 @@
           "text": "Must not be asserted concurrently with /DB_READ",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 257
-          }
-        },
-        {
-          "text": "Must not be asserted without DB_WRITE_FROM_AC",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 258
+            "line": 255
           }
         },
         {
           "text": "CPU is the sole driver of DB when this signal is asserted",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 259
+            "line": 256
           }
         },
         {
           "text": "External devices must not drive DB during this interval",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 260
+            "line": 257
           }
         }
       ],
-      "used_by_micro_operations": [
-        {
-          "micro_operation": "DB_WRITE_FROM_AC",
-          "value": "0",
-          "source": {
-            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 264
-          }
-        }
-      ],
+      "used_by_micro_operations": [],
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 111
+          "line": 110
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "/DB_WRITE",
-          "line": 226
+          "line": 225
         }
       }
     },
@@ -5279,71 +4412,71 @@
         "display_name": "System Initialization",
         "polarity": "Active-low",
         "domain": "Architectural",
-        "description": "System-wide reset signal to the I/O controllers, asserted by CAF, an accepted front-panel CLEAR operation, or the power-on reset."
+        "description": "System-wide reset signal to the I/O controllers, asserted by CAF, an accepted front-panel CLEAR or START operation, or the power-on reset."
       },
       "values": [],
       "constraints": [
         {
-          "text": "front-panel CLEAR is accepted only when RUN = 0",
+          "text": "front-panel CLEAR and START are accepted only when RUN = 0",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 508
+            "line": 500
           }
         },
         {
-          "text": "front-panel CLEAR is ignored when RUN = 1",
+          "text": "front-panel CLEAR and START are ignored when RUN = 1",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 509
+            "line": 501
           }
         },
         {
-          "text": "one /INITIALIZE assertion is generated per distinct accepted front-panel CLEAR press",
+          "text": "one /INITIALIZE assertion is generated per distinct accepted front-panel CLEAR or START press",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 510
+            "line": 502
           }
         },
         {
-          "text": "a held front-panel CLEAR input must not generate repeated /INITIALIZE assertions",
+          "text": "a held front-panel CLEAR or START input must not generate repeated /INITIALIZE assertions",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 511
+            "line": 503
           }
         },
         {
-          "text": "front-panel CLEAR is re-armed only after the synchronized input is released",
+          "text": "front-panel CLEAR and START are re-armed only after the synchronized input is released",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 512
+            "line": 504
           }
         },
         {
           "text": "CAF has no effect unless execution reaches EXECUTE TP4",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 513
+            "line": 505
           }
         },
         {
-          "text": "CAF and front-panel CLEAR produce the same initialization result",
+          "text": "CAF, front-panel CLEAR, and front-panel START produce the same controller initialization",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 514
+            "line": 506
           }
         },
         {
           "text": "/INITIALIZE does not modify II, CIFP, DIF, IF, DF, or IB",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 515
+            "line": 507
           }
         },
         {
           "text": "controller-specific initialized states are defined in the corresponding controller documents",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 516
+            "line": 508
           }
         }
       ],
@@ -5351,12 +4484,12 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 112
+          "line": 111
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "System Initialization (/INITIALIZE)",
-          "line": 445
+          "line": 436
         }
       }
     },
@@ -5381,28 +4514,28 @@
           "text": "Meaningful to external controllers only while IOT_ACTIVE is asserted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 363
+            "line": 355
           }
         },
         {
           "text": "Must not be modified by a micro-operation.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 364
+            "line": 356
           }
         },
         {
           "text": "Does not imply data transfer or direction.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 365
+            "line": 357
           }
         },
         {
           "text": "Does not define device behavior.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 366
+            "line": 358
           }
         }
       ],
@@ -5410,12 +4543,12 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 113
+          "line": 112
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "I/O Address Bus (IOA[5:0])",
-          "line": 328
+          "line": 321
         }
       }
     },
@@ -5440,35 +4573,35 @@
           "text": "Does not select a controller.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 392
+            "line": 384
           }
         },
         {
           "text": "Does not directly determine DB direction.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 393
+            "line": 385
           }
         },
         {
           "text": "Does not define controller behavior.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 394
+            "line": 386
           }
         },
         {
           "text": "Must not be interpreted unless IOT_ACTIVE is asserted.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 395
+            "line": 387
           }
         },
         {
           "text": "Must not be modified by a micro-operation.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 396
+            "line": 388
           }
         }
       ],
@@ -5476,12 +4609,12 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 114
+          "line": 113
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "I/O Operation Field (IOP[2:0])",
-          "line": 370
+          "line": 362
         }
       }
     },
@@ -5498,7 +4631,7 @@
         "display_name": "External IOT Active",
         "polarity": "Active-high",
         "domain": "Architectural",
-        "description": "Identifies execution of an external IOT and qualifies IOA, IOP, controller responses, and I/O wait behavior."
+        "description": "Identifies execution of an external IOT and qualifies IOA, IOP, and the controller responses. The external-IOT timing is fixed; there is no wait signal ([I/O Timing §5](../../07-io/03-io-timing.md))."
       },
       "values": [],
       "constraints": [
@@ -5506,21 +4639,21 @@
           "text": "Does not itself cause data movement.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 433
+            "line": 425
           }
         },
         {
           "text": "Does not itself cause controller state change.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 434
+            "line": 426
           }
         },
         {
           "text": "Must be paired with IOA, IOP, TS, and TP according to the controller contract.",
           "source": {
             "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
-            "line": 435
+            "line": 427
           }
         }
       ],
@@ -5528,12 +4661,137 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 115
+          "line": 114
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
           "section": "External IOT Active (IOT_ACTIVE)",
-          "line": 402
+          "line": 394
+        }
+      }
+    },
+    {
+      "name": "/DMA_GRANT",
+      "category": "DMA Interface",
+      "width": 1,
+      "control_word_role": "derived",
+      "default_value": "1",
+      "explicit_value_required": "No",
+      "value_required_when": "Always",
+      "attributes": {
+        "mnemonic": "/DMA_GRANT",
+        "display_name": "DMA Grant",
+        "polarity": "Active-low",
+        "domain": "Architectural",
+        "description": "Indicates that the CPU is in MS = DMA and has released normal CPU ownership of the memory interface."
+      },
+      "values": [],
+      "constraints": [
+        {
+          "text": "must be generated only by the MS_EFF decode",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 307
+          }
+        },
+        {
+          "text": "must not be asserted during normal instruction execution",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 308
+          }
+        },
+        {
+          "text": "must not be asserted concurrently with CPU-initiated /RD or /WR",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 309
+          }
+        },
+        {
+          "text": "does not itself define DMA address, data, direction, or device selection",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 310
+          }
+        },
+        {
+          "text": "does not modify CPU architectural state",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 311
+          }
+        },
+        {
+          "text": "does not modify RUN or HLT_REQ",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 312
+          }
+        },
+        {
+          "text": "external DMA ownership and multi-device arbitration are outside CPU control and must be resolved before or during DMA service",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 313
+          }
+        }
+      ],
+      "used_by_micro_operations": [],
+      "sources": {
+        "index": {
+          "document": "docs/04-control/20-control-output-definitions/00-index.md",
+          "line": 118
+        },
+        "definition": {
+          "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+          "section": "/DMA_GRANT",
+          "line": 261
+        }
+      }
+    },
+    {
+      "name": "INSTR_END",
+      "category": "DMA Interface",
+      "width": 1,
+      "control_word_role": "derived",
+      "default_value": "0",
+      "explicit_value_required": "No",
+      "value_required_when": "Always",
+      "attributes": {
+        "mnemonic": "INSTR_END",
+        "display_name": "Instruction End",
+        "polarity": "Active-high",
+        "domain": "Architectural",
+        "description": "Marks the TS4 of an instruction's last major state, at whose TP4 the instruction completes."
+      },
+      "values": [],
+      "constraints": [
+        {
+          "text": "must be generated only by this decode",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 548
+          }
+        },
+        {
+          "text": "does not modify CPU architectural state",
+          "source": {
+            "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+            "line": 549
+          }
+        }
+      ],
+      "used_by_micro_operations": [],
+      "sources": {
+        "index": {
+          "document": "docs/04-control/20-control-output-definitions/00-index.md",
+          "line": 119
+        },
+        "definition": {
+          "document": "docs/04-control/20-control-output-definitions/02-architectural-control-signals.md",
+          "section": "Instruction End (INSTR_END)",
+          "line": 512
         }
       }
     },
@@ -5544,7 +4802,7 @@
       "control_word_role": "encoded",
       "default_value": "0",
       "explicit_value_required": "Yes",
-      "value_required_when": "TS=4",
+      "value_required_when": "MS_LOAD=1",
       "attributes": {
         "mnemonic": "MS_NEXT",
         "display_name": "Next Major State",
@@ -5621,7 +4879,7 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 128
+          "line": 132
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/03-sequencing-control-signals.md",
@@ -5697,7 +4955,7 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 129
+          "line": 133
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/03-sequencing-control-signals.md",
@@ -5773,7 +5031,7 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 130
+          "line": 134
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/03-sequencing-control-signals.md",
@@ -5835,7 +5093,7 @@
       "sources": {
         "index": {
           "document": "docs/04-control/20-control-output-definitions/00-index.md",
-          "line": 131
+          "line": 135
         },
         "definition": {
           "document": "docs/04-control/20-control-output-definitions/03-sequencing-control-signals.md",

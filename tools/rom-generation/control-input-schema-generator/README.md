@@ -50,12 +50,12 @@ docs/04-control/10-control-input-definitions/
 Default path:
 
 ```text
-rom/microcode/v1/control-input-schema.json
+rom/microcode/control-input-schema.json
 ```
 
 The maintained schema contains reviewed decisions not safely inferred from documentation structure alone.
 
-The generator reads only the maintained schema's header (`specification_type`, `schema_version`, `control_design_version`) and each field's `name` and `control_uses`. Every other property is refreshed from the extractor output. The maintained schema is normally a promoted candidate, so it contains those other properties too, but they are not read.
+The generator reads only the maintained schema's header (`specification_type`, `schema_version`) and each field's `name` and `control_uses`. Every other property is refreshed from the extractor output. The maintained schema is normally a promoted candidate, so it contains those other properties too, but they are not read.
 
 A missing or blank maintained schema is treated as absent. This is allowed during initial generation; every input is then unresolved.
 
@@ -191,8 +191,7 @@ The candidate uses this top-level structure:
 {
   "specification_type": "control-input-schema",
   "schema_version": 1,
-  "control_design_version": "v1",
-  "description": "Logical control-input schema for version 1 CPU control.",
+  "description": "Logical control-input schema for CPU control.",
   "source": {
     "specification_type": "control-input-extractor",
     "format_version": 1,
@@ -400,7 +399,6 @@ When present, the maintained schema is validated for:
 
 - `specification_type` equal to `control-input-schema`
 - `schema_version` equal to `1`
-- `control_design_version` equal to `v1`
 - a `fields` array
 - fields that are objects with non-empty, unique names
 - `control_uses` arrays containing only unique `predicate` and `value` entries
@@ -499,7 +497,7 @@ Optional overrides:
 
 ```text
 --input INPUT_PATH                 default: the extractor output (section 3.1)
---maintained-schema INPUT_PATH     default: rom/microcode/v1/control-input-schema.json
+--maintained-schema INPUT_PATH     default: rom/microcode/control-input-schema.json
 --candidate-output OUTPUT_PATH     default: <output directory>/control-input-schema.candidate.json
 --report-output OUTPUT_PATH        default: <output directory>/generation-report.txt
 ```

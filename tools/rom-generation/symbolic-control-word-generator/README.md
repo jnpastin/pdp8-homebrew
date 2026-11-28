@@ -15,7 +15,7 @@ The generator does not:
 
 ## 2. Inputs
 
-All six input specifications are read from one directory, by default `rom/microcode/v1/`:
+All six input specifications are read from one directory, by default `rom/microcode/`:
 
 | Input | File | Entries | Entry id |
 |---|---|---|---|
@@ -26,7 +26,7 @@ All six input specifications are read from one directory, by default `rom/microc
 | direct-control definitions | `direct-control-definitions.json` | `definitions` | `id` |
 | timing constraints | `timing-constraints.json` | `constraints` | `id` |
 
-The maintained symbolic artifact, `rom/microcode/v1/symbolic-control-words.json`, is read for the review (section 9). It is optional; missing or blank is treated as absent.
+The maintained symbolic artifact, `rom/microcode/symbolic-control-words.json`, is read for the review (section 9). It is optional; missing or blank is treated as absent.
 
 The generator never writes any of its inputs.
 
@@ -52,7 +52,6 @@ The report is written on every run. The candidate is written only when the run r
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "symbolic-control-words",
   "generation_stage": "candidate-generation",
   "representation": "predicate-preserving",
@@ -69,7 +68,7 @@ The report is written on every run. The candidate is written only when the run r
 }
 ```
 
-`control_design_version` is taken from the control-word schema. `cases` holds one entry per execution case, in execution-definition order. `diagnostics` is always empty: findings appear in the report.
+`cases` holds one entry per execution case, in execution-definition order. `diagnostics` is always empty: findings appear in the report.
 
 Each case, abbreviated here to two fields and two definitions:
 
@@ -147,7 +146,6 @@ Any error stops the run before references are checked.
 For every input:
 
 - the identity property equal to the input's type: `specification_type` for the two schemas and the mapping, `artifact` for the others (`UNEXPECTED_ARTIFACT_TYPE`, naming the file)
-- `control_design_version` equal to the control-word schema's, which must be a nonempty string (`CONTROL_DESIGN_VERSION_MISMATCH`, naming the file)
 - an entries array of objects with nonempty, unique string ids (the input's own code, below)
 
 Entry properties, reported with the input's own code, the entry id, and the property:
@@ -163,7 +161,6 @@ Entry properties, reported with the input's own code, the entry id, and the prop
 
 Maintained symbolic artifact, when present:
 
-- the same `control_design_version` as the control-word schema (`CONTROL_DESIGN_VERSION_MISMATCH`)
 - a `cases` array of objects with nonempty, unique `execution_case_id` values (`INVALID_MAINTAINED_CASES`)
 
 ## 7. Reference Validation
@@ -269,8 +266,8 @@ The required option is:
 Optional overrides:
 
 ```text
---artifact-dir DIRECTORY        default: rom/microcode/v1
---maintained INPUT_PATH         default: rom/microcode/v1/symbolic-control-words.json
+--artifact-dir DIRECTORY        default: rom/microcode
+--maintained INPUT_PATH         default: rom/microcode/symbolic-control-words.json
 --candidate-output OUTPUT_PATH  default: <output directory>/symbolic-control-words.candidate.json
 --report-output OUTPUT_PATH     default: <output directory>/generation-report.txt
 ```
@@ -320,7 +317,7 @@ The implementation is one Python source file, `src/generate_symbolic_control_wor
 2. Run the symbolic control-word generator.
 3. Resolve any errors, normally by correcting the documentation or a maintained specification.
 4. Review the new, changed, and stale cases.
-5. Promote the reviewed candidate to `rom/microcode/v1/symbolic-control-words.json`.
+5. Promote the reviewed candidate to `rom/microcode/symbolic-control-words.json`.
 
 The generator never promotes its candidate.
 

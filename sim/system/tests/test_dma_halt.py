@@ -19,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system.machine import DmaArbiter, DmaTestMaster, Machine, load_store  # sets the paths
 from pdp8_cpu import encodings as E  # noqa: E402
-from pdp8_cpu import design as DS  # noqa: E402
 
 NOP, HLT = 0o7000, 0o7402
 WORDS = (0o300, 0o301, 0o302)
@@ -29,8 +28,6 @@ def write(a, v):
     return ("write", 0, a, v)
 
 
-@unittest.skipIf(DS.select().name == "v1",   # V1-ONLY: v1 runs every OPR through EXECUTE, and its
-                 "v1 sequences OPR and START differently")     # START does not initialize
 class HaltInsideABurst(unittest.TestCase):
     def setUp(self):
         # Three writes, prepared at the first instruction boundary, in one burst (limit 8).

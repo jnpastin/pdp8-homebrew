@@ -53,10 +53,8 @@ class TraceRecord:
     strobes: dict = field(default_factory=dict)
 
 
-# Simulated time comes from the design's per-TS table (design.py): for v2, the TS lengths of
-# Timing Architecture §5.1. It lets controllers model real-time behavior such as Teletype character
-# times. DEFAULT_TIMING is the per-state view of v1's placeholder table, 1.2 µs per major state.
-DEFAULT_TIMING = DS.select("v1").state_ns()  # V1-ONLY: the v1 time base, for callers that name it
+# Simulated time comes from the per-TS table (design.py): the TS lengths of Timing Architecture
+# §5.1. It lets controllers model real-time behavior such as Teletype character times.
 
 
 class Cpu:
@@ -70,7 +68,7 @@ class Cpu:
         /DMA_REQ and, while /DMA_GRANT is asserted, the selected controller's memory transfer:
         aggregate_n(in_last_state, in_dma, ts), operation(), and
         commit(tp, in_last_state, in_dma, initialize, transferred), where in_last_state is true in
-        the instruction's last major state (design.is_last_state; v1: EXECUTE).
+        the instruction's last major state (design.is_last_state).
 
         timing: the simulated duration of each major state in ns, overriding the design's; that
         state's whole duration is then charged at its TP4.
@@ -84,9 +82,9 @@ class Cpu:
         self.ext = ext or ExternalInputs()
         self.devices = list(devices)
         self.dma = dma
-        self.design = getattr(store, "design", None) or DS.select()
+        self.design = getattr(store, "design", None) or DS.DESIGN
         # Timing: an explicit table, else the timing ROM image the store was loaded with, else
-        # the design's own table (v1).
+        # the design's table.
         table = dict(ts_ns or getattr(store, "ts_ns", None) or self.design.ts_ns)
         if timing:
             table.update(DS.ts_table_from_states(timing))
@@ -98,7 +96,7 @@ class Cpu:
 
     def last_state(self, ms: int, ir) -> bool:
         """Whether major state `ms`, running `ir`, ends the instruction (design.is_last_state)."""
-        return DS.is_last_state(self.design, E.MS_NAMES.get(ms, ms), ir)
+        return DS.is_last_state(E.MS_NAMES.get(ms, ms), ir)
 
     def boundary_kind(self, record) -> str | None:
         """For the TS just committed: "instruction", "interrupt" (entry), or "dma" (one cycle) if
@@ -199,12 +197,11 @@ class Cpu:
             is_exec = A.ms_eff_is_execute(mseff)
             D.check_derived(run, ms, mseff, is_exec, cond.get("IR_IS_EXTERNAL_IOT"))
 
-            design = self.design
-            non_exec_variant = cond.get(design.non_execute_variant) if design.non_execute_variant else 0
+            # CSO §5.4.2, §5.6: outside EXECUTE, VARIANT = 00·IR_CLASS, A2 = IR_NO_EXECUTE, and
+            # A1 = IR_OPR_HLT.
             variant, sel, ir_seq = A.execute_selection(is_exec, st["MAPR"], cond.get("IR_INDIRECT"),
-                                                       non_exec_variant)
-            a2 = cond.get(design.sequencer_a2) if design.sequencer_a2 else 0
-            a1 = cond.get(design.sequencer_a1) if design.sequencer_a1 else 0
+                                                       cond.get("IR_CLASS"))
+            a2, a1 = cond.get("IR_NO_EXECUTE"), cond.get("IR_OPR_HLT")
             group = self.store.overlay_group(sel, run)
             ovl = A.overlay_bits(group, lambda s: self._signal(cond, s))
             tsc = A.ts_code(ts)
@@ -223,8 +220,7 @@ class Cpu:
 
             D.check_initialize(seq["/INITIALIZE"], D.initialize_asserted(
                 cond.get("IR_IS_CAF"), ms, ts, run, self.panel.command_asserted("CLEAR"),
-                # V1-ONLY: v1's START does not assert /INITIALIZE
-                0 if self.design.name == "v1" else self.panel.command_asserted("START")))
+                self.panel.command_asserted("START")))
             seq_loads = sequencer_loads(seq, main_sequence=not console, ts=ts)
 
             # Timing Terminology §3.5: the timing ROM's context, from pre-TP state: the major
@@ -237,8 +233,7 @@ class Cpu:
             if not console:  # CSO §5.4.1: MAPR loads at every main-sequence TP, never at TP_FP
                 m_addr = A.mapping_address(st["IR"], ts)
                 mapr_next = None if m_addr is None else self.store.mapping_entry(m_addr)
-                if self.design.opr_pass:   # Registers (SKIP): likewise SKIP <- OPR_SKIP_REQ (v2)
-                    effects.loads["SKIP"] = cond.get("OPR_SKIP_REQ")
+                effects.loads["SKIP"] = cond.get("OPR_SKIP_REQ")   # Registers (SKIP): likewise
         except SimError as e:
             raise e.with_context(**context) from e
 
@@ -297,7 +292,7 @@ class Cpu:
         for addr in addresses:
             fields = self.store.decode_datapath(addr)
             results.append((addr, fields, evaluate(fields, self.st, ext, self.panel,
-                                                   self.memory, cond, mseff, self.design)))
+                                                   self.memory, cond, mseff)))
         keys = {fx.key() for _, _, fx in results}
         if len(keys) > 1:
             names = [self._dp_bit_name(p, group) for p in undefined]

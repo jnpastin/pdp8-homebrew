@@ -17,7 +17,7 @@ from pdp8_memory import Memory
 
 class TimingRomTests(unittest.TestCase):
     def setUp(self):
-        self.design = DS.select("v2")
+        self.design = DS.DESIGN
         if not self.design.timing_image.exists():
             self.skipTest("no timing ROM image: run tools/rom-generation/pipeline")
 

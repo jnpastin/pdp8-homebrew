@@ -1,4 +1,4 @@
-"""JMP, run on the packed v2 images: JMP completes in FETCH (direct)
+"""JMP, run on the packed images: JMP completes in FETCH (direct)
 or DEFER (JMP I).
 
 - docs/03-microarchitecture/04-fetch-defer.md §3.3, §3.4, §4.4, §4.5
@@ -27,7 +27,7 @@ _STORE = None
 def store():
     global _STORE
     if _STORE is None:
-        _STORE = ControlStore.load(design=D.select("v2"))
+        _STORE = ControlStore.load(design=D.DESIGN)
     return _STORE
 
 
@@ -205,22 +205,22 @@ class HaltsAtJmpCompletion(unittest.TestCase):
 
 class Costs(unittest.TestCase):
     def test_major_states(self):
-        d = D.select("v2")
-        self.assertEqual(D.major_states(d, JMP_300), ("FETCH",))
-        self.assertEqual(D.major_states(d, JMP_I_50), ("FETCH", "DEFER"))
-        self.assertEqual(D.major_states(d, 0o1450), ("FETCH", "DEFER", "EXECUTE"))  # TAD I
-        self.assertEqual(D.major_states(d, HLT), ("FETCH",))               # group 2 OPR (slice C2)
-        self.assertEqual(D.major_states(d, 0o7421), ("FETCH",))            # group 3 OPR (slice C3)
-        self.assertEqual(D.major_states(d, ION), ("FETCH", "EXECUTE"))     # IOT keeps EXECUTE
+        d = D.DESIGN
+        self.assertEqual(D.major_states(JMP_300), ("FETCH",))
+        self.assertEqual(D.major_states(JMP_I_50), ("FETCH", "DEFER"))
+        self.assertEqual(D.major_states(0o1450), ("FETCH", "DEFER", "EXECUTE"))  # TAD I
+        self.assertEqual(D.major_states(HLT), ("FETCH",))               # group 2 OPR (slice C2)
+        self.assertEqual(D.major_states(0o7421), ("FETCH",))            # group 3 OPR (slice C3)
+        self.assertEqual(D.major_states(ION), ("FETCH", "EXECUTE"))     # IOT keeps EXECUTE
 
     def test_last_state_is_instr_end(self):
-        d = D.select("v2")
-        self.assertTrue(D.is_last_state(d, "FETCH", JMP_300))
-        self.assertFalse(D.is_last_state(d, "FETCH", JMP_I_50))
-        self.assertTrue(D.is_last_state(d, "DEFER", JMP_I_50))
-        self.assertFalse(D.is_last_state(d, "DEFER", 0o1450))
-        self.assertTrue(D.is_last_state(d, "EXECUTE", 0o1450))
-        self.assertFalse(D.is_last_state(d, "FETCH", None))
+        d = D.DESIGN
+        self.assertTrue(D.is_last_state("FETCH", JMP_300))
+        self.assertFalse(D.is_last_state("FETCH", JMP_I_50))
+        self.assertTrue(D.is_last_state("DEFER", JMP_I_50))
+        self.assertFalse(D.is_last_state("DEFER", 0o1450))
+        self.assertTrue(D.is_last_state("EXECUTE", 0o1450))
+        self.assertFalse(D.is_last_state("FETCH", None))
 
 
 if __name__ == "__main__":

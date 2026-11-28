@@ -1,6 +1,6 @@
-"""Tests for the timing budget, run on the repository's v2 artifacts.
+"""Tests for the timing budget, run on the repository's artifacts.
 
-They need a v2 pipeline run first (the packer and extractor outputs under build/), and are skipped
+They need a pipeline run first (the packer and extractor outputs under build/), and are skipped
 without one.
 """
 
@@ -19,7 +19,7 @@ import timing_budget as T  # noqa: E402
 HAVE_BUILD = (Path(T.BUILD) / "control-store-packer" / "control-store-packing.json").exists()
 
 
-@unittest.skipUnless(HAVE_BUILD, "needs a v2 pipeline run (build/ outputs)")
+@unittest.skipUnless(HAVE_BUILD, "needs a pipeline run (build/ outputs)")
 class Budget(unittest.TestCase):
     def run_budget(self, *flags):
         with redirect_stdout(io.StringIO()) as out:

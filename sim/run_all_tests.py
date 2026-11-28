@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Run every test suite under each control design.
+"""Run every test suite.
 
-    python sim/run_all_tests.py                 # both designs, every suite
-    python sim/run_all_tests.py --design v2     # one design
-    python sim/run_all_tests.py --quick         # skip the system suite (about 6 minutes per design)
-    python sim/run_all_tests.py --build         # first pack each design (pipeline dry runs)
+    python sim/run_all_tests.py                 # every suite
+    python sim/run_all_tests.py --quick         # skip the system suite (about 6 minutes)
+    python sim/run_all_tests.py --build         # first pack the control store (pipeline dry run)
     PDP8_LONG_TESTS=1 python sim/run_all_tests.py   # also D2AB timing (use PyPy)
     PDP8_FULL_PASSES=short python sim/run_all_tests.py   # also MAINDEC full passes, about 15 min
                                                          # (all: 2 to 3 hours; PyPy)
 
-Each design's suites run with PDP8_DESIGN set (sim/cpu/src/pdp8_cpu/design.py). The tool tests
-and the documentation link check run once; they do not depend on the design. Exit status 0 when
-every suite passes.
+The tool tests, the documentation link check, and the simulator suites run in turn. Exit status 0
+when every suite passes.
 """
 
 from __future__ import annotations
@@ -24,7 +22,6 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-DESIGNS = ("v1", "v2")  # V1-ONLY: ("v2",) after cleanup
 UNIT_SUITES = ("sim/cpu", "sim/memory", "sim/reference", "sim/io")
 
 
@@ -45,22 +42,17 @@ def run(label: str, command: list, cwd: Path, env: dict) -> bool:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--design", choices=DESIGNS, action="append",
-                        help="design(s) to test (default: all)")
     parser.add_argument("--quick", action="store_true", help="skip the system suite")
-    parser.add_argument("--build", action="store_true", help="pack each design first")
+    parser.add_argument("--build", action="store_true", help="pack the control store first")
     parser.add_argument("--no-tools", action="store_true", help="skip the tool tests and the link check")
     args = parser.parse_args(argv)
-    designs = args.design or list(DESIGNS)
     python = sys.executable
     ok = True
 
     if args.build:
         print("Packing")
-        for d in designs:
-            ok &= run(f"pipeline --dry-run --design {d}",
-                      [python, "tools/rom-generation/pipeline/src/run_pipeline.py", "--dry-run",
-                       "--design", d], REPO, dict(os.environ))
+        ok &= run("pipeline --dry-run", [python, "tools/rom-generation/pipeline/src/run_pipeline.py",
+                                         "--dry-run"], REPO, dict(os.environ))
     if not args.no_tools:
         print("Tools")
         tools = [*sorted((REPO / "tools" / "rom-generation").iterdir()),
@@ -70,14 +62,13 @@ def main(argv=None) -> int:
                 ok &= run(tool.name, [python, "-m", "unittest", "discover", "-s", str(tool / "tests"),
                                       "-p", "test_*.py"], REPO, dict(os.environ))
         ok &= run("doc links", [python, "-I", "tools/doc-checks/src/check_links.py"], REPO, dict(os.environ))
-    for d in designs:
-        env = dict(os.environ, PDP8_DESIGN=d)
-        print(f"Simulator, design {d}")
-        for suite in UNIT_SUITES:
-            ok &= run(suite, [python, "-m", "unittest", "discover", "-s", f"{suite}/tests"], REPO, env)
-        if not args.quick:
-            ok &= run("sim/system", [python, "-m", "unittest", "discover", "-s", "."],
-                      REPO / "sim" / "system" / "tests", env)
+    env = dict(os.environ)
+    print("Simulator")
+    for suite in UNIT_SUITES:
+        ok &= run(suite, [python, "-m", "unittest", "discover", "-s", f"{suite}/tests"], REPO, env)
+    if not args.quick:
+        ok &= run("sim/system", [python, "-m", "unittest", "discover", "-s", "."],
+                  REPO / "sim" / "system" / "tests", env)
     print("\nAll suites passed." if ok else "\nFAILURES above.")
     return 0 if ok else 1
 

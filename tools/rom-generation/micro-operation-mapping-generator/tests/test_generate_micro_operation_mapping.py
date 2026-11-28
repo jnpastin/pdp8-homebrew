@@ -129,7 +129,6 @@ def make_schema(*fields: dict) -> dict:
     return {
         "specification_type": "control-word-schema",
         "schema_version": 1,
-        "control_design_version": "v1",
         "description": "Schema.",
         "source": {},
         "fields": list(fields) or [make_field()],
@@ -155,7 +154,6 @@ def make_maintained(*mappings: dict) -> dict:
     return {
         "specification_type": "micro-operation-mapping",
         "schema_version": 1,
-        "control_design_version": "v1",
         "mappings": list(mappings),
     }
 
@@ -318,13 +316,12 @@ class SchemaValidationTests(unittest.TestCase):
     def test_header_is_validated(self) -> None:
         schema = make_schema()
         schema.update(
-            specification_type="x", schema_version=2, control_design_version="v2"
+            specification_type="x", schema_version=2
         )
 
         self.assertEqual(
             sorted(codes(validate_schema(schema)[0])),
             [
-                "CONTROL_DESIGN_VERSION_MISMATCH",
                 "INVALID_CONTROL_SCHEMA_TYPE",
                 "UNSUPPORTED_CONTROL_SCHEMA_VERSION",
             ],
@@ -409,14 +406,13 @@ class MaintainedValidationTests(unittest.TestCase):
     def test_header_is_validated(self) -> None:
         data = make_maintained()
         data.update(
-            specification_type="x", schema_version=2, control_design_version="v2"
+            specification_type="x", schema_version=2
         )
 
         self.assertEqual(
             sorted(codes(validate_maintained(data)[0])),
             [
                 "INVALID_MAPPING_TYPE",
-                "MAPPING_DESIGN_VERSION_MISMATCH",
                 "UNSUPPORTED_MAPPING_VERSION",
             ],
         )
@@ -497,7 +493,6 @@ class CandidateTests(unittest.TestCase):
             {
                 "specification_type": "micro-operation-mapping",
                 "schema_version": 1,
-                "control_design_version": "v1",
                 "description": (
                     "Maps documented micro-operations to symbolic control-field "
                     "assignments."

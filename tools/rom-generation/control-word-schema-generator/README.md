@@ -17,7 +17,7 @@ The documentation under `docs/` remains authoritative.
 
 The control-output extractor output is a generated representation of the documented control-output definitions. It is not an authoritative control specification.
 
-The maintained control-word schema under `rom/microcode/v1/` contains reviewed generation decisions. It must not introduce fields, encodings, default values, or constraints that are unsupported by the authoritative documentation.
+The maintained control-word schema under `rom/microcode/` contains reviewed generation decisions. It must not introduce fields, encodings, default values, or constraints that are unsupported by the authoritative documentation.
 
 Relevant documentation includes:
 
@@ -46,12 +46,12 @@ The generator never parses the control-output documentation directly. Extraction
 Default path:
 
 ```text
-rom/microcode/v1/control-word-schema.json
+rom/microcode/control-word-schema.json
 ```
 
 The maintained schema contains reviewed decisions not safely inferred from documentation structure alone.
 
-The generator reads only the maintained schema's header (`specification_type`, `schema_version`, `control_design_version`) and each field's `name` and `control_word_role`. Every other property is refreshed from the extractor output. The maintained schema is normally a promoted candidate, so it contains those other properties too, but they are not read.
+The generator reads only the maintained schema's header (`specification_type`, `schema_version`) and each field's `name` and `control_word_role`. Every other property is refreshed from the extractor output. The maintained schema is normally a promoted candidate, so it contains those other properties too, but they are not read.
 
 A missing or blank maintained schema is treated as absent. This is allowed during initial generation; every field's role is then unresolved.
 
@@ -119,8 +119,7 @@ The candidate uses this top-level structure:
 {
   "specification_type": "control-word-schema",
   "schema_version": 1,
-  "control_design_version": "v1",
-  "description": "Logical symbolic control-word schema for version 1 CPU control.",
+  "description": "Logical symbolic control-word schema for CPU control.",
   "source": {
     "specification_type": "control-output-extractor",
     "format_version": 1,
@@ -245,7 +244,6 @@ When present, the maintained schema is validated for:
 
 - `specification_type` equal to `control-word-schema`
 - `schema_version` equal to `1`
-- `control_design_version` equal to `v1`
 - a `fields` array
 - fields that are objects with non-empty, unique names
 - a `control_word_role` of `encoded`, `derived`, or `external_input` on every field
@@ -316,7 +314,7 @@ Optional overrides:
 
 ```text
 --input INPUT_PATH                 default: the extractor output (section 3.1)
---maintained-schema INPUT_PATH     default: rom/microcode/v1/control-word-schema.json
+--maintained-schema INPUT_PATH     default: rom/microcode/control-word-schema.json
 --candidate-output OUTPUT_PATH     default: <output directory>/control-word-schema.candidate.json
 --report-output OUTPUT_PATH        default: <output directory>/generation-report.txt
 ```
@@ -377,7 +375,7 @@ The intended workflow is:
 4. Set `control_word_role` in the maintained schema for unresolved fields, and remove stale ones.
 5. Regenerate the candidate.
 6. Compare the candidate with the maintained schema.
-7. Promote only reviewed changes to `rom/microcode/v1/control-word-schema.json`.
+7. Promote only reviewed changes to `rom/microcode/control-word-schema.json`.
 8. Run the applicable automated tests.
 
 The generator must never silently promote its candidate, because extraction alone does not constitute review or approval of a maintained generation decision.

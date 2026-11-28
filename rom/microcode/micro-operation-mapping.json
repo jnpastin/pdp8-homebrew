@@ -1,11 +1,10 @@
 {
   "specification_type": "micro-operation-mapping",
   "schema_version": 1,
-  "control_design_version": "v2",
   "description": "Maps documented micro-operations to symbolic control-field assignments.",
   "sources": {
-    "micro_operations": "build/simulation_outputs/rom-generation-v2/micro-operation-extractor/micro-operations.json",
-    "control_word_schema": "rom/microcode/v2/control-word-schema.json"
+    "micro_operations": "build/simulation_outputs/rom-generation/micro-operation-extractor/micro-operations.json",
+    "control_word_schema": "rom/microcode/control-word-schema.json"
   },
   "mappings": [
     {

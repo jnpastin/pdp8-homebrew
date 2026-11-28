@@ -55,7 +55,6 @@ def make_case(case_id: str = "mri:3.1:ts1", **fields) -> dict:
 def make_extracted(*cases: dict, **fields) -> dict:
     data = {
         "format_version": 1,
-        "control_design_version": "v1",
         "artifact": "execution-definitions",
         "extraction_stage": "documentation-extraction",
         "cases": list(cases) if cases else [make_case()],
@@ -90,7 +89,7 @@ class ArgumentAndReadTests(unittest.TestCase):
         self.assertEqual(options.extracted, DEFAULT_EXTRACTED)
         self.assertEqual(
             options.maintained,
-            Path("rom/microcode/v1/execution-definitions.json"),
+            Path("rom/microcode/execution-definitions.json"),
         )
         self.assertEqual(options.candidate_output, DEFAULT_CANDIDATE)
         self.assertEqual(options.report_output, DEFAULT_REPORT)
@@ -266,15 +265,6 @@ class MaintainedValidationTests(unittest.TestCase):
         self.assertIsNotNone(candidate)
         self.assertEqual(codes(diagnostics), ["NEW_CASE"])
 
-    def test_version_mismatch_blocks(self) -> None:
-        maintained = make_extracted(control_design_version="v2")
-
-        candidate, diagnostics = build(make_extracted(), maintained)
-
-        self.assertIsNone(candidate)
-        self.assertEqual(
-            codes(diagnostics), ["CONTROL_DESIGN_VERSION_MISMATCH"]
-        )
 
     def test_malformed_maintained_cases_block(self) -> None:
         maintained = make_extracted("text", make_case(), make_case())
@@ -371,7 +361,6 @@ class ReviewTests(unittest.TestCase):
             candidate,
             {
                 "format_version": 1,
-                "control_design_version": "v1",
                 "artifact": "execution-definitions",
                 "generation_stage": "candidate-generation",
                 "cases": cases,

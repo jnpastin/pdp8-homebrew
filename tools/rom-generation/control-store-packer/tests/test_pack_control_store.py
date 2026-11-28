@@ -19,10 +19,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pack_control_store as P  # noqa: E402
 from unittest import mock  # noqa: E402
 
-# The address-formation decodes outside EXECUTE come from the selected design
-# (common/design.py). Most tests use the v1 form (VARIANT = 0, A2 = A1 = 0, no
-# state-group RUN multiplexer) so that they do not depend on PDP8_DESIGN;
-# V2AddressFormationTests and V2HaltAndSkipTests set them.
+# Most tests use a minimal address formation outside EXECUTE (VARIANT = 0,
+# A2 = A1 = 0, no state-group RUN multiplexer), so their fixtures need no class
+# decode; V2AddressFormationTests and V2HaltAndSkipTests use the design's.
 _PATCHES = [mock.patch.object(P, "NON_EXECUTE_VARIANT", None),
             mock.patch.object(P, "SEQ_A2", None),
             mock.patch.object(P, "SEQ_A1", None),
@@ -70,10 +69,10 @@ FETCH_TS4 = "(MS = FETCH AND RUN = 1) AND TS = 4"
 DEFER_TS4 = "(MS = DEFER AND RUN = 1) AND TS = 4"
 
 
-def sequencing(v2):
-    """FETCH and DEFER TS4 next states, as a real machine sequences them; with
-    v2, an IR_NO_EXECUTE instruction completes in FETCH (direct) or DEFER."""
-    if not v2:
+def sequencing(class_decodes):
+    """FETCH and DEFER TS4 next states, as a real machine sequences them; with the
+    class decodes, an IR_NO_EXECUTE instruction completes in FETCH (direct) or DEFER."""
+    if not class_decodes:
         return ({"MS_NEXT": [{"value": "1", "when": f"({FETCH_TS4} AND IR_INDIRECT = 1)"},
                              {"value": "2", "when": f"({FETCH_TS4} AND IR_INDIRECT = 0)"}]},
                 {"MS_NEXT": [{"value": "2", "when": f"({DEFER_TS4})"}]})
@@ -87,7 +86,7 @@ def sequencing(v2):
                          {"value": "0", "when": f"({DEFER_TS4} AND IR_NO_EXECUTE = 1)"}]})
 
 
-def documents(execute_guards=None, extra_cases=(), timing=(), v2=False, fetch_extra=None):
+def documents(execute_guards=None, extra_cases=(), timing=(), class_decodes=False, fetch_extra=None):
     ir = "IR-Derived Signals"
     inputs = [
         make_input("X", "X = IR[0]", ir),
@@ -100,10 +99,10 @@ def documents(execute_guards=None, extra_cases=(), timing=(), v2=False, fetch_ex
         *[make_input(n) for n in P.SEQ_ALWAYS],
         *[make_input(n) for n in P.SEQ_RUNNING],
     ]
-    if v2:
+    if class_decodes:
         inputs += [make_input("IR_CLASS", "IR_CLASS = {IR[5], IR[4]}", ir, width=2),
                    make_input("IR_NO_EXECUTE", "IR_NO_EXECUTE = IR[4]", ir)]
-    fetch, defer = sequencing(v2)
+    fetch, defer = sequencing(class_decodes)
     if fetch_extra:
         fetch = {**fetch, **fetch_extra}
     words = [
@@ -458,7 +457,7 @@ class EndToEndTests(unittest.TestCase):
     def test_main_writes_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            artifacts = root / P.DEFAULT_ARTIFACT_DIRECTORY   # the selected design's
+            artifacts = root / P.DEFAULT_ARTIFACT_DIRECTORY
             artifacts.mkdir(parents=True)
             for key, name in P.INPUT_FILES.items():
                 (artifacts / name).write_text(json.dumps(documents()[key]), encoding="utf-8")
@@ -467,7 +466,7 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(code, 0, out.getvalue())
             images = sorted(p.name for p in (root / P.DEFAULT_IMAGES).glob("*.hex"))
             self.assertEqual(images, ["datapath-0.hex", "datapath-1.hex", "datapath-2.hex",
-                                      "datapath-3.hex", "datapath-4.hex", "datapath-5.hex",
+                                      "datapath-3.hex", "datapath-4.hex",
                                       "mapping.hex", "sequencer.hex"])
             lines = (root / P.DEFAULT_IMAGES / "mapping.hex").read_text().splitlines()
             self.assertEqual(len(lines), 1 << P.ADDRESS_BITS)
@@ -495,7 +494,7 @@ class V2AddressFormationTests(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def pack(self, **kwargs):
-        model, diagnostics = P.build_model(documents(v2=True, **kwargs))
+        model, diagnostics = P.build_model(documents(class_decodes=True, **kwargs))
         self.assertEqual([d.code for d in diagnostics], [])
         return P.pack(model)
 
@@ -531,14 +530,14 @@ class V2AddressFormationTests(unittest.TestCase):
 
     def test_class_dependence_before_ir_loads_is_an_error(self):
         early = {"F": [{"value": "1", "when": "((MS = FETCH AND RUN = 1) AND TS = 1 AND IR_CLASS = 01)"}]}
-        model, _ = P.build_model(documents(v2=True, fetch_extra=early))
+        model, _ = P.build_model(documents(class_decodes=True, fetch_extra=early))
         _, diagnostics = P.pack(model)
         self.assertIn("NON_EXECUTE_CLASS_DEPENDENCE", [d.code for d in diagnostics])
 
     def test_instr_end_disagreement_is_an_error(self):
         # A FETCH TS4 that completes without IR_NO_EXECUTE: the INSTR_END gates would miss it.
         wrong = {"MS_NEXT": [{"value": "0", "when": f"({FETCH_TS4})"}]}
-        model, _ = P.build_model(documents(v2=True, fetch_extra=wrong))
+        model, _ = P.build_model(documents(class_decodes=True, fetch_extra=wrong))
         _, diagnostics = P.pack(model)
         self.assertIn("INSTR_END_DISAGREES", [d.code for d in diagnostics])
 
@@ -562,7 +561,7 @@ class V2HaltAndSkipTests(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def documents(self):
-        docs = documents(v2=True, fetch_extra=None)
+        docs = documents(class_decodes=True, fetch_extra=None)
         fetch = next(c for c in docs["symbolic"]["cases"] if c["execution_case_id"] == "fetch")
         fetch["field_assignments"] = {**fetch["field_assignments"], **self.SKIP_F}
         halted = next(c for c in docs["symbolic"]["cases"] if c["execution_case_id"] == "halted")

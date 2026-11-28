@@ -432,7 +432,6 @@ class CaseModel:
 
 @dataclass
 class Model:
-    version: str
     fields: list[str]  # encoded control-word fields, in schema order
     input_names: list[str]  # control inputs, in schema order
     input_fields: dict[str, dict[str, Any]]
@@ -557,20 +556,12 @@ class Validator:
 
     def build(self, documents: dict[str, dict[str, Any]]) -> Model | None:
         words_document = documents["words"]
-        version = words_document.get("control_design_version")
         for spec in INPUT_SPECS:
             data = documents[spec.key]
             if data.get(spec.identity_key) != spec.identity:
                 self.error(
                     "UNEXPECTED_ARTIFACT_TYPE",
                     f"Expected {spec.identity_key} {spec.identity!r}.",
-                    field_name=spec.file_name,
-                )
-            if data.get("control_design_version") != version:
-                self.error(
-                    "CONTROL_DESIGN_VERSION_MISMATCH",
-                    "control_design_version differs from "
-                    "control-word-schema.json.",
                     field_name=spec.file_name,
                 )
 
@@ -665,7 +656,6 @@ class Validator:
         if derivation is not None:
             constraints.append(derivation)
         return Model(
-            version=version,
             fields=list(encoded),
             input_names=list(input_fields),
             input_fields=input_fields,
@@ -2220,7 +2210,6 @@ def analyze(model: Model) -> tuple[dict[str, Any], list[Diagnostic]]:
     }
     analysis = {
         "format_version": FORMAT_VERSION,
-        "control_design_version": model.version,
         "artifact": ARTIFACT,
         "generation_stage": GENERATION_STAGE,
         "representation": REPRESENTATION,

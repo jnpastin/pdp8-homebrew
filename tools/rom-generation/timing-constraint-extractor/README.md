@@ -120,8 +120,7 @@ Each run first deletes the JSON and report from any earlier run (see the shared 
 
 ```json
 {
-  "format_version": 1,
-  "control_design_version": "v1",
+  "format_version": 1,
   "artifact": "timing-constraints",
   "extraction_stage": "documentation-extraction",
   "sources": ["docs/09-timing/03-major-state-timing.md"],
@@ -213,4 +212,4 @@ The implementation is one Python source file, `src/extract_timing_constraints.py
 
 ## 10. Relationship to Later Stages
 
-The timing-constraint generator reads this output, reviews it against the maintained artifact, and writes a candidate for `rom/microcode/v1/timing-constraints.json`. The symbolic control-word generator treats each maintained constraint's context together with a violated requirement as impossible when it checks whether two assignments can conflict.
+The timing-constraint generator reads this output, reviews it against the maintained artifact, and writes a candidate for `rom/microcode/timing-constraints.json`. The symbolic control-word generator treats each maintained constraint's context together with a violated requirement as impossible when it checks whether two assignments can conflict.

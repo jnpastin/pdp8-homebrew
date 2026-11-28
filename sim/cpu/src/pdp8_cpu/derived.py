@@ -9,8 +9,7 @@
 - `/DB_READ`, `/DB_WRITE`, and the gate on `/RD` and the CPU's MDB drive are realized outside
   the control store (ACS §3.2). The simulator decodes the DB strobes from IOT_TRANSFER. It
   applies the rest of the control word as it stands, so it requires the word to give the same
-  values as the gate in every TS it reaches. v1 has /DB_READ and /DB_WRITE fields, which must
-  agree with the decode.
+  values as the gate in every TS it reaches.
 """
 
 from __future__ import annotations
@@ -74,17 +73,6 @@ def initialize_asserted(ir_is_caf, ms, ts, run, fp_clear, fp_start=0):
     clear = t_and(int(run == 0), command)
     return 1 if caf == 1 or clear == 1 else (None if None in (caf, clear) else 0)
 
-
-def check_db_strobes(db_read_n, db_write_n, iot_transfer):
-    """V1-ONLY. ACS §3.2: the DB strobes are decoded from IOT_TRANSFER (READ, WRITE), within
-    DB_VALID; v1's control word also has /DB_READ and /DB_WRITE fields, which must agree."""
-    if iot_transfer is None:
-        return
-    expected = (int(iot_transfer != E.IOT_READ), int(iot_transfer != E.IOT_WRITE))
-    if (db_read_n, db_write_n) != expected:
-        raise SpecViolation(f"control word /DB_READ = {db_read_n}, /DB_WRITE = {db_write_n}; the "
-                            f"decode of IOT_TRANSFER = {iot_transfer} gives {expected[0]}, {expected[1]}",
-                            "ACS §3.2")
 
 
 def check_iot_gate(is_execute, ir_is_iot, rd_asserted, cpu_drives_mdb):

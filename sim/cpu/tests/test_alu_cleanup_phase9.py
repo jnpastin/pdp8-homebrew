@@ -1,4 +1,4 @@
-"""ALU encodings, v2: OPR's functions are in the pass unit, so the ALU has no OPR-only codes.
+"""ALU encodings: OPR's functions are in the pass unit, so the ALU has no OPR-only codes.
 
 - MCS ALU_OP (2 bits: ADD, AND, INC, CLEAR), ALU_B_SRC (1 bit: NONE, MB); AC_SRC 5, reserved by
   ZERO
@@ -23,14 +23,14 @@ from pdp8_memory import Memory
 
 class Encodings(unittest.TestCase):
     def test_field_definitions(self):
-        f = E.datapath_fields("v2")
+        f = E.DATAPATH_FIELDS
         self.assertEqual((f["ALU_OP"].width, f["ALU_OP"].values),
                          (2, {0: "ADD", 1: "AND", 2: "INC", 3: "CLEAR"}))
         self.assertEqual((f["ALU_B_SRC"].width, f["ALU_B_SRC"].values), (1, {0: "NONE", 1: "MB"}))
         self.assertEqual(f["AC_SRC"].values[5], "ZERO")
 
     def test_packed_width(self):
-        store = ControlStore.load(design=DS.select("v2"))
+        store = ControlStore.load(design=DS.DESIGN)
         self.assertEqual((store.packing["summary"]["datapath_bits"],
                           store.packing["summary"]["datapath_devices"]), (40, 5))
 
@@ -45,11 +45,10 @@ class Datapath(unittest.TestCase):
 
     def run_word(self, **fields):
         cond = Conditions(self.st, self.ext, self.panel)
-        return evaluate(blank_fields(**fields), self.st, self.ext, self.panel, Memory(), cond, E.FETCH,
-                        DS.select("v2"))
+        return evaluate(blank_fields(**fields), self.st, self.ext, self.panel, Memory(), cond, E.FETCH)
 
     def through_alu(self, op, b_src):
-        loads = self.run_word(AC_LOAD=1, AC_SRC=0, L_LOAD=1, L_OP=2, IDB_DRIVE=1, IDB_SRC=E.field_code("v2", "IDB_SRC", "ALU"),
+        loads = self.run_word(AC_LOAD=1, AC_SRC=0, L_LOAD=1, L_OP=2, IDB_DRIVE=1, IDB_SRC=E.field_code("IDB_SRC", "ALU"),
                               ALU_A_SRC=0, ALU_B_SRC=b_src, ALU_OP=op).loads
         return loads["AC"], loads["L"]
 
@@ -60,7 +59,7 @@ class Datapath(unittest.TestCase):
         self.assertEqual(self.through_alu(3, 0), (0o0000, 1))     # CLEAR
 
     def test_removed_b_sources_are_rejected(self):
-        for b_src in (2, 3):                                      # v1's MQ and FP_SR
+        for b_src in (2, 3):                                      # not B sources (MCS ALU_B_SRC)
             with self.assertRaises(SpecViolation):
                 self.through_alu(0, b_src)
 

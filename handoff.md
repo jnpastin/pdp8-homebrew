@@ -12,7 +12,7 @@ Read this file first, then [Documentation Conventions](docs/00-overview/97-docum
 |---|---|---|
 | Design documents | [`docs/`](docs/README.md) | the authority for the machine: ISA, architecture, microarchitecture, control, buses, memory, I/O, interrupts, timing |
 | Control store generation | [`tools/rom-generation/`](tools/rom-generation/README.md) | extracts the control specifications from `docs/`, generates and validates the control words, and packs them into verified logical control-store images |
-| Maintained artifacts | `rom/microcode/v2/` | the reviewed, promoted outputs of the pipeline; the images are built from them |
+| Maintained artifacts | `rom/microcode/` | the reviewed, promoted outputs of the pipeline; the images are built from them |
 | Simulator | [`sim/`](sim/README.md) | runs the packed images one timing state at a time, in lock-step with an instruction-level reference model, and runs DEC MAINDEC-8E diagnostics |
 | Timing budget | [`tools/timing-budget/`](tools/timing-budget/README.md) | the worst-case timing of every timing state, from the artifacts |
 | Checks | [`tools/doc-checks/`](tools/doc-checks/README.md) | the documentation link check and the JSON artifact comparison |
@@ -158,7 +158,7 @@ python -I tools/doc-checks/src/check_links.py
 
 1. Copy the tracked and untracked files: `git ls-files -co --exclude-standard | tar -cf - -T - | tar -xf - -C <scratch>`, and copy `build/`.
 2. Make it a git repository, and promote there until nothing changes.
-3. Snapshot `rom/microcode/v2` and the packed images.
+3. Snapshot `rom/microcode` and the packed images.
 4. Apply the change, then promote again until nothing changes.
 5. Compare each artifact with `tools/doc-checks/src/json_content_diff.py` and the images with `diff -rq`. A docs edit that only moves lines shows as "source lines only"; the user promotes it with `--accept-moved`.
 6. Run the suites and the link check.

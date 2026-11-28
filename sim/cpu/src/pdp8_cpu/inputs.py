@@ -168,14 +168,12 @@ class Conditions:
         if name in self.ir:
             return self.ir[name]
         f, d = self.flags, self.ir
-        if name in ("OPR_SKIP_REQ", "SKIP_TAKEN"):                     # SKIP_TAKEN: V1-ONLY name
+        if name == "OPR_SKIP_REQ":                                    # DRV OPR_SKIP_REQ
             return opr_skip_req(d, f)
-        if name in ("ISZ_SKIP_REQ", "ISZ_SKIP_REQUIRED"):             # DRV ISZ_SKIP_REQ; V1-ONLY name
+        if name == "ISZ_SKIP_REQ":                                    # DRV ISZ_SKIP_REQ
             return t_and(eq(d["IR_MRI_OPCODE"], 0o2), f["MBZ"])
         if name == "AUTO_INDEX_REQUIRED":                             # DRV AUTO_INDEX_REQUIRED
             return t_and(d["IR_INDIRECT"], f["EAI"])
-        if name == "IF_CHANGE_PENDING":                               # V1-ONLY: v1's copy of CIFP
-            return f["CIFP"]
         if name == "INTERRUPT_REQUEST_VALID":                         # DRV INTERRUPT_REQUEST_VALID
             return t_and(f["IE"], eq(f["II"], 0), eq(self.ext.int_req_n, 0))
         ext = {

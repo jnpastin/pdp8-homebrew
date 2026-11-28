@@ -83,7 +83,6 @@ UNASSIGNABLE_MEANINGS = frozenset({"reserved", "invalid"})
 
 MAPPING_TYPE = "micro-operation-mapping"
 MAPPING_VERSION = 1
-CONTROL_DESIGN_VERSION = DESIGN.name
 MAPPING_DESCRIPTION = (
     "Maps documented micro-operations to symbolic control-field assignments."
 )
@@ -384,12 +383,6 @@ def validate_schema(
                 "Expected control schema version 1.",
             )
         )
-    if data.get("control_design_version") != CONTROL_DESIGN_VERSION:
-        diagnostics.append(
-            make_error(
-                "CONTROL_DESIGN_VERSION_MISMATCH", f"Control design version must be {DESIGN.name}."
-            )
-        )
 
     fields = data.get("fields")
     if not isinstance(fields, list):
@@ -515,13 +508,6 @@ def validate_maintained(
         diagnostics.append(
             make_error(
                 "UNSUPPORTED_MAPPING_VERSION", "Expected mapping schema version 1."
-            )
-        )
-    if data.get("control_design_version") != CONTROL_DESIGN_VERSION:
-        diagnostics.append(
-            make_error(
-                "MAPPING_DESIGN_VERSION_MISMATCH",
-                f"Mapping control design version must be {DESIGN.name}.",
             )
         )
 
@@ -852,7 +838,6 @@ def build_candidate(
     candidate = {
         "specification_type": MAPPING_TYPE,
         "schema_version": MAPPING_VERSION,
-        "control_design_version": CONTROL_DESIGN_VERSION,
         "description": MAPPING_DESCRIPTION,
         "sources": {
             "micro_operations": DEFAULT_MICRO_OPERATIONS.as_posix(),

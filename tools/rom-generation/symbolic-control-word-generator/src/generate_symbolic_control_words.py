@@ -564,16 +564,6 @@ def validate_inputs(
 
     diagnostics: list[Diagnostic] = []
     indexes: dict[str, dict[str, dict[str, Any]]] = {}
-    version = documents["words"].get("control_design_version")
-    if not is_text(version):
-        diagnostics.append(
-            make_error(
-                SPECS_BY_KEY["words"].code,
-                "control-word-schema.json control_design_version must be a "
-                "nonempty string.",
-                field_name="control_design_version",
-            )
-        )
 
     for spec in INPUT_SPECS:
         data = documents[spec.key]
@@ -582,15 +572,6 @@ def validate_inputs(
                 make_error(
                     "UNEXPECTED_ARTIFACT_TYPE",
                     f"Expected {spec.identity_key} {spec.identity!r}.",
-                    field_name=spec.file_name,
-                )
-            )
-        if data.get("control_design_version") != version:
-            diagnostics.append(
-                make_error(
-                    "CONTROL_DESIGN_VERSION_MISMATCH",
-                    "control_design_version differs from "
-                    "control-word-schema.json.",
                     field_name=spec.file_name,
                 )
             )
@@ -615,7 +596,7 @@ def validate_inputs(
 
 
 def validate_maintained(
-    data: dict[str, Any] | None, version: Any
+    data: dict[str, Any] | None
 ) -> tuple[list[Diagnostic], dict[str, dict[str, Any]]]:
     """Validate the maintained symbolic artifact and index its cases.
 
@@ -626,15 +607,6 @@ def validate_maintained(
         return [], {}
 
     diagnostics: list[Diagnostic] = []
-    if data.get("control_design_version") != version:
-        diagnostics.append(
-            make_error(
-                "CONTROL_DESIGN_VERSION_MISMATCH",
-                "Maintained artifact control_design_version differs from "
-                "control-word-schema.json.",
-            )
-        )
-
     cases = data.get("cases")
     if not isinstance(cases, list):
         diagnostics.append(
@@ -700,7 +672,6 @@ class DirectDefinition:
 class Model:
     """The validated inputs, in the form generation uses."""
 
-    version: str
     words: dict[str, dict[str, Any]]
     defaults: dict[str, str]
     mappings: dict[str, tuple[Assignment, ...]]
@@ -962,7 +933,6 @@ def resolve_inputs(
         return None, check.diagnostics
 
     model = Model(
-        version=documents["words"]["control_design_version"],
         words=check.words,
         defaults=defaults,
         mappings=mappings,
@@ -1212,10 +1182,7 @@ def build_candidate(
     """
 
     diagnostics, indexes = validate_inputs(documents)
-    version = documents["words"].get("control_design_version")
-    maintained_diagnostics, maintained_cases = validate_maintained(
-        maintained, version
-    )
+    maintained_diagnostics, maintained_cases = validate_maintained(maintained)
     diagnostics += maintained_diagnostics
     if has_failures(diagnostics):
         return None, diagnostics
@@ -1230,7 +1197,6 @@ def build_candidate(
 
     candidate = {
         "format_version": FORMAT_VERSION,
-        "control_design_version": model.version,
         "artifact": ARTIFACT,
         "generation_stage": GENERATION_STAGE,
         "representation": REPRESENTATION,

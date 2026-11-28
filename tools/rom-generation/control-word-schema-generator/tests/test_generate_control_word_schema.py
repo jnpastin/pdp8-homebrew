@@ -98,7 +98,6 @@ def make_maintained(*fields: dict) -> dict:
     return {
         "specification_type": "control-word-schema",
         "schema_version": 1,
-        "control_design_version": "v1",
         "fields": list(fields),
     }
 
@@ -459,7 +458,7 @@ class MaintainedValidationTests(unittest.TestCase):
     def test_header_is_validated(self) -> None:
         maintained = make_maintained()
         maintained.update(
-            specification_type="x", schema_version=2, control_design_version="v2"
+            specification_type="x", schema_version=2
         )
 
         diagnostics, _ = validate_maintained(maintained)
@@ -467,7 +466,6 @@ class MaintainedValidationTests(unittest.TestCase):
         self.assertEqual(
             sorted(codes(diagnostics)),
             [
-                "INVALID_MAINTAINED_DESIGN_VERSION",
                 "INVALID_MAINTAINED_SPECIFICATION_TYPE",
                 "UNSUPPORTED_MAINTAINED_SCHEMA_VERSION",
             ],
@@ -578,9 +576,8 @@ class CandidateTests(unittest.TestCase):
             {
                 "specification_type": "control-word-schema",
                 "schema_version": 1,
-                "control_design_version": "v1",
                 "description": (
-                    "Logical symbolic control-word schema for version 1 CPU control."
+                    "Logical symbolic control-word schema for CPU control."
                 ),
                 "source": {
                     "specification_type": "control-output-extractor",

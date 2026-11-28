@@ -19,15 +19,14 @@ Simulates the machine from its generated control-store images, to validate the d
 
 The CPU and the reference model are compared in lock-step at every instruction boundary, interrupt entry, and DMA cycle: registers, fields, and memory writes must agree. The PC8E and RK8E controllers are not yet modelled.
 
-`PDP8_DESIGN` selects the control design (`v1` or `v2`; [`cpu/src/pdp8_cpu/design.py`](./cpu/src/pdp8_cpu/design.py)).
+[`cpu/src/pdp8_cpu/design.py`](./cpu/src/pdp8_cpu/design.py) gives the paths of the control-store images and the time base.
 
 ---
 
 ## 3. Running the Tests
 
 ```text
-python sim/run_all_tests.py                    # both designs, every suite
-python sim/run_all_tests.py --design v2        # one design
+python sim/run_all_tests.py                    # every suite
 python sim/run_all_tests.py --quick            # without the system suite
 ```
 

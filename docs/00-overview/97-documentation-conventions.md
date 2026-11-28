@@ -200,7 +200,7 @@ A later stage may report a difference from the maintained artifact as a warning,
 For every edit to a document in section 4:
 
 1. Make the edit, following section 5.
-2. Run `python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run --design <design>` for the design being edited. **Success here is not enough:** later stages read the maintained artifacts, not the new candidates.
+2. Run `python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run`. **Success here is not enough:** later stages read the maintained artifacts, not the new candidates.
 3. In a disposable copy of the repository, run the pipeline without `--dry-run`, accept its promotions, and repeat until nothing changes.
 4. Compare that copy's artifacts with the originals. For a prose-only edit, only line numbers and intended descriptive text may differ. The ROM images and packing report must be byte-identical.
 5. For a behavior change, explain every difference and run the simulator suites on the copy.
