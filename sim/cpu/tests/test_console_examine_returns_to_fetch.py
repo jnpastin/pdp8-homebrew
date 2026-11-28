@@ -1,4 +1,4 @@
-"""CONTINUE after EXAMINE or DEPOSIT starts a FETCH, on the packed images (review item C11).
+"""CONTINUE after EXAMINE or DEPOSIT starts a FETCH, on the packed images.
 
 - docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md §3.2.12
 - docs/03-microarchitecture/09-console-execution.md §3

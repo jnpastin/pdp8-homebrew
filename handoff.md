@@ -23,21 +23,20 @@ The machine matches the PDP-8/E per instruction class:
 - FETCH and non-auto-index DEFER are fast states (24 TSTEPs, 1.2 µs); the others are slow (28, 1.4 µs). TSTEP is 50 ns.
 - The control store is EEPROM, shadowed into SRAM at power-on, and the machine runs from the SRAM.
 
-Two control designs exist until v1 is removed (section 4.1). **v2** is the design the docs describe, selected by `PDP8_DESIGN=v2` or `--design v2`. **v1**, the original, is frozen: `rom/microcode/v1/` is packed but never regenerated, and v1-only code and tests are marked `# V1-ONLY`.
+There is one control design. Its maintained artifacts are in `rom/microcode/`, and every tool's output goes to `build/simulation_outputs/rom-generation/`; `tools/rom-generation/common/design.py` and `sim/cpu/src/pdp8_cpu/design.py` name those paths.
 
 ---
 
 ## 2. Start Here
 
-1. **Build and confirm a clean baseline.** `build/` is not committed, so a fresh checkout needs the pipeline dry runs before the simulator can load images.
+1. **Build and confirm a clean baseline.** `build/` is not committed, so a fresh checkout needs a pipeline dry run before the simulator can load images.
 
    | Check | Expected |
    |---|---|
-   | `run_pipeline.py --dry-run --design v2` | "Clean: no warnings, nothing pending" |
-   | `run_pipeline.py --dry-run --design v1` | the same (v1 runs the packer only) |
-   | packed v2 images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
-   | `python sim/run_all_tests.py --quick` | "All suites passed" (unit suites, tool tests, the link check) |
-   | system suite under PyPy, each design | 88 tests OK; v2 skips 2 (the long D2AB timing test and the opt-in full passes), v1 skips 6 |
+   | `run_pipeline.py --dry-run` | "Clean: no warnings, nothing pending" |
+   | packed images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
+   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 36) |
+   | system suite under PyPy | 88 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
    | `timing_budget.py` | 2,551 checks, 0 failing; main-memory access limit 168.7 ns |
    | `check_links.py` | 0 bad |
 
@@ -83,23 +82,13 @@ These are the user's decisions. Do not reopen them; check documents and code aga
 
 Take these in order unless the user says otherwise. Propose each piece and wait for approval (section 5).
 
-### 4.1 Remove v1
-
-v1 is kept only so the two designs could be compared. Remove it in one piece:
-
-- `rom/microcode/v1/`, the v1 `Design` records in `sim/cpu/src/pdp8_cpu/design.py` and `tools/rom-generation/common/design.py`, every `V1-ONLY` line and test (`grep -rn V1-ONLY`), and the design selector. Ask the user how v2 is to be named afterwards.
-- The reference model's defaults (`sim/reference/src/pdp8_reference/model.py`): its time base (1,200 ns per major state) and `default_instruction_states` are v1's, but not marked `V1-ONLY`. Lock-step and the D2AB test override both, so no test depends on them; make them the surviving design's.
-- The "slice" and "phase" labels left from building v2, in `design.py` and in test names such as `test_fetch_slice_a.py`.
-- **Maintained-artifact metadata:** the two v2 schemas still say "for version 1 CPU control" (the schema generators hard-code it), and the other four v2 artifacts say `generation_stage: candidate-generation`. Fix the generators; the user promotes.
-- **Verification:** `grep -rn V1-ONLY` finds nothing; the full suite and the MAINDEC full passes pass unchanged; the pipeline dry run is clean; the packed images are byte-identical.
-
-### 4.2 Simulator: I/O
+### 4.1 Simulator: I/O
 
 - **D2AB beyond PRG0.** PRG0 passes in lock-step. The other programs need test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs (as `DmaTestMaster` does): a loop-back jumper (PRG1), a tape reader at the reader's character rate (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
 - **The PC8E and D2CA.** Write the PC8E model from [`docs/07-io/10-controllers/02-pc8e-paper-tape.md`](docs/07-io/10-controllers/02-pc8e-paper-tape.md), with its reference-model counterpart and unit tests. D2CA has no write-up in the archive; ask the user whether to reverse-engineer it before starting.
 - **Then the RK8E and OS/8** ([`docs/07-io/10-controllers/03-rk8e-storage.md`](docs/07-io/10-controllers/03-rk8e-storage.md)), with the RK8E diagnostics and the DECX8 RK8 modules as the DEC validation, including DMA.
 
-### 4.3 Open items
+### 4.2 Open items
 
 Raise these with the user; do not resolve them alone.
 
@@ -143,11 +132,10 @@ Raise these with the user; do not resolve them alone.
 ### 6.2 Commands
 
 ```text
-python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run --design v2
-python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run --design v1
+python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run
 python sim/run_all_tests.py --quick                 # add --build on a fresh checkout
-cd sim/system/tests; PDP8_DESIGN=v2 <pypy> -m unittest discover -p "test_*.py"
-cd sim/system/tests; PDP8_FULL_PASSES=short PDP8_DESIGN=v2 <pypy> -m unittest test_maindec_full_passes
+cd sim/system/tests; <pypy> -m unittest discover -p "test_*.py"
+cd sim/system/tests; PDP8_FULL_PASSES=short <pypy> -m unittest test_maindec_full_passes
 python -I -X utf8 tools/timing-budget/src/timing_budget.py
 python -I tools/doc-checks/src/check_links.py
 ```

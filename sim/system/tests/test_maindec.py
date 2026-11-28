@@ -178,7 +178,7 @@ class RandomAndSpecializedTests(unittest.TestCase):
 
 
 class MemoryTests(unittest.TestCase):
-    """Phase 2: MAINDEC-8E-D1AA (4K checkerboard), D1EC (memory address test), D1HA (memory
+    """Memory extension: MAINDEC-8E-D1AA (4K checkerboard), D1EC (memory address test), D1HA (memory
     extension control, time share disabled), D1FB (extended memory address test), and D1BC
     (extended memory checkerboard), bounded lock-step runs under two core residues. Their passes
     run to millions of instructions, so no run reaches a pass marker; D1HA, D1FB, and D1BC each

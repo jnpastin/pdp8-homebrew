@@ -22,7 +22,7 @@ from pdp8_cpu import design as D
 from pdp8_cpu import encodings as E
 from pdp8_reference import Reference
 from pdp8_reference.model import StepResult
-from test_jmp_slice_b import HLT, machine, run, states
+from test_jmp import HLT, machine, run, states
 
 GROUP2 = [ir for ir in range(0o7400, 0o10000) if not ir & 1]   # all 256 Group 2 encodings
 AC_EDGES = (0o0000, 0o0001, 0o3777, 0o4000, 0o5252, 0o2525, 0o7776, 0o7777, 0o1354, 0o0077)

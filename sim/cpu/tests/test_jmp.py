@@ -209,8 +209,8 @@ class Costs(unittest.TestCase):
         self.assertEqual(D.major_states(JMP_300), ("FETCH",))
         self.assertEqual(D.major_states(JMP_I_50), ("FETCH", "DEFER"))
         self.assertEqual(D.major_states(0o1450), ("FETCH", "DEFER", "EXECUTE"))  # TAD I
-        self.assertEqual(D.major_states(HLT), ("FETCH",))               # group 2 OPR (slice C2)
-        self.assertEqual(D.major_states(0o7421), ("FETCH",))            # group 3 OPR (slice C3)
+        self.assertEqual(D.major_states(HLT), ("FETCH",))               # group 2 OPR
+        self.assertEqual(D.major_states(0o7421), ("FETCH",))            # group 3 OPR
         self.assertEqual(D.major_states(ION), ("FETCH", "EXECUTE"))     # IOT keeps EXECUTE
 
     def test_last_state_is_instr_end(self):

@@ -21,7 +21,7 @@ from unittest import mock  # noqa: E402
 
 # Most tests use a minimal address formation outside EXECUTE (VARIANT = 0,
 # A2 = A1 = 0, no state-group RUN multiplexer), so their fixtures need no class
-# decode; V2AddressFormationTests and V2HaltAndSkipTests use the design's.
+# decode; AddressFormationTests and HaltAndSkipTests use the design's.
 _PATCHES = [mock.patch.object(P, "NON_EXECUTE_VARIANT", None),
             mock.patch.object(P, "SEQ_A2", None),
             mock.patch.object(P, "SEQ_A1", None),
@@ -480,7 +480,7 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(code, 1)
 
 
-class V2AddressFormationTests(unittest.TestCase):
+class AddressFormationTests(unittest.TestCase):
     """Option 2 (Control Store Organization §5.4.2, §5.6, §9): outside
     EXECUTE, VARIANT = IR_CLASS and A2 = IR_NO_EXECUTE; INSTR_END agrees."""
 
@@ -541,8 +541,8 @@ class V2AddressFormationTests(unittest.TestCase):
         _, diagnostics = P.pack(model)
         self.assertIn("INSTR_END_DISAGREES", [d.code for d in diagnostics])
 
-class V2HaltAndSkipTests(unittest.TestCase):
-    """Slice C2 (Control Store Organization §5.6, §6.3): HLT is captured in FETCH TS3 through
+class HaltAndSkipTests(unittest.TestCase):
+    """Control Store Organization §5.6, §6.3: HLT is captured in FETCH TS3 through
     sequencer A1 = IR_OPR_HLT, and the state group's low bits are multiplexed by RUN so that
     SKIP reaches FETCH TS4 while FP_CMD reaches the halted words."""
 
