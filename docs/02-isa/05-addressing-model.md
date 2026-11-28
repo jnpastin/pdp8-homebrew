@@ -70,7 +70,7 @@ These bits define how the initial address is formed.
 
 - Selected when P = 0
 - Base address = 0000
-- Final logical address = 0000 || offset
+- Final logical address: EA_ADDR[11:7] = 00000, EA_ADDR[6:0] = offset
 
 Properties:
 
@@ -86,7 +86,7 @@ Properties:
 
 - Selected when P = 1
 - Base address = IA[11:7], the page of the instruction's own address (the PC before its increment)
-- Final logical address = IA[11:7] || offset
+- Final logical address: EA_ADDR[11:7] = IA[11:7], EA_ADDR[6:0] = offset
 
 Properties:
 

@@ -757,7 +757,7 @@ II ← 1
 Address Formation
 
 **Description:**  
-Constructs the base effective address from the instruction address field using page selection rules. MA holds the instruction's address throughout FETCH.
+Constructs the base effective address from the instruction address field using page selection rules. MA holds the instruction's address (IA) throughout FETCH.
 
 **Target:**  
 EA_ADDR

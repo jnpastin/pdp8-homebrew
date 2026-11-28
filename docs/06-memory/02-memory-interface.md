@@ -90,7 +90,7 @@ For both transaction types:
 - During a memory write, the CPU drives `MDB[11:0]`, and memory writes the value during `/WR_PULSE`, the first step of the commit TP ([Memory Timing §4](./04-memory-timing.md)).
 - `MDB` remains valid for the required setup and hold interval around the commit TP.
 
-The diagram uses TS2 and TP2 as a representative transaction phase. The active TS and commit TP depend on the specific memory operation. The signal relationships and stability requirements remain unchanged when a memory transaction occurs during another TS and TP.
+The diagram shows an EXECUTE state: a read in TS2, as by TAD, and a write in TS3, as by DCA, whose TP3 is two steps. The active TS and commit TP depend on the specific memory operation. The signal relationships and stability requirements remain unchanged when a memory transaction occurs during another TS and TP.
 
 ---
 
