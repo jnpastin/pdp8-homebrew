@@ -384,7 +384,13 @@ IR_INDIRECT = IR_IS_MRI AND IR[8]
 - 1 → indirect addressing  
 
 **Consumed By:**
-- [MB_TO_EA_ADDR](../../03-microarchitecture/02-micro-operations.md#mb_to_ea_addr)
+- Sequencing, for instruction completion and FETCH TS4's choice of DEFER or EXECUTE:
+  - [Instruction Completion](../30-direct-control-definitions/01-sequencing-and-internal-control.md#311-instruction-completion)
+  - [Next Major State](../30-direct-control-definitions/01-sequencing-and-internal-control.md#32-next-major-state)
+- Decoded output:
+  - [INSTR_END](../20-control-output-definitions/02-architectural-control-signals.md#410-instruction-end-instr_end)
+- Derived flag:
+  - [AUTO_INDEX_REQUIRED](./03-derived-flags.md#auto_index_required)
 
 **Realization:** Like `IR_CLASS`, `IR_NO_EXECUTE`, and `IR_OPR_HLT`, `IR_INDIRECT` is decoded by predecode gates from the live IR. It drives the sequencer slice's `IR_SEQ` input directly whenever `MS_EFF_IS_EXECUTE = 0`. FETCH TS4 selects DEFER or EXECUTE from it; outside EXECUTE, the mapping register holds EXECUTE entries, which carry no indirect decode ([Control Store Organization §5.4.2](../08-control-store-organization.md#542-execute-selection)).
 

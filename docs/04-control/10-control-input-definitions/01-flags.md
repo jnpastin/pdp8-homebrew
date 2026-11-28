@@ -104,9 +104,8 @@ FLAGS must:
 - `1` → EA_ADDR ∈ [0010–0017] (octal)
 
 **Consumed By:**
-- Auto-index execution:
-  - [MB_INC μop](../../03-microarchitecture/02-micro-operations.md#mb_inc)
-  - [MEM_WRITE_FROM_MB μop](../../03-microarchitecture/02-micro-operations.md#mem_write_from_mb)
+- Derived flag, which selects the auto-index increment and write-back in DEFER:
+  - [AUTO_INDEX_REQUIRED](./03-derived-flags.md#auto_index_required)
 
 ---
 
@@ -244,8 +243,8 @@ IOT_WRITE_PENDING = (IOT_TRANSFER = 10)
 - `1` → MB = 0
 
 **Consumed By:**
-- ISZ execution:
-  - [PC_INC μop](../../03-microarchitecture/02-micro-operations.md#pc_inc)
+- Derived flag, which selects ISZ's PC increment:
+  - [ISZ_SKIP_REQ](./03-derived-flags.md#isz_skip_req)
 
 ---
 
