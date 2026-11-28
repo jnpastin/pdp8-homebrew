@@ -7,7 +7,7 @@ How the sources were read (2026-11-26):
 - **WaveDrom:** the JSON was read directly.
 - Nothing here is inferred from a rendered image.
 
-No diagram source has changed on this branch (`git diff main -- diagrams` is empty), so every change is open. The earlier slice-by-slice list (entries A1 to E3) is in git history up to 0e7334d; each change below names the entries it replaces.
+Every diagram in sections 1 to 13 was updated and validated against its source and export on 2026-11-27; each section records what was done. The earlier slice-by-slice list (entries A1 to E3) is in git history up to 0e7334d; each change below names the entries it replaces.
 
 Changes marked **(also on main)** are differences between the diagram and the docs that predate the branch.
 
@@ -18,6 +18,8 @@ Timing waveforms count lengths in TSTEPs (one WaveDrom step, 50 ns). A TS's TP i
 ## 1. `microarchitecture/cpu-architecture/source/CPU_Architecture.xml`
 
 Linked from the [Microarchitecture README](../docs/03-microarchitecture/README.md).
+
+**Done 2026-11-27.** Every change below is in the source and was checked against it; the export matches the source.
 
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
@@ -50,6 +52,8 @@ The hardwired sources (AC zero, `AC_SRC` = 5; PC's constant 1; MA's zero) are no
 
 Linked from [Sequencing Control Signals §5.2](../docs/04-control/20-control-output-definitions/03-sequencing-control-signals.md#52-major-state-transition).
 
+**Done 2026-11-27.** Every change below is in the source and was checked against it; the export matches the source.
+
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
 | 2.1 | FETCH (`jyFapoluXV-c96oE9wt7-1`) → "Indirect Addressing?" (`-3`), edge `-4` | Add a decision after FETCH: **"Direct JMP or OPR?"** (`IR_NO_EXECUTE = 1` and not indirect). Yes → "Interrupt Request?" (`-10`). No → "Indirect Addressing?". | [FETCH and DEFER §3.4](../docs/03-microarchitecture/04-fetch-defer.md#34-ts4) (was B1, C1-2, C2-8, C3-2) |
@@ -64,9 +68,11 @@ Checked, no change: Execute → "Interrupt Request?" (`-11`), Yes → INTERRUPT 
 
 Linked from [CSO §5](../docs/04-control/08-control-store-organization.md#5-address-formation).
 
+**Done 2026-11-27.** No source change is needed (item 3.1).
+
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
-| 3.1 | "Equals 'EXECUTE'?" (`LYyLKf4eL-EtFkzbuk0P-1`), fed from the `MS_EFF` MUX (edge `-2`) | **`MS_EFF_IS_EXECUTE` is registered.** During TP, a gate decodes `MS = EXECUTE AND RUN = 1` from MS and RUN. As TP ends, a flip-flop publishes the result. Redraw as MS and RUN → gate → flip-flop → `MS_EFF_IS_EXECUTE` (`NrHUXa51DNh2OocIjt24-38`), and remove the edge from the MUX. | [CSO §5.1](../docs/04-control/08-control-store-organization.md#51-major-state-and-timing-state-codes) (new; decision 11a) |
+| 3.1 | "Equals 'EXECUTE'?" (`LYyLKf4eL-EtFkzbuk0P-1`), fed from the `MS_EFF` MUX (edge `-2`) | **No change.** `MS_EFF_IS_EXECUTE` is registered, decoded from MS and RUN during TP; the diagram shows flow only and does not show the registering. Decoding it from `MS_EFF` is the same flow: `MS_EFF` = EXECUTE exactly when `MS` = EXECUTE and `RUN` = 1. | [CSO §5.1](../docs/04-control/08-control-store-organization.md#51-major-state-and-timing-state-codes) (decision 11a) |
 
 Checked, no change:
 - The `MS_EFF` MUX with wired 7.
@@ -78,6 +84,8 @@ Checked, no change:
 ## 4. `control/control-store-mapping/source/control-store-mapping.xml`
 
 Linked from [CSO §5.3](../docs/04-control/08-control-store-organization.md#53-mapping-rom).
+
+**Done 2026-11-27.** Drawn as "Wired 00 [2 Bits]" on `[4:3]` and `IR_CLASS [3 Bits]` on `[2:0]` into the MUX's 0 input; the export matches the source.
 
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
@@ -91,6 +99,8 @@ Checked, no change: "Wired 01" → DP_OVL_SEL MUX (`-55`), `IR_INDIRECT` → IR_
 
 Linked from [CSO §3](../docs/04-control/08-control-store-organization.md#3-overview).
 
+**Done 2026-11-27.** Items 5.1 and 5.2 are in the source; 5.3 (the shadow copy) is not drawn, as device detail. The export matches the source.
+
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
 | 5.1 | "Sequencer Slice ROM [7 Bits]" (`Smnm8CKmp2vPJFrs1iI9-13`) | Add two inputs, drawn like IR_SEQ (`-11`): **`IR_NO_EXECUTE` [1 Bit]** (address A2) and **`IR_OPR_HLT` [1 Bit]** (A1). | [CSO §5.6](../docs/04-control/08-control-store-organization.md#56-sequencer-slice-address) (was B4, C2-4) |
@@ -102,6 +112,8 @@ Linked from [CSO §3](../docs/04-control/08-control-store-organization.md#3-over
 ## 6. `control/control-store-overlay/source/control-store-overlay.xml`
 
 Linked from [CSO §6](../docs/04-control/08-control-store-organization.md#6-datapath-overlay).
+
+**Done 2026-11-27.** The RUN multiplexer is drawn as three 1-bit multiplexers, one per column; the `/INT_REQ` qualifier as an OR with inverted `IR_IS_SRQ`. The export matches the source.
 
 Each multiplexer's inputs are read top to bottom as groups 0 to 3. Every top input is the group 0 signal of CSO §6.2, which confirms the order.
 
@@ -126,6 +138,8 @@ Linked from [Timing Architecture](../docs/09-timing/02-timing-architecture.md) (
 
 The current waveform is one state of 30 steps: TS 6/9/7/6, every TP one step.
 
+**Done 2026-11-27.** Drawn as FAST (24) and SLOW (28) groups, with `/WR_PULSE` in SLOW; 7.3 (the console transaction) is not drawn. The export matches the source.
+
 | # | Change | Doc |
 |---|---|---|
 | 7.1 | Draw the two mode-0 state lengths. **Fast** (FETCH; DEFER without auto-index): TS 5/8/6/5 = 24 steps, every TP one step. **Slow**, drawn as EXECUTE: TS 6/8/7/7 = 28 steps, with TP1 and TP2 one step and **TP3 and TP4 two steps**. | [Timing Architecture §5.1](../docs/09-timing/02-timing-architecture.md#51-structure) (was D1) |
@@ -138,6 +152,8 @@ The current waveform is one state of 30 steps: TS 6/9/7/6, every TP one step.
 
 Linked from [I/O Timing §3.1](../docs/07-io/03-io-timing.md#31-external-iot-timing-overview).
 
+**Done 2026-11-27.** The export matches the source.
+
 | # | Change | Doc |
 |---|---|---|
 | 8.1 | EXECUTE lengths **6/8/7/7**, with **TP3 and TP4 two steps** (TP1 and TP2 one step). Move every request signal with its TS: `IO_CLEAR_AC_REQ` in TS2, `IO_READ_REQ`/`IO_WRITE_REQ` in TS3, `IO_SKIP_REQ` in TS4. | Timing Architecture §5.1 |
@@ -149,6 +165,8 @@ Linked from [I/O Timing §3.1](../docs/07-io/03-io-timing.md#31-external-iot-tim
 ## 9. `io/dma_timing/source/dma_timing.json`
 
 Linked from [DMA Interface §6.1](../docs/07-io/05-dma-interface.md#61-dma-timing-overview).
+
+**Done 2026-11-27.** Also corrected: `DMA_GRANT_ID` reads 15 when no controller is selected, `/DMA_REQ[n]` and `/DMA_REQ` rise as TP2 ends, and `/WR_PULSE` is in the DMA Write group. The export matches the source.
 
 | # | Change | Doc |
 |---|---|---|
@@ -163,6 +181,8 @@ Checked, no change: the controller's MFB, AB, MDB, `/RD`, and `/WR` are valid in
 
 Linked from [Memory Interface §4](../docs/06-memory/02-memory-interface.md#4-memory-transaction-timing).
 
+**Done 2026-11-27.** Source renamed `memory_timing.json`; drawn as one slow EXECUTE state, the read in TS2 and the write in TS3 with `/WR_PULSE` (not a separate fast read state, since TS2 is 8 steps with a one-step TP2 in both). Memory Interface §4's sentence updated to match. The export matches the source.
+
 | # | Change | Doc |
 |---|---|---|
 | 10.1 | The source is WaveDrom text with a `.png` name. **Rename it `memory_timing.json`.** The export stays `.png`. | — |
@@ -173,6 +193,8 @@ Linked from [Memory Interface §4](../docs/06-memory/02-memory-interface.md#4-me
 
 ## 11. `io/io_wait_timing/source/io_wait_timing.json`
 
+**Done 2026-11-27.** Deleted (source and export); it remains in git history.
+
 | # | Change | Doc |
 |---|---|---|
 | 11.1 | **Obsolete.** `/IO_WAIT` is removed and no document links this diagram. Delete the source and its export, or keep them as history. | [I/O Timing §5](../docs/07-io/03-io-timing.md#5-fixed-iot-timing) |
@@ -182,6 +204,8 @@ Linked from [Memory Interface §4](../docs/06-memory/02-memory-interface.md#4-me
 ## 12. `io/io_subsystem/source/io_subsystem.xml`
 
 Linked from [I/O Architecture §4](../docs/07-io/01-io-architecture.md#4-io-subsystem-context).
+
+**Done 2026-11-27.** Also: active-low signals are written with `/`, and `/INITIALIZE` is added to I/O Command & Timing. The export matches the source.
 
 | # | Element (id) | Change | Doc |
 |---|---|---|---|
@@ -195,6 +219,8 @@ Linked from [I/O Architecture §4](../docs/07-io/01-io-architecture.md#4-io-subs
 ## 13. `isa/addressing-model/source/addressing-model.xml`
 
 Linked from [EA Generation §3](../docs/02-isa/06-ea-generation.md#3-overview).
+
+**Done 2026-11-27.** Also: indirect JMP and JMS end at EA = (IF, PTR_value) and other MRIs at (DF, PTR_value) (also on main), and page zero is written `EA_ADDR[11:7] = 00000`, binary against its bit range, here and in EA Generation §6, Addressing Model §4, and the documentation conventions. The export matches the source.
 
 | # | Element (id) | Change | Doc |
 |---|---|---|---|

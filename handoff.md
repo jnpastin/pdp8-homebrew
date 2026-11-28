@@ -203,7 +203,7 @@ If the repo has an unpromoted change, promote it in scratch *before* applying yo
 
 ## 6. Diagram Changes
 
-The per-diagram list is [`option2/diagrams.md`](./option2/diagrams.md), read from every diagram source and checked against the docs on 2026-11-26. It replaces the notes that were here. Every change in it is open: no diagram source has changed on the branch.
+The per-diagram list is [`option2/diagrams.md`](./option2/diagrams.md), read from every diagram source and checked against the docs on 2026-11-26. It replaces the notes that were here. All the diagrams in it were updated and validated on 2026-11-27; section 14 lists the two that needed no change.
 
 ---
 

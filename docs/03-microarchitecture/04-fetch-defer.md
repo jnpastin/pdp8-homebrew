@@ -97,7 +97,7 @@ IR_CLASS = 001 AND CIFP = 1 -> II_CLEAR
 ```
 
 Description:
-- Forms the base EA from IR and the page of MA (the instruction's address). An OPR does not use it.
+- Forms the base EA from IR and the page of MA (the instruction's address, IA). An OPR does not use it.
 - What else happens at TP3 depends on the instruction:
 
 | Instruction | At TP3 | Details |

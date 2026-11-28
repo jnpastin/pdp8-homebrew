@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="M365 Copilot">
   <diagram id="io-context" name="I-O Subsystem Context">
-    <mxGraphModel dx="1411" dy="763" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+    <mxGraphModel dx="1421" dy="768" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -102,7 +102,7 @@
             <mxRectangle height="47" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-67" parent="ld4gAUsl70I4UcyXSL3b-65" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="MFB[2:0], AB[11:0], MDB[11:0], RD, WR" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-67" parent="ld4gAUsl70I4UcyXSL3b-65" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="MFB[2:0], AB[11:0], MDB[11:0], /RD, /WR, /WR_PULSE" vertex="1">
           <mxGeometry height="47" width="210" x="90" as="geometry">
             <mxRectangle height="47" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -115,7 +115,7 @@
             <mxRectangle height="43" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-70" parent="ld4gAUsl70I4UcyXSL3b-68" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="DMA_GRANT" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-70" parent="ld4gAUsl70I4UcyXSL3b-68" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="/DMA_GRANT, INSTR_END, MS[2:0], TS, TP" vertex="1">
           <mxGeometry height="43" width="210" x="90" as="geometry">
             <mxRectangle height="43" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -128,7 +128,7 @@
             <mxRectangle height="43" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-73" parent="ld4gAUsl70I4UcyXSL3b-71" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="MFB[2:0], AB[11:0], MDB[11:0], RD, WR" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-73" parent="ld4gAUsl70I4UcyXSL3b-71" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="MFB[2:0], AB[11:0], MDB[11:0], /RD, /WR" vertex="1">
           <mxGeometry height="43" width="210" x="90" as="geometry">
             <mxRectangle height="43" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -141,7 +141,7 @@
             <mxRectangle height="44" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-88" parent="ld4gAUsl70I4UcyXSL3b-86" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="DMA_REQ[n], where n is 0 through 14" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-88" parent="ld4gAUsl70I4UcyXSL3b-86" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="/DMA_REQ[n], where n is 0 through 14" vertex="1">
           <mxGeometry height="44" width="210" x="90" as="geometry">
             <mxRectangle height="44" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -167,7 +167,7 @@
             <mxRectangle height="43" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-85" parent="ld4gAUsl70I4UcyXSL3b-83" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="aggregate DMA_REQ" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-85" parent="ld4gAUsl70I4UcyXSL3b-83" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="aggregate /DMA_REQ" vertex="1">
           <mxGeometry height="43" width="210" x="90" as="geometry">
             <mxRectangle height="43" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -180,7 +180,7 @@
             <mxRectangle height="43" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-35" parent="ld4gAUsl70I4UcyXSL3b-33" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="IOT_ACTIVE, IOA[5:0], IOP[2:0],&lt;br&gt;DB_WRITE, TS, TP" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-35" parent="ld4gAUsl70I4UcyXSL3b-33" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="IOT_ACTIVE, IOA[5:0], IOP[2:0],&lt;br&gt;/DB_WRITE, /DB_READ, TS, TP, /INITIALIZE" vertex="1">
           <mxGeometry height="43" width="210" x="90" as="geometry">
             <mxRectangle height="43" width="210" as="alternateBounds" />
           </mxGeometry>
@@ -206,7 +206,7 @@
             <mxRectangle height="43" width="90" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ld4gAUsl70I4UcyXSL3b-61" parent="ld4gAUsl70I4UcyXSL3b-59" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="IO_READ_REQ, IO_WRITE_REQ, IO_SKIP_REQ, IO_CLEAR_AC_REQ, IO_WAIT, interrupt contribution" vertex="1">
+        <mxCell id="ld4gAUsl70I4UcyXSL3b-61" parent="ld4gAUsl70I4UcyXSL3b-59" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=10;" value="IO_READ_REQ, IO_WRITE_REQ, IO_SKIP_REQ, IO_CLEAR_AC_REQ, /INT_REQ (wired-OR contribution)" vertex="1">
           <mxGeometry height="43" width="210" x="90" as="geometry">
             <mxRectangle height="43" width="210" as="alternateBounds" />
           </mxGeometry>

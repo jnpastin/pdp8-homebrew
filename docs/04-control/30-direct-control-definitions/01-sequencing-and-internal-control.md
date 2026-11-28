@@ -1328,7 +1328,7 @@ Assignment:
 AB_SRC = MA
 ```
 
-MA holds the instruction's address from FETCH TP1; PC has already advanced at the same TP.
+MA holds the instruction's address (IA) from FETCH TP1; PC has already advanced at the same TP.
 
 Sources:
 

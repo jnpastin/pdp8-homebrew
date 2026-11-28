@@ -63,7 +63,7 @@ The main danger is that the extractors read ordinary Markdown. A sentence, a bol
 - One idea per sentence and one fact per bullet. Split sentences over about 40 words.
 - Use a table when behavior varies by instruction, state, or group.
 - Define an abbreviation or signal in the [Abbreviation Dictionary](./99-Abbreviations.md) before using it.
-- Bits are numbered with 11 as the most significant, unless marked as DEC numbering. Addresses, instructions, and control-output encodings are octal. Control-input values are binary.
+- Bits are numbered with 11 as the most significant, unless marked as DEC numbering. Addresses, instructions, and control-output encodings are octal. Control-input values are binary, and so is a value written against a bit range, one digit per bit (`IR[8:3] = 000000`, `EA_ADDR[11:7] = 00000`).
 - Use "instruction completion" for the end of any instruction. Use "EXECUTE TP4" only for that specific TP.
 - Use "applies", "commits", and "is recognized" with their TP when the order matters.
 - Never describe a result in TSn as depending on something that occurs during TSn, or a visible value as changing during TP. A result depends only on state committed by TP(n-1) ([Microoperation Sequencing §6](../03-microarchitecture/03-microoperation-sequencing.md#6-register-visibility)).

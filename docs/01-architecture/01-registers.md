@@ -454,7 +454,7 @@ Writers:
 
 Consumers:
 - AB (the memory address)
-- The EA formation unit: MA[11:7] supplies the current page. MA holds the instruction's address from FETCH TP1 until the TP1 of DEFER or EXECUTE reloads it; an IOT's EXECUTE does not reload it
+- The EA formation unit: MA[11:7] supplies the current page. MA holds the instruction's address (IA) from FETCH TP1 until the TP1 of DEFER or EXECUTE reloads it; an IOT's EXECUTE does not reload it
 
 ---
 

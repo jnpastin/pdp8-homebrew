@@ -75,13 +75,15 @@ The EA_ADDR address is always initially formed in the IF domain, regardless of a
 If P = 0:
 
 ```
-EA_ADDR = 0000 || offset
+EA_ADDR[11:7] = 00000
+EA_ADDR[6:0]  = offset
 ```
 
 If P = 1:
 
 ```
-EA_ADDR = IA[11:7] || offset
+EA_ADDR[11:7] = IA[11:7]
+EA_ADDR[6:0]  = offset
 ```
 
 IA is the address from which the instruction was fetched, the PC before it is incremented, so an instruction at the last word of a page addresses its own page ([Addressing Model §4.2](./05-addressing-model.md#42-current-page)). How the CPU holds it is described in [FETCH and DEFER Execution](../03-microarchitecture/04-fetch-defer.md).
