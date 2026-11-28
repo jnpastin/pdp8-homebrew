@@ -1,4 +1,4 @@
-"""Slice D (option2/plan.md phase 5): v2 instruction durations, TIMING_MODE 0.
+"""v2 instruction durations, TIMING_MODE 0.
 
 docs/09-timing/02-timing-architecture.md §5.1: fast states (FETCH, DEFER with
 AUTO_INDEX_REQUIRED = 0) 5/8/6/5 TSTEPs = 1.2 us; slow states (DEFER with

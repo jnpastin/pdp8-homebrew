@@ -321,6 +321,8 @@ Those steps must be enough for:
 - `T_CS`, before `CW_VALID` opens
 - the work done inside the window, such as a memory access in TS2 or the datapath evaluation before TP
 
+The [timing budget](../../tools/timing-budget/README.md) computes these budgets for every path of every TS, from the control-store artifacts, and reports each margin.
+
 The number of TSTEPs in each TS is a design parameter. Adding a TSTEP to one TS lengthens the cycle by one TCLK period, which is the preferred way to gain margin.
 
 A control input that changes during a TS, such as a controller response, must be stable at least `T_CS` before the TP that accepts it.

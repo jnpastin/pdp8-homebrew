@@ -1,4 +1,4 @@
-"""Slice C1 (option2/plan.md phase 6), run on the packed v2 images: OPR Group 1 completes in FETCH
+"""OPR Group 1, run on the packed v2 images: OPR Group 1 completes in FETCH
 through the OPR pass unit.
 
 - docs/03-microarchitecture/07-opr/01-group1-execution.md §3, §4 (the pass and its stages)

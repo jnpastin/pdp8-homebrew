@@ -1,4 +1,4 @@
-"""The control design the simulator runs: the single selection point (option2/plan.md, phase 2).
+"""The control design the simulator runs: the single selection point.
 
 The branch `one-cycle-fetch` keeps the v1 and v2 control designs side by side, built so that v1
 can be removed before the merge. A `Design` names everything that differs between them:
@@ -9,7 +9,7 @@ can be removed before the merge. A `Design` names everything that differs betwee
   gives the slow lengths (docs/09-timing/02-timing-architecture.md §5.1; 01-terminology.md
   §3.5). `elapsed_ns` advances by the duration of each TS at its TP.
 - `boundary_rule`: which major state is an instruction's last, so that its TP4 is the
-  instruction boundary (`is_last_state`; option2/spec.md §6.1).
+  instruction boundary (`is_last_state`; Sequencing and Internal Direct Control §3.1.1).
 - `ir_source`: IR's wired load input, "MDB" (v2: IR loads at FETCH TP2 with MB) or "MB" (v1:
   IR <- MB at FETCH TP3). docs/01-architecture/01-registers.md, IR.
 - `ea_page`: the register whose bits 11:7 give the current page in EA formation, "MA" (v2: the
@@ -115,7 +115,8 @@ def select(name: str | None = None) -> Design:
 def is_last_state(design: Design, ms: str, ir) -> bool:
     """Whether major state `ms` (a name), running instruction `ir`, is that instruction's last,
     so that its TP4 is an instruction boundary: interrupt recognition, DMA entry and the DMA
-    arbiter's re-enable, halts, and controllers' `at_boundary` (option2/spec.md §6.1).
+    arbiter's re-enable, halts, and controllers' `at_boundary` (Sequencing and Internal Direct
+    Control §3.1.1).
 
     Rules:
     - "execute": every instruction ends in EXECUTE (v1).
@@ -146,7 +147,7 @@ def _completion_decodes(ir):
 
 def major_states(design: Design, ir: int) -> tuple:
     """The major states instruction `ir` runs, in order, under `design`'s boundary rule: the
-    instruction-level cycle count the reference model charges (option2/plan.md phase 2.6)."""
+    instruction-level cycle count the reference model charges."""
     indirect = ir >> 9 <= 0o5 and (ir >> 8) & 1        # an indirect MRI, JMP and JMS included
     if design.boundary_rule == "execute":  # V1-ONLY
         return ("FETCH", "DEFER", "EXECUTE") if indirect else ("FETCH", "EXECUTE")

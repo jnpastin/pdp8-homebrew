@@ -34,6 +34,8 @@ The path of each instruction:
 | OPR Group 2 | 100 | FETCH | FETCH TP4 |
 | OPR Group 3 | 101 | FETCH | FETCH TP4 |
 
+This is the PDP-8/E's division (KK8-E; PDP-8/E Maintenance Manual, volume 1, §3.34.1, p. 3-121): "A one-cycle instruction can be an OPR microinstruction, an IOT instruction, or a directly addressed JMP instruction." And "a two-cycle instruction involving the DEFER state can only be a JMP instruction." The one difference is IOT, which keeps an EXECUTE state ([IOT Execution §3](./06-iot-execution.md#3-external-iot-execution-model)).
+
 Responsibilities:
 
 - FETCH:
@@ -79,6 +81,7 @@ Description:
 
 Description:
 - Reads the instruction word from memory into MB and IR.
+- IR loads at TP2, as on the PDP-8/E (KK8-E; PDP-8/E Maintenance Manual, volume 1, §3.34.2, p. 3-122): "Each of the IR decoder flip-flops, E40 and E45, is clocked by TP2 of the FETCH state." The instruction is therefore decoded during TS3, where an OPR or a direct JMP does its work.
 
 ---
 

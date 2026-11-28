@@ -11,14 +11,20 @@ The path list is derived, not chosen:
 An unknown micro-operation, control field, or address input is an error, so a new one cannot be
 left out of the budget silently.
 
-Run from the repository root, after a v2 pipeline run:
+Run after a v2 pipeline run (it reads rom/microcode/v2 and the packer and extractor outputs under
+build/), from any directory:
 
-    python -I -X utf8 option2/experiments/timing_budget.py [--weak-pullup] [--strobes-from-store] [--all]
+    python -I -X utf8 tools/timing-budget/src/timing_budget.py [--weak-pullup] [--strobes-from-store]
+        [--oc-load PF] [--crossing NS] [--driver-slack NS] [--all]
 
 `--weak-pullup` and `--strobes-from-store` each remove one of the corrections the budget shows to be
 needed (a strong /INT_REQ pull-up; /INITIALIZE decoded and /RD and the MDB drive qualified outside
-the control store). Times are ns from the TS boundary (the TCLK edge that ends the previous TP).
+the control store). `--oc-load`, `--crossing`, and `--driver-slack` make an assumption worse, for
+sensitivity: the capacitance on an open-collector line (default 200 pF), the delay of each backplane
+or ribbon crossing (default 5 ns), and a delay added to every line driver's maximum (default 0). Times are ns from the TS boundary (the TCLK edge that ends the previous TP).
 All figures are datasheet maxima over temperature at CL = 50 pF, and minima where a race needs one.
+
+Exit status 0 when every path meets its limit, 1 when any path fails.
 """
 
 from __future__ import annotations
@@ -26,16 +32,19 @@ from __future__ import annotations
 import glob
 import json
 import re
+import argparse
 import sys
+from pathlib import Path
 from collections import defaultdict
 from dataclasses import dataclass
 
-ROM = "rom/microcode/v2/"
-BUILD = "build/simulation_outputs/rom-generation-v2/"
+REPO = Path(__file__).resolve().parents[3]
+ROM = f"{REPO.as_posix()}/rom/microcode/v2/"
+BUILD = f"{REPO.as_posix()}/build/simulation_outputs/rom-generation-v2/"
 STEP = 50.0
 
 # ---------------------------------------------------------------------------
-# Parts (max unless named MIN). TI unless noted; see option2/timing.md section 2.
+# Parts (max unless named MIN). TI unless noted; sources in README.md, section 7.
 # ---------------------------------------------------------------------------
 
 CQ, CQ_MIN = 12.0, 2.0              # 74ACT574
@@ -67,15 +76,36 @@ BUS_C = 200e-12                     # allowance for a loaded backplane line
 PULL_STRONG, PULL_WEAK = 220.0, 4700.0
 MRAM = dict(taa=35.0, toe=15.0, pulse=15.0, hold=12.0, aw=18.0, dw=10.0)     # Everspin MR256A08B
 
-BP = BUF + WIRE + RCV               # one driven backplane crossing
-CW = SHADOW + SRAM + CW_BUF + WIRE  # address stable to control word at its receivers
+# Maximum delays of the line drivers, which --driver-slack lengthens: the parts that drive a wire
+# (bus and backplane buffers, 3-state enables, the control-word fan-out buffer, open-collector
+# drivers, and the memory level translators).
+DRIVER_MAXIMA = ("BUF", "EN", "CW_BUF", "OC_RISE", "LVC", "LVC_EN")
 
-L = NQ_MAX + BUF + CQ               # CPU output rank (r2) valid, buffered clock
-RL = Q_FALL_MAX + BUF + WIRE + SCHMITT + CQ     # a controller's output rank valid
-TS_CODE = CQ
-TS_DEC = TS_CODE + DEC
-TS_REMOTE = TS_DEC + BP
-CLK_MIN = Q_RISE_MIN + BUF_MIN      # earliest capture clock after the edge that starts TP
+
+def derive():
+    """The figures built from the part delays; rerun after any part delay changes."""
+    global BP, CW, L, RL, TS_CODE, TS_DEC, TS_REMOTE, CLK_MIN
+    BP = BUF + WIRE + RCV               # one driven backplane crossing
+    CW = SHADOW + SRAM + CW_BUF + WIRE  # address stable to control word at its receivers
+    L = NQ_MAX + BUF + CQ               # CPU output rank (r2) valid, buffered clock
+    RL = Q_FALL_MAX + BUF + WIRE + SCHMITT + CQ     # a controller's output rank valid
+    TS_CODE = CQ
+    TS_DEC = TS_CODE + DEC
+    TS_REMOTE = TS_DEC + BP
+    CLK_MIN = Q_RISE_MIN + BUF_MIN      # earliest capture clock after the edge that starts TP
+
+
+def configure(oc_load_pf=200.0, crossing=5.0, driver_slack=0.0):
+    """Set the sensitivity assumptions; the defaults are the design's."""
+    global BUS_C, WIRE
+    BUS_C, WIRE = oc_load_pf * 1e-12, crossing
+    for name in DRIVER_MAXIMA:
+        globals()[name] = BASE[name] + driver_slack
+    derive()
+
+
+BASE = {name: globals()[name] for name in DRIVER_MAXIMA}
+derive()
 
 # ---------------------------------------------------------------------------
 # Timing model
@@ -497,8 +527,21 @@ def edge_checks():
     return rows
 
 
-def main():
-    weak, stored = "--weak-pullup" in sys.argv, "--strobes-from-store" in sys.argv
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Worst-case timing budget of the v2 control design.")
+    parser.add_argument("--weak-pullup", action="store_true", help="a weak /INT_REQ pull-up")
+    parser.add_argument("--strobes-from-store", action="store_true",
+                        help="/INITIALIZE, /RD, and the MDB drive from the control store")
+    parser.add_argument("--oc-load", type=float, default=200.0, metavar="PF",
+                        help="capacitance on an open-collector line (default 200)")
+    parser.add_argument("--crossing", type=float, default=5.0, metavar="NS",
+                        help="delay of each backplane or ribbon crossing (default 5)")
+    parser.add_argument("--driver-slack", type=float, default=0.0, metavar="NS",
+                        help="delay added to every line driver's maximum (default 0)")
+    parser.add_argument("--all", action="store_true", help="list every path in the Tightest table")
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    configure(args.oc_load, args.crossing, args.driver_slack)
+    weak, stored = args.weak_pullup, args.strobes_from_store
     rows, taa = budget(PULL_WEAK if weak else PULL_STRONG, not stored)
     rows += edge_checks()
     worst = {}
@@ -509,7 +552,9 @@ def main():
     ordered = sorted(worst.values(), key=lambda r: r.margin)
 
     print("model: approved changes;", "weak" if weak else "strong", "pull-up;",
-          "strobes from the control store" if stored else "strobes decoded")
+          ("strobes from the control store" if stored else "strobes decoded") +
+          f"; {args.oc_load:g} pF open collector, {args.crossing:g} ns crossing, "
+          f"{args.driver_slack:g} ns driver slack")
     print(f"{len(rows)} checks, {len(worst)} distinct paths, {sum(r.margin < 0 for r in ordered)} failing\n")
     print("| Context | TS | Setup limit | Worst path | Arrives | Margin |")
     print("|---|---:|---:|---|---:|---:|")
@@ -527,14 +572,15 @@ def main():
     for r in ordered:
         if r.context == "edges":
             print(f"| {r.path} | {r.due:.1f} | {r.need:.1f} | {r.margin:.1f} |")
-    count = len(ordered) if "--all" in sys.argv else 22
+    count = len(ordered) if args.all else 22
     print("\n| Tightest | TS | Path | Margin |")
     print("|---|---:|---|---:|")
     for r in ordered[:count]:
         print(f"| {r.context} | {r.ts} | {r.path} | {r.margin:.1f} |")
     limit = min(taa)
     print(f"\nMain-memory access time limit: {limit[0]:.1f} ns ({limit[1]} TS{limit[2]}).")
+    return 1 if any(r.margin < 0 for r in ordered) else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,4 +1,4 @@
-"""Slice B (option2/plan.md phase 4), run on the packed v2 images: JMP completes in FETCH (direct)
+"""JMP, run on the packed v2 images: JMP completes in FETCH (direct)
 or DEFER (JMP I).
 
 - docs/03-microarchitecture/04-fetch-defer.md §3.3, §3.4, §4.4, §4.5

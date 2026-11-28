@@ -1,6 +1,6 @@
 """The control design a ROM-generation run builds: the single selection point.
 
-option2/plan.md (phase 2) keeps the v1 and v2 control designs side by side on the
+The branch keeps the v1 and v2 control designs side by side on the
 `one-cycle-fetch` branch, built so that v1 can be removed before the merge. Every tool reads
 its maintained-artifact directory, its build directory, and the `control_design_version` it
 writes from `DESIGN`, which the `PDP8_DESIGN` environment variable selects (default `v1`).

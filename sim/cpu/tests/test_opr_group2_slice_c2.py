@@ -1,10 +1,10 @@
-"""Slice C2 (option2/plan.md phase 7), run on the packed v2 images: OPR Group 2 completes in FETCH.
+"""OPR Group 2, run on the packed v2 images: OPR Group 2 completes in FETCH.
 
 - docs/03-microarchitecture/07-opr/02-group2-execution.md (CLA and OSR through the pass unit; the
   skip decision into SKIP at FETCH TP3; HLT_REQ at FETCH TP3)
 - docs/03-microarchitecture/04-fetch-defer.md §3.3, §3.4 (PC_INC at FETCH TP4 when SKIP = 1)
 - docs/08-interrupts-and-skip/05-skip-model.md §12, §14 (a skip and an interrupt at the same TP4:
-  the interrupt saves the incremented PC; decision 4)
+  the interrupt saves the incremented PC)
 - docs/04-control/30-direct-control-definitions/01-sequencing-and-internal-control.md §3.4.4,
   §3.4.6 (the HLT request is consumed at the instruction's completion, FETCH TP4)
 - docs/02-isa/02-group-2.md (the semantics), which the reference model implements
@@ -109,7 +109,7 @@ class Targeted(unittest.TestCase):
 
 class SkipAndInterruptAtTheSameTp4(unittest.TestCase):
     def test_interrupt_saves_the_skip_target(self):
-        # Decision 4 (spec §6.2): the increment commits at FETCH TP4 with the recognition; the
+        # Skip Model §14: the increment commits at FETCH TP4 with the recognition; the
         # INTERRUPT state saves the incremented PC, the same return address DEC's 8/E saves.
         cpu = machine({0o200: SKP, 0o1: HLT})
         cpu.st["IE"], cpu.ext.int_req_n = 1, 0

@@ -1,4 +1,4 @@
-"""Slice A FETCH (option2/plan.md phase 3), run on the packed v2 images.
+"""FETCH, run on the packed v2 images.
 
 docs/03-microarchitecture/04-fetch-defer.md §3: TS1 PC_TO_MA and PC_INC; TS2 MEM_READ_TO_MB and
 MDB_TO_IR; TS3 IR_ADDR_TO_EA_ADDR, the page from MA; TS4 only the next-state decision.
