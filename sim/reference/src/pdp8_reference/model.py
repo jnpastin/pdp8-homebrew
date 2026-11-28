@@ -63,17 +63,22 @@ class Reference:
         self.dma_selected = None       # the controller selected for the current burst, or None
         self.dma_count = 0             # words completed in the current burst
         self.dma_pending = False       # a DMA word is the next step
-        self.timing = {"FETCH": 1200, "DEFER": 1200, "EXECUTE": 1200, "INTERRUPT": 1200, "DMA": 1200}
+        # Timing Architecture §5.1, mode 0: fast FETCH and DEFER, slow EXECUTE, INTERRUPT, DMA, and
+        # auto-index DEFER. Lock-step copies the simulator's table, which the timing ROM gives.
+        self.timing = {"FETCH": 1200, "DEFER": 1200, "DEFER_AUTOINDEX": 1400, "EXECUTE": 1400,
+                       "INTERRUPT": 1400, "DMA": 1400}
         self.elapsed_ns = 0            # simulated time: the durations of the major states run
         self.instruction_states = self.default_instruction_states   # ir -> its major states
 
     @staticmethod
     def default_instruction_states(ir: int) -> tuple:
-        """Every instruction runs FETCH and EXECUTE, and an indirect MRI also DEFER (the v1
-        major-state sequence). Lock-step replaces `instruction_states` with the simulated
-        control design's sequence (pdp8_cpu.design.major_states)."""
-        indirect = ir >> 9 <= 0o5 and (ir >> 8) & 1
-        return ("FETCH", "DEFER", "EXECUTE") if indirect else ("FETCH", "EXECUTE")
+        """The major states an instruction runs (docs/03-microarchitecture/00-state-model.md §4;
+        04-fetch-defer.md §2): every instruction FETCH; an indirect MRI, JMP and JMS included, also
+        DEFER; and every instruction but JMP and OPR, EXECUTE."""
+        opcode = ir >> 9
+        indirect = opcode <= 0o5 and (ir >> 8) & 1
+        states = ("FETCH", "DEFER") if indirect else ("FETCH",)
+        return states if opcode in (0o5, 0o7) else states + ("EXECUTE",)
 
     # -- memory -----------------------------------------------------------------------------
 

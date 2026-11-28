@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "reference" / "src"
 from pdp8_cpu import design as D
 from pdp8_cpu import encodings as E
 from pdp8_reference import Reference
-from test_jmp_slice_b import HLT, machine, run, states
+from test_jmp import HLT, machine, run, states
 
 GROUP3 = range(0o7401, 0o10000, 2)                     # all 256 Group 3 encodings
 AC_EDGES = (0o0000, 0o0001, 0o3777, 0o4000, 0o5252, 0o2525, 0o7776, 0o7777, 0o1354, 0o0077)

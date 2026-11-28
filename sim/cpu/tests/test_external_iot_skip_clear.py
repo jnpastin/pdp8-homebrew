@@ -1,4 +1,4 @@
-"""External IOT skip with AC clear at the same TP, run on the packed images (review item D2).
+"""External IOT skip with AC clear at the same TP, run on the packed images.
 
 - docs/07-io/02-external-iot-interface.md §7: skip and clear, and skip, write, and clear, are valid
 - docs/09-timing/03-major-state-timing.md §5.2.7: a clear in TS4 is excluded only by a pending read

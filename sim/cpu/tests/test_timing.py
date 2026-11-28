@@ -9,7 +9,7 @@ import unittest
 
 import _paths  # noqa: F401
 from pdp8_cpu import design as D
-from test_jmp_slice_b import HLT, JMP_300, JMP_I_10, JMP_I_50, machine
+from test_jmp import HLT, JMP_300, JMP_I_10, JMP_I_50, machine
 
 TAD_50, TAD_I_50, TAD_I_10, ISZ_50 = 0o1050, 0o1450, 0o1410, 0o2050
 
@@ -23,7 +23,7 @@ def first_instruction_ns(program):
             return cpu.elapsed_ns
 
 
-class V2Durations(unittest.TestCase):
+class Durations(unittest.TestCase):
     def test_table(self):
         d = D.DESIGN
         self.assertEqual(d.ts_ns["FETCH"], (250, 400, 300, 250))      # 5/8/6/5 TSTEPs
