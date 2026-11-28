@@ -17,7 +17,7 @@ The generator does not:
 | Input | Default path | Required |
 |---|---|---|
 | extracted constraints | `build/simulation_outputs/rom-generation/timing-constraint-extractor/timing-constraints.json` | yes |
-| maintained artifact | `rom/microcode/v1/timing-constraints.json` | no; missing or blank is treated as absent |
+| maintained artifact | `rom/microcode/timing-constraints.json` | no; missing or blank is treated as absent |
 
 The extracted constraints' layout is described in the timing-constraint extractor README. The maintained artifact is compared in full.
 
@@ -45,7 +45,6 @@ The report is written on every run. The candidate is written only when the run r
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "timing-constraints",
   "generation_stage": "candidate-generation",
   "sources": [],
@@ -54,7 +53,7 @@ The report is written on every run. The candidate is written only when the run r
 }
 ```
 
-`format_version`, `control_design_version` and `sources` are copied from the extracted artifact, and `constraints` holds the extracted constraints unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
+`format_version` and `sources` are copied from the extracted artifact, and `constraints` holds the extracted constraints unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
 
 ## 5. Structural Validation
 
@@ -62,7 +61,7 @@ Any error stops the run before the review.
 
 Extracted artifact:
 
-- every top-level property present: `format_version`, `control_design_version`, `artifact`, `extraction_stage`, `sources`, `constraints`, `diagnostics` (`MISSING_TOP_LEVEL_FIELDS`)
+- every top-level property present: `format_version`, `artifact`, `extraction_stage`, `sources`, `constraints`, `diagnostics` (`MISSING_TOP_LEVEL_FIELDS`)
 - `artifact` equal to `timing-constraints` (`UNEXPECTED_ARTIFACT_TYPE`), `format_version` equal to `1` (`UNSUPPORTED_FORMAT_VERSION`), and `extraction_stage` equal to `documentation-extraction` (`UNSUPPORTED_EXTRACTION_STAGE`)
 - `sources` an array of strings (`INVALID_SOURCES`)
 - a `diagnostics` array (`INVALID_EXTRACTOR_DIAGNOSTICS`) with no `ERROR` or `FATAL` entries (`EXTRACTOR_FAILURE_DIAGNOSTICS`); warnings are allowed
@@ -71,7 +70,6 @@ Extracted artifact:
 
 Maintained artifact, when present:
 
-- the same `control_design_version` as the extracted artifact (`CONTROL_DESIGN_VERSION_MISMATCH`)
 - a `constraints` array of objects with non-empty, unique `id` values (`INVALID_MAINTAINED_CONSTRAINTS`)
 
 ## 6. Review Against the Maintained Artifact
@@ -124,7 +122,7 @@ Optional overrides:
 
 ```text
 --extracted INPUT_PATH          default: the extractor output (section 2)
---maintained INPUT_PATH         default: rom/microcode/v1/timing-constraints.json
+--maintained INPUT_PATH         default: rom/microcode/timing-constraints.json
 --candidate-output OUTPUT_PATH  default: <output directory>/timing-constraints.candidate.json
 --report-output OUTPUT_PATH     default: <output directory>/generation-report.txt
 ```
@@ -175,7 +173,7 @@ The implementation is one Python source file, `src/generate_timing_constraints.p
 3. Run the timing-constraint generator.
 4. Resolve any errors, normally by correcting the documentation.
 5. Review the new, changed, and stale constraints.
-6. Promote the reviewed candidate to `rom/microcode/v1/timing-constraints.json`.
+6. Promote the reviewed candidate to `rom/microcode/timing-constraints.json`.
 
 The generator never promotes its candidate.
 

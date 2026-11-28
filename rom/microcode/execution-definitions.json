@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "control_design_version": "v2",
   "artifact": "execution-definitions",
   "generation_stage": "candidate-generation",
   "cases": [

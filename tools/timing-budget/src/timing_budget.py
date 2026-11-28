@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Worst-case timing budget for every timing state of v2, under the two-rank TP model.
+"""Worst-case timing budget for every timing state, under the two-rank TP model.
 
 The path list is derived, not chosen:
 
@@ -11,7 +11,7 @@ The path list is derived, not chosen:
 An unknown micro-operation, control field, or address input is an error, so a new one cannot be
 left out of the budget silently.
 
-Run after a v2 pipeline run (it reads rom/microcode/v2 and the packer and extractor outputs under
+Run after a pipeline run (it reads rom/microcode and the packer and extractor outputs under
 build/), from any directory:
 
     python -I -X utf8 tools/timing-budget/src/timing_budget.py [--weak-pullup] [--strobes-from-store]
@@ -39,8 +39,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 REPO = Path(__file__).resolve().parents[3]
-ROM = f"{REPO.as_posix()}/rom/microcode/v2/"
-BUILD = f"{REPO.as_posix()}/build/simulation_outputs/rom-generation-v2/"
+ROM = f"{REPO.as_posix()}/rom/microcode/"
+BUILD = f"{REPO.as_posix()}/build/simulation_outputs/rom-generation/"
 STEP = 50.0
 
 # ---------------------------------------------------------------------------
@@ -528,7 +528,7 @@ def edge_checks():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Worst-case timing budget of the v2 control design.")
+    parser = argparse.ArgumentParser(description="Worst-case timing budget of the control design.")
     parser.add_argument("--weak-pullup", action="store_true", help="a weak /INT_REQ pull-up")
     parser.add_argument("--strobes-from-store", action="store_true",
                         help="/INITIALIZE, /RD, and the MDB drive from the control store")

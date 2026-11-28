@@ -1,4 +1,4 @@
-"""External IOT write with AC clear at the same TP, run on the packed v2 images.
+"""External IOT write with AC clear at the same TP, run on the packed images.
 
 - docs/09-timing/03-major-state-timing.md §5.2.5: a clear in TS3 is excluded only by a pending read
 - docs/07-io/02-external-iot-interface.md §6: the device captures the pre-TP AC and AC clears
@@ -27,7 +27,7 @@ _STORE = None
 def store():
     global _STORE
     if _STORE is None:
-        _STORE = ControlStore.load(design=D.select("v2"))
+        _STORE = ControlStore.load(design=D.DESIGN)
     return _STORE
 
 

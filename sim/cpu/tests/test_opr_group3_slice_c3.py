@@ -1,4 +1,4 @@
-"""OPR Group 3, run on the packed v2 images: OPR Group 3 completes in FETCH.
+"""OPR Group 3, run on the packed images: OPR Group 3 completes in FETCH.
 
 - docs/03-microarchitecture/07-opr/03-group3-execution.md §3, §4 (CLA and MQL zero AC, MQA ORs MQ;
   MQ loads from the pass unit's MQ output, which is MQ itself without MQL)
@@ -94,8 +94,7 @@ class Targeted(unittest.TestCase):
             self.assertEqual(cpu.st["L"], link)
 
     def test_group3_costs_one_fetch(self):
-        d = D.select("v2")
-        self.assertEqual(D.major_states(d, SWP), ("FETCH",))
+        self.assertEqual(D.major_states(SWP), ("FETCH",))
         cpu, records = one_instruction(SWP, 0, 0, 0)
         self.assertEqual(cpu.boundary_kind(records[3]), "instruction")
         self.assertEqual(cpu.elapsed_ns, 1200)

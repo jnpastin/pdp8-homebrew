@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Computes the worst-case timing of every timing state of the v2 control design, against the limits of [Timing Architecture §11.4](../../docs/09-timing/02-timing-architecture.md#114-timing-budget), and reports every path's margin.
+Computes the worst-case timing of every timing state of the control design, against the limits of [Timing Architecture §11.4](../../docs/09-timing/02-timing-architecture.md#114-timing-budget), and reports every path's margin.
 
 No timing margin should be quoted from a hand-picked path: run this tool. Hand-picked paths were wrong repeatedly while the timing was being designed.
 
@@ -25,10 +25,10 @@ It models the timing the documents define: the TS lengths and TP widths of [Timi
 
 ## 3. Prerequisites
 
-Python 3.10 or later, standard library only, and a v2 pipeline run, so that `build/simulation_outputs/rom-generation-v2/` holds the packer and extractor outputs:
+Python 3.10 or later, standard library only, and a pipeline run, so that `build/simulation_outputs/rom-generation/` holds the packer and extractor outputs:
 
 ```text
-python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run --design v2
+python tools/rom-generation/pipeline/src/run_pipeline.py --dry-run
 ```
 
 ---
@@ -55,7 +55,7 @@ The first two options each remove one correction that the budget shows to be nee
 
 ## 5. Inputs and Outputs
 
-- **Inputs:** `rom/microcode/v2/` (execution definitions, symbolic control words, control-word schema) and, under `build/`, the control-store packing and the extracted micro-operations.
+- **Inputs:** `rom/microcode/` (execution definitions, symbolic control words, control-word schema) and, under `build/`, the control-store packing and the extracted micro-operations.
 - **Output**, as Markdown tables on standard output:
   - the model and the number of checks, distinct paths, and failing paths
   - for each context and TS: its setup limit, worst path, arrival, and margin
@@ -72,7 +72,7 @@ The first two options each remove one correction that the budget shows to be nee
 python -m unittest discover -s tools/timing-budget/tests -p "test_*.py"
 ```
 
-The tests run the budget on the repository's artifacts: the design must pass, a 10 ns crossing must still pass, and `--weak-pullup` and the three sensitivity assumptions together must fail. They are skipped when `build/` has no v2 pipeline output. `sim/run_all_tests.py` runs them with the other tool tests.
+The tests run the budget on the repository's artifacts: the design must pass, a 10 ns crossing must still pass, and `--weak-pullup` and the three sensitivity assumptions together must fail. They are skipped when `build/` has no pipeline output. `sim/run_all_tests.py` runs them with the other tool tests.
 
 ---
 
@@ -117,7 +117,7 @@ The budget uses these figures, defined at the top of `timing_budget.py`. Logic f
 
 ## 8. Result
 
-Generated 2026-11-27 from the v2 artifacts at that date, by the command in section 4 with no options. Rerun it after any change to the control store, the timing, or a device figure.
+Generated 2026-11-27 from the artifacts at that date, by the command in section 4 with no options. Rerun it after any change to the control store, the timing, or a device figure.
 
 - **Model:** strong pull-up, strobes decoded, 200 pF open collector, 5 ns per crossing, no driver slack.
 - **Result:** 2,551 checks over 798 distinct paths, **0 failing**.

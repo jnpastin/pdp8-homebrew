@@ -80,7 +80,6 @@ def make_definition(identifier: str = "01:1.1", **fields) -> dict:
 def make_extracted(*definitions: dict) -> dict:
     return {
         "format_version": 1,
-        "control_design_version": "v1",
         "artifact": "direct-control-definitions",
         "extraction_stage": "documentation-extraction",
         "sources": [DOC],
@@ -133,17 +132,14 @@ def make_references(
     return {
         "inputs": {
             "specification_type": "control-input-schema",
-            "control_design_version": "v1",
             "fields": inputs,
         },
         "word": {
             "specification_type": "control-word-schema",
-            "control_design_version": "v1",
             "fields": fields,
         },
         "mapping": {
             "specification_type": "micro-operation-mapping",
-            "control_design_version": "v1",
             "mappings": [
                 {"micro_operation": name, "assignments": assignments}
                 for name, assignments in mappings.items()
@@ -342,19 +338,17 @@ class MaintainedAndReferenceValidationTests(unittest.TestCase):
 
     def test_maintained_artifact_is_validated(self) -> None:
         maintained = make_extracted(make_definition(), make_definition())
-        maintained["control_design_version"] = "v2"
 
         diagnostics, _ = validate_maintained(maintained, make_extracted())
 
         self.assertEqual(
             codes(diagnostics),
-            ["CONTROL_DESIGN_VERSION_MISMATCH", "INVALID_MAINTAINED_DEFINITIONS"],
+            ["INVALID_MAINTAINED_DEFINITIONS"],
         )
 
-    def test_reference_types_and_versions_are_checked(self) -> None:
+    def test_reference_types_are_checked(self) -> None:
         references = make_references()
         references["word"]["specification_type"] = "x"
-        references["mapping"]["control_design_version"] = "v2"
 
         diagnostics = validate_references(make_extracted(), references)
 
@@ -365,10 +359,6 @@ class MaintainedAndReferenceValidationTests(unittest.TestCase):
                     "INVALID_SPECIFICATION_TYPE",
                     "Expected word specification_type 'control-word-schema', "
                     "found 'x'.",
-                ),
-                (
-                    "CONTROL_DESIGN_VERSION_MISMATCH",
-                    "definitions='v1', inputs='v1', word='v1', mapping='v2'",
                 ),
             ],
         )
@@ -621,7 +611,6 @@ class CandidateTests(unittest.TestCase):
             candidate,
             {
                 "format_version": 1,
-                "control_design_version": "v1",
                 "artifact": "direct-control-definitions",
                 "generation_stage": "candidate-generation",
                 "sources": [DOC],

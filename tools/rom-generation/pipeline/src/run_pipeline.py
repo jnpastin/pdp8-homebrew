@@ -3,14 +3,10 @@
 
 Each stage runs one tool. After every stage the runner prints the diagnostics
 from the tool's report. A generator stage writes a candidate artifact; when
-the candidate differs from the maintained artifact in ``rom/microcode/<design>``,
+the candidate differs from the maintained artifact in ``rom/microcode``,
 the runner asks the user to accept the promotion before copying it there.
 Later stages read the maintained artifacts, so a declined promotion stops the
 pipeline.
-
-``--design`` selects the control design (tools/rom-generation/common/design.py); the
-runner passes it to every tool. A frozen design is not regenerated from ``docs/``: only the
-control-store packer runs, on the design's maintained artifacts.
 
 Exit status: 0 when every stage succeeded and every needed promotion was
 accepted, 1 when a tool failed, 2 when a promotion was declined.
@@ -31,7 +27,7 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
-from design import DESIGN, ENVIRONMENT_VARIABLE, Design, select  # noqa: E402  (common/design.py)
+from design import DESIGN, Design  # noqa: E402  (common/design.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review  # noqa: E402  (review.py: reviewed decisions the evidence disagrees with)
 from artifact_changes import (  # noqa: E402  (common/artifact_changes.py)
@@ -67,11 +63,6 @@ def stages_for(design: Design) -> tuple[Stage, ...]:
         )
 
     return _all_stages(_stage)
-
-
-def runnable(design: Design, stages: tuple[Stage, ...]) -> tuple[Stage, ...]:
-    """The stages a run of `design` executes: a frozen design is only packed."""
-    return tuple(s for s in stages if s.name == "control-store-packer") if design.frozen else stages
 
 
 # Run order: each generator reads the artifacts promoted before it.
@@ -486,8 +477,6 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
     parser.add_argument("--verbose", action="store_true",
                         help="list every INFO diagnostic and every unchanged candidate")
     parser.add_argument("--list", action="store_true", help="list the stages and exit")
-    parser.add_argument("--design", help=f"control design to build (default: ${ENVIRONMENT_VARIABLE} "
-                                         f"or {DESIGN.name})")
     return parser.parse_args(arguments)
 
 
@@ -518,10 +507,7 @@ def tolerate_unencodable_output() -> None:
 def main(arguments: Sequence[str] | None = None) -> int:
     tolerate_unencodable_output()
     options = parse_arguments(arguments)
-    design = select(options.design)
-    os.environ[ENVIRONMENT_VARIABLE] = design.name     # every tool the runner starts builds it
-    all_stages = runnable(design, stages_for(design))
-    print(f"Control design: {design.name}" + (" (frozen: packer only)" if design.frozen else ""))
+    all_stages = STAGES
     if options.list:
         for number, stage in enumerate(all_stages, 1):
             promotes = f"  -> {stage.maintained.as_posix()}" if stage.maintained else ""

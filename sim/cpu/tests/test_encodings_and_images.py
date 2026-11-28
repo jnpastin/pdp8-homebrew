@@ -22,13 +22,10 @@ class EncodingTests(unittest.TestCase):
         self.assertEqual(E.check_against_schema(DEFAULT_SCHEMA), [])
 
     def test_reserved_detection(self):
-        self.assertFalse(E.DATAPATH_FIELDS["AC_SRC"].is_reserved(7))   # v2: the OPR pass unit
-        self.assertTrue(E.datapath_fields("v1")["AC_SRC"].is_reserved(7))  # V1-ONLY
+        self.assertFalse(E.DATAPATH_FIELDS["AC_SRC"].is_reserved(7))   # the OPR pass unit
         self.assertFalse(E.DATAPATH_FIELDS["AC_SRC"].is_reserved(6))
         self.assertTrue(E.DATAPATH_FIELDS["MA_SRC"].is_reserved(3))
-        self.assertFalse(E.DATAPATH_FIELDS["AC_SRC"].is_reserved(5))       # v2: ZERO (review D2)
-        self.assertFalse(E.datapath_fields("v1")["AC_SRC"].is_reserved(5))  # V1-ONLY
-        self.assertTrue(E.datapath_fields("v1")["ALU_OP"].is_reserved(0o13))  # V1-ONLY
+        self.assertFalse(E.DATAPATH_FIELDS["AC_SRC"].is_reserved(5))       # ZERO
         self.assertTrue(E.DATAPATH_FIELDS["IOT_TRANSFER_VAL"].is_reserved(3))
         self.assertTrue(E.SEQUENCER_FIELDS["MS_NEXT"].is_reserved(5))
 
@@ -36,7 +33,7 @@ class EncodingTests(unittest.TestCase):
 class ImageTests(unittest.TestCase):
     def test_layout_covers_every_datapath_field_once(self):
         names = [n for slot in store().datapath_layout for n in slot.fields]
-        self.assertEqual(sorted(names), sorted(E.datapath_fields(store().design.name)))
+        self.assertEqual(sorted(names), sorted(E.DATAPATH_FIELDS))
 
     def test_packing_that_disagrees_with_docs_is_rejected(self):
         s = store()

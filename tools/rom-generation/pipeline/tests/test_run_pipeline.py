@@ -395,25 +395,18 @@ class StageTableTests(unittest.TestCase):
 
     def test_list(self) -> None:
         with mock.patch.dict(os.environ), redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(P.main(["--list", "--design", "v2"]), P.EXIT_OK)
-        self.assertIn("13. symbolic-control-word-generator  -> rom/microcode/v2/"
+            self.assertEqual(P.main(["--list"]), P.EXIT_OK)
+        self.assertIn("13. symbolic-control-word-generator  -> rom/microcode/"
                       "symbolic-control-words.json", out.getvalue())
 
-    def test_list_frozen_design_is_packer_only(self) -> None:  # V1-ONLY
-        with mock.patch.dict(os.environ), redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(P.main(["--list", "--design", "v1"]), P.EXIT_OK)
-        self.assertIn("frozen", out.getvalue())
-        self.assertIn(" 1. control-store-packer\n", out.getvalue())
-        self.assertNotIn("control-input-extractor", out.getvalue())
 
     def test_stages_follow_the_design(self) -> None:
-        stages = P.stages_for(P.select("v2"))
+        stages = P.stages_for(P.DESIGN)
         self.assertEqual(len(stages), len(P.STAGES))
-        self.assertTrue(all(Path(s.report).as_posix().startswith("build/simulation_outputs/rom-generation-v2/")
+        self.assertTrue(all(Path(s.report).as_posix().startswith("build/simulation_outputs/rom-generation/")
                             for s in stages))
-        self.assertTrue(all(Path(s.maintained).as_posix().startswith("rom/microcode/v2/")
+        self.assertTrue(all(Path(s.maintained).as_posix().startswith("rom/microcode/")
                             for s in stages if s.maintained))
-        self.assertEqual(P.runnable(P.select("v2"), stages), stages)
 
 
 class OutputEncodingTests(unittest.TestCase):

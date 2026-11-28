@@ -20,7 +20,7 @@ The analyzer does not:
 
 ## 2. Inputs
 
-All four inputs are read from one directory, by default `rom/microcode/v1/`:
+All four inputs are read from one directory, by default `rom/microcode/`:
 
 | Input | File | Used for |
 |---|---|---|
@@ -129,7 +129,6 @@ Each control input, `MS`, `TS`, and every encoded field compared as an input, ge
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "control-word-equivalence",
   "generation_stage": "analysis",
   "representation": "factored",
@@ -194,7 +193,7 @@ Ordering is deterministic: cases in artifact order; classes and branches in orde
 | Severity | Code | Meaning |
 |---|---|---|
 | FATAL | `ANALYSIS_FAILURE` | an input is missing, unreadable, not UTF-8, not JSON, or not an object |
-| ERROR | `UNEXPECTED_ARTIFACT_TYPE`, `CONTROL_DESIGN_VERSION_MISMATCH` | wrong input file or version |
+| ERROR | `UNEXPECTED_ARTIFACT_TYPE` | wrong input file |
 | ERROR | `INVALID_SPECIFICATION`, `INVALID_CONTROL_INPUT_SCHEMA`, `INVALID_SYMBOLIC_CONTROL_WORDS` | malformed input structure |
 | ERROR | `INVALID_EXPRESSION`, `UNKNOWN_NAME`, `INVALID_COMPARED_VALUE`, `DOMAIN_TOO_LARGE` | a condition cannot be analyzed |
 | ERROR | `MISSING_CONTROL_FIELD`, `UNKNOWN_CONTROL_FIELD`, `INVALID_FIELD_VALUE` | incomplete or invalid control word |
@@ -229,7 +228,7 @@ python tools/rom-generation/control-word-equivalence-analyzer/src/analyze_contro
 Optional overrides:
 
 ```text
---artifact-dir DIRECTORY        default: rom/microcode/v1
+--artifact-dir DIRECTORY        default: rom/microcode
 --analysis-output OUTPUT_PATH   default: <output directory>/control-word-equivalence.json
 --report-output OUTPUT_PATH     default: <output directory>/analysis-report.txt
 ```

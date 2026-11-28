@@ -57,7 +57,7 @@ def reference_from(machine: Machine) -> Reference:
     ref.interrupt_pending = st["MS"] == E.INTERRUPT
     ref.timing = dict(machine.cpu.timing)
     design = machine.cpu.design                  # the simulated control design's cycle counts
-    ref.instruction_states = lambda ir: major_states(design, ir)
+    ref.instruction_states = lambda ir: major_states(ir)
     ref.elapsed_ns = machine.cpu.elapsed_ns
     ref.devices = [_reference_device(d) for d in machine.devices]
     arbiter = machine.dma

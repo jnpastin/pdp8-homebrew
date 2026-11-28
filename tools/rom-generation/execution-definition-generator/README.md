@@ -17,7 +17,7 @@ The generator does not:
 | Input | Default path | Required |
 |---|---|---|
 | extracted cases | `build/simulation_outputs/rom-generation/execution-definition-extractor/execution-definitions.json` | yes |
-| maintained artifact | `rom/microcode/v1/execution-definitions.json` | no; missing or blank is treated as absent |
+| maintained artifact | `rom/microcode/execution-definitions.json` | no; missing or blank is treated as absent |
 
 The extracted cases' layout is described in the execution-definition extractor README. The maintained artifact is compared in full.
 
@@ -45,7 +45,6 @@ The report is written on every run. The candidate is written only when the run r
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "execution-definitions",
   "generation_stage": "candidate-generation",
   "cases": [],
@@ -53,7 +52,7 @@ The report is written on every run. The candidate is written only when the run r
 }
 ```
 
-`format_version` and `control_design_version` are copied from the extracted artifact, and `cases` holds the extracted cases unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
+`format_version` is copied from the extracted artifact, and `cases` holds the extracted cases unchanged, in extracted order. `diagnostics` is always empty: findings appear in the report.
 
 ## 5. Structural Validation
 
@@ -61,7 +60,7 @@ Any error stops the run before the review.
 
 Extracted artifact:
 
-- every top-level property present: `format_version`, `control_design_version`, `artifact`, `extraction_stage`, `cases`, `diagnostics` (`MISSING_TOP_LEVEL_FIELDS`)
+- every top-level property present: `format_version`, `artifact`, `extraction_stage`, `cases`, `diagnostics` (`MISSING_TOP_LEVEL_FIELDS`)
 - `artifact` equal to `execution-definitions` (`UNEXPECTED_ARTIFACT_TYPE`), `format_version` equal to `1` (`UNSUPPORTED_FORMAT_VERSION`), and `extraction_stage` equal to `documentation-extraction` (`UNSUPPORTED_EXTRACTION_STAGE`)
 - a `diagnostics` array (`INVALID_EXTRACTOR_DIAGNOSTICS`) with no `ERROR` or `FATAL` entries (`EXTRACTOR_FAILURE_DIAGNOSTICS`); warnings are allowed
 - a `cases` array of objects with non-empty, unique `id` values (`INVALID_EXTRACTED_CASES`)
@@ -78,7 +77,6 @@ Extracted artifact:
 
 Maintained artifact, when present:
 
-- the same `control_design_version` as the extracted artifact (`CONTROL_DESIGN_VERSION_MISMATCH`)
 - a `cases` array of objects with non-empty, unique `id` values (`INVALID_MAINTAINED_CASES`)
 
 The maintained cases' fields are not checked; any difference from the extracted cases is reported by the review.
@@ -133,7 +131,7 @@ Optional overrides:
 
 ```text
 --extracted INPUT_PATH          default: the extractor output (section 2)
---maintained INPUT_PATH         default: rom/microcode/v1/execution-definitions.json
+--maintained INPUT_PATH         default: rom/microcode/execution-definitions.json
 --candidate-output OUTPUT_PATH  default: <output directory>/execution-definitions.candidate.json
 --report-output OUTPUT_PATH     default: <output directory>/generation-report.txt
 ```
@@ -191,7 +189,7 @@ The implementation is one Python source file, `src/generate_execution_definition
 3. Run the execution-definition generator.
 4. Resolve any errors, normally by correcting the documentation.
 5. Review the new, changed, and stale cases.
-6. Promote the reviewed candidate to `rom/microcode/v1/execution-definitions.json`.
+6. Promote the reviewed candidate to `rom/microcode/execution-definitions.json`.
 
 The generator never promotes its candidate.
 

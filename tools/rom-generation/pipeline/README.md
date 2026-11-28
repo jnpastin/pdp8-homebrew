@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-The pipeline runner runs every ROM-generation tool in order. It presents each tool's diagnostics, and it promotes a generator's candidate artifact into `rom/microcode/v1/` only when the user accepts the promotion.
+The pipeline runner runs every ROM-generation tool in order. It presents each tool's diagnostics, and it promotes a generator's candidate artifact into `rom/microcode/` only when the user accepts the promotion.
 
 It replaces running the tools one at a time and copying candidates by hand. It adds no behavior of its own: each stage is the tool's normal command line with `--repo-root`.
 
@@ -46,7 +46,7 @@ A generator reads the artifacts promoted before it, so the order matters.
 The classes are `material` (the content differs), `renamed` (a new identifier with the content of exactly one removed entry, as when a documentation section is renumbered), `added`, `removed`, and `moved` (only the source line numbers differ). An artifact's top-level lists of identified entries (`id`, `execution_case_id`, `micro_operation`, or `name`) are compared entry by entry; every other top-level value is one entry. For example:
 
 ```text
-  Candidate differs from rom/microcode/v2/execution-definitions.json: 1 material, 40 moved (source lines only); 41 line(s) added, 41 removed.
+  Candidate differs from rom/microcode/execution-definitions.json: 1 material, 40 moved (source lines only); 41 line(s) added, 41 removed.
     material  cases:mri:3.5:ts1
 ```
 

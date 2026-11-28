@@ -20,14 +20,14 @@ from . import encodings as E
 from .errors import ImageError
 
 REPO_ROOT = D.REPO_ROOT
-# The selected design's packer outputs and schema (design.py; PDP8_DESIGN, default v1).
-DEFAULT_DESIGN = D.select()
+# The packer outputs and schema (design.py).
+DEFAULT_DESIGN = D.DESIGN
 DEFAULT_IMAGE_DIR = DEFAULT_DESIGN.image_dir
 DEFAULT_PACKING = DEFAULT_DESIGN.packing
 DEFAULT_SCHEMA = DEFAULT_DESIGN.schema
 
 IMAGE_DEPTH = 1 << 15  # 28C256: 15 address bits (CSO §2)
-DATAPATH_DEVICES = 6  # CSO §4.2; the packing's summary gives the design's own count
+DATAPATH_DEVICES = 5  # CSO §4.2; the packing's summary gives the count
 NON_EXECUTE_GROUP = 1  # CSO §5.4.2: the MS_EFF_IS_EXECUTE = 0 group is wired as group 1
 TSTEP_NS = 50          # Timing Architecture §5.1: TCLK = 20 MHz
 TIMING_MODE = 0        # Timing Architecture §5.1: the normal mode, a board jumper
@@ -97,13 +97,13 @@ class ControlStore:
             g["code"]: [(b["bit"], b["signal"], b["width"]) for b in g["bits"]]
             for g in packing["overlay_groups"]
         }
-        # CSO §6.3: the state group's running face behind the RUN multiplexer (v2); "bits" is
-        # then its halted face.
+        # CSO §6.3: the state group's running face behind the RUN multiplexer; "bits" is then
+        # its halted face.
         self.running_overlay_groups = {
             g["code"]: [(b["bit"], b["signal"], b["width"]) for b in g["running_bits"]]
             for g in packing["overlay_groups"] if "running_bits" in g
         }
-        self.fields = E.datapath_fields(design.name)   # this design's datapath field definitions
+        self.fields = E.DATAPATH_FIELDS
         self._dp_words: dict[int, dict] = {}     # decoded words, by address (the images never change)
         self._seq_words: dict[int, dict] = {}
         self._validate()
@@ -111,9 +111,8 @@ class ControlStore:
     @classmethod
     def load(cls, image_dir: Path | None = None, packing_path: Path | None = None,
              design: D.Design | None = None):
-        """Load `design`'s images (default: the selected design); `image_dir` and
-        `packing_path` override its paths."""
-        design = design or DEFAULT_DESIGN
+        """Load the design's images; `image_dir` and `packing_path` override its paths."""
+        design = design or D.DESIGN
         image_dir = Path(image_dir or design.image_dir)
         packing_path = Path(packing_path or design.packing)
         if not packing_path.exists():
@@ -126,7 +125,7 @@ class ControlStore:
         devices = [read_hex_image(image_dir / f"datapath-{n}.hex") for n in range(count)]
         datapath = [sum(devices[n][a] << (8 * n) for n in range(count))
                     for a in range(IMAGE_DEPTH)]
-        timing = design.timing_image    # v1 has no timing ROM: its durations are design.py's
+        timing = design.timing_image
         ts_ns = timing_rom_ts_ns(timing) if timing.exists() else None
         return cls(mapping, datapath, sequencer, packing, design, ts_ns)
 
@@ -165,16 +164,15 @@ class ControlStore:
                 problems.append(f"mapping field {name} is {fields.get(name)}, CSO §5.4.1 gives {[offset, width]}")
         if self.packing.get("non_execute_overlay_group") != NON_EXECUTE_GROUP:
             problems.append("non-EXECUTE overlay group is not group 1 (CSO §5.4.2)")
-        for key, wired in (("non_execute_variant", self.design.non_execute_variant),
-                           ("sequencer_a2", self.design.sequencer_a2),
-                           ("sequencer_a1", self.design.sequencer_a1)):
+        for key, wired in (("non_execute_variant", "IR_CLASS"), ("sequencer_a2", "IR_NO_EXECUTE"),
+                           ("sequencer_a1", "IR_OPR_HLT")):
             if self.packing.get(key) != wired:
                 problems.append(f"{key} is {self.packing.get(key)!r} in the packing, "
-                                f"{wired!r} for design {self.design.name} (CSO §5.4.2, §5.6)")
+                                f"CSO §5.4.2, §5.6 give {wired!r}")
         muxed = set(self.running_overlay_groups)
-        if muxed != ({NON_EXECUTE_GROUP} if self.design.state_group_run_mux else set()):
-            problems.append(f"overlay groups with a RUN-multiplexed face {sorted(muxed)} do not "
-                            f"match design {self.design.name} (CSO §6.3)")
+        if muxed != {NON_EXECUTE_GROUP}:
+            problems.append(f"overlay groups with a RUN-multiplexed face {sorted(muxed)}: CSO §6.3 "
+                            f"gives only group {NON_EXECUTE_GROUP}")
         for code, bits in [*self.overlay_groups.items(), *self.running_overlay_groups.items()]:
             used = set()
             for bit, _signal, width in bits:

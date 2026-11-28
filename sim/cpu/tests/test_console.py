@@ -79,10 +79,10 @@ class PowerOnTests(unittest.TestCase):
     def test_undefined_address_inputs_are_enumerated(self):
         # While halted after power-on, the state overlay group carries CIFP and AUTO_INDEX_REQUIRED,
         # both undefined; every combination must give the same effect (CSO §5.7, §9).
-        # In v2, VARIANT outside EXECUTE is 00·IR_CLASS (CSO §5.4.2), so IR's three class bits
-        # are undefined too while IR is.
+        # VARIANT outside EXECUTE is 00·IR_CLASS (CSO §5.4.2), so IR's three class bits are
+        # undefined too while IR is.
         cpu, rec = new_cpu()
-        classes = 1 if cpu.design.non_execute_variant is None else 8   # V1-ONLY: the 1
+        classes = 8
         load_address(cpu, 0o200)
         self.assertEqual(len(rec[-1].dp_addresses), 4 * classes)
         self.assertEqual(cpu.st["CIFP"], 0)          # defined from here on
@@ -108,9 +108,8 @@ class ConsoleTests(unittest.TestCase):
         st = cpu.st
         st["EA_ADDR"] = 0o1234
         cpu.press("DEPOSIT")
-        ea = 0o7776 if cpu.design.name == "v1" else 0o1234   # V1-ONLY: v1 loads EA_ADDR from PC
         self.assertEqual(cpu.memory.read(2, 0o7776), 0o5252)
-        self.assertEqual((st["MA"], st["EA_ADDR"], st["MB"], st["PC"]), (0o7776, ea, 0o5252, 0o7777))
+        self.assertEqual((st["MA"], st["EA_ADDR"], st["MB"], st["PC"]), (0o7776, 0o1234, 0o5252, 0o7777))
         cpu.press("DEPOSIT")
         self.assertEqual(st["PC"], 0)                       # PC wraps within the field
 
@@ -122,8 +121,7 @@ class ConsoleTests(unittest.TestCase):
         st = cpu.st
         st["EA_ADDR"] = 0o1234
         cpu.press("EXAMINE")
-        ea = 0o400 if cpu.design.name == "v1" else 0o1234    # V1-ONLY: v1 loads EA_ADDR from PC
-        self.assertEqual((st["MB"], st["MA"], st["EA_ADDR"], st["PC"]), (0o1357, 0o400, ea, 0o401))
+        self.assertEqual((st["MB"], st["MA"], st["EA_ADDR"], st["PC"]), (0o1357, 0o400, 0o1234, 0o401))
 
     def test_clear(self):
         # §9 and ACS §4.9: AC, L, IE cleared by the CLEAR word's micro-operations; /INITIALIZE asserted;
@@ -149,8 +147,7 @@ class ConsoleTests(unittest.TestCase):
         self.assertEqual((st["AC"], st["L"], st["MQ"], st["IE"], st["II"]), (0, 0, 0, 0, 0))
         self.assertEqual((st["RUN"], st["MS"], st.ts, st["PC"]), (1, E.FETCH, 1, 0o200))
         start = [r for r in rec if r.kind == "TP_FP"][-1]
-        initialize_n = 1 if cpu.design.name == "v1" else 0   # V1-ONLY: v1's START does not initialize
-        self.assertEqual(start.sequencer["/INITIALIZE"], initialize_n)
+        self.assertEqual(start.sequencer["/INITIALIZE"], 0)
 
     def test_continue_keeps_state(self):
         # §11: RUN <- 1; PC, AC, L, MQ, IF, DF, MA, EA_ADDR, MS, TS unchanged
@@ -177,7 +174,7 @@ class ConsoleTests(unittest.TestCase):
 class SmokeTests(unittest.TestCase):
     def test_hlt_program(self):
         # Deposit HLT at 0200, start there; it halts at its last state's TP4 with PC = 0201:
-        # FETCH, EXECUTE (v1), or FETCH alone (v2: Group 2 OPR completes in FETCH).
+        # FETCH alone (a Group 2 OPR completes in FETCH).
         cpu, rec = new_cpu()
         load_address(cpu, 0o200)
         cpu.panel.sr = 0o7402
@@ -189,7 +186,7 @@ class SmokeTests(unittest.TestCase):
             cpu.step_ts()
             n += 1
         st = cpu.st
-        states = D.major_states(cpu.design, 0o7402)
+        states = D.major_states(0o7402)
         self.assertEqual(n, 4 * len(states))
         self.assertEqual((st["RUN"], st["PC"], st["IR"], st["MS"], st.ts, st["HLT_REQ"]),
                          (0, 0o201, 0o7402, E.FETCH, 1, 0))

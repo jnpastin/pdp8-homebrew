@@ -299,7 +299,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         return 1
     write_text(root / DEFAULT_IMAGE, "".join(f"{v:02X}\n" for v in image))
     write_text(root / DEFAULT_JSON, json.dumps(
-        {"artifact": "timing-rom", "control_design_version": DESIGN.name,
+        {"artifact": "timing-rom",
          "sources": [TIMING_ARCHITECTURE.as_posix(), CONTROL_STORE_ORGANIZATION.as_posix()],
          "entries": entries}, indent=2, ensure_ascii=False) + "\n")
     print("Timing ROM generation\nStatus: SUCCEEDED")

@@ -187,7 +187,6 @@ def make_documents(
     def schema(kind: str, key: str, items: list, **extra) -> dict:
         return {
             "specification_type": kind,
-            "control_design_version": "v1",
             key: items,
             **extra,
         }
@@ -195,7 +194,6 @@ def make_documents(
     def artifact(kind: str, key: str, items: list) -> dict:
         return {
             "format_version": 1,
-            "control_design_version": "v1",
             "artifact": kind,
             "generation_stage": "candidate-generation",
             key: items,
@@ -299,7 +297,7 @@ class ArgumentAndReadTests(unittest.TestCase):
         self.assertEqual(options.artifact_dir, DEFAULT_ARTIFACT_DIRECTORY)
         self.assertEqual(
             options.maintained,
-            Path("rom/microcode/v1/symbolic-control-words.json"),
+            Path("rom/microcode/symbolic-control-words.json"),
         )
         self.assertEqual(options.candidate_output, DEFAULT_CANDIDATE)
         self.assertEqual(options.report_output, DEFAULT_REPORT)
@@ -470,49 +468,16 @@ class StructureTests(unittest.TestCase):
         self.assertIsNotNone(candidate)
         self.assertEqual(codes(diagnostics), ["NEW_CASE"])
 
-    def test_identity_and_version(self) -> None:
+    def test_identity(self) -> None:
         for spec in INPUT_SPECS:
             with self.subTest(file=spec.file_name):
                 documents = make_documents()
                 documents[spec.key][spec.identity_key] = "other"
-                documents[spec.key]["control_design_version"] = "v2"
                 _, diagnostics = build_candidate(documents, None)
-                # The word schema sets the version the others must match.
-                if spec.key == "words":
-                    mismatched = [
-                        other.file_name
-                        for other in INPUT_SPECS
-                        if other is not spec
-                    ]
-                else:
-                    mismatched = [spec.file_name]
-                expected = [
-                    ("CONTROL_DESIGN_VERSION_MISMATCH", None, name)
-                    for name in sorted(mismatched)
-                ]
-                expected.append(
-                    ("UNEXPECTED_ARTIFACT_TYPE", None, spec.file_name)
+                self.assertEqual(
+                    located(diagnostics),
+                    [("UNEXPECTED_ARTIFACT_TYPE", None, spec.file_name)],
                 )
-                self.assertEqual(located(diagnostics), expected)
-
-    def test_word_schema_version_is_required(self) -> None:
-        documents = make_documents()
-        for data in documents.values():
-            del data["control_design_version"]
-
-        candidate, diagnostics = build_candidate(documents, None)
-
-        self.assertIsNone(candidate)
-        self.assertEqual(
-            located(diagnostics),
-            [
-                (
-                    "INVALID_CONTROL_WORD_SCHEMA",
-                    None,
-                    "control_design_version",
-                )
-            ],
-        )
 
     def test_entries_must_be_identified_objects(self) -> None:
         for spec in INPUT_SPECS:
@@ -655,16 +620,6 @@ class StructureTests(unittest.TestCase):
 
 
 class MaintainedValidationTests(unittest.TestCase):
-    def test_version_mismatch_blocks(self) -> None:
-        maintained = {"control_design_version": "v2", "cases": []}
-
-        candidate, diagnostics = build_candidate(make_documents(), maintained)
-
-        self.assertIsNone(candidate)
-        self.assertEqual(
-            codes(diagnostics), ["CONTROL_DESIGN_VERSION_MISMATCH"]
-        )
-
     def test_malformed_cases_block(self) -> None:
         case = {"execution_case_id": "c"}
         for cases, expected in (
@@ -676,7 +631,7 @@ class MaintainedValidationTests(unittest.TestCase):
             ),
         ):
             with self.subTest(cases=cases):
-                maintained = {"control_design_version": "v1", "cases": cases}
+                maintained = {"cases": cases}
                 candidate, diagnostics = build_candidate(
                     make_documents(), maintained
                 )
@@ -1360,7 +1315,6 @@ class ReviewTests(unittest.TestCase):
             list(candidate),
             [
                 "format_version",
-                "control_design_version",
                 "artifact",
                 "generation_stage",
                 "representation",

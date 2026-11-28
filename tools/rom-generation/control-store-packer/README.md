@@ -15,7 +15,7 @@ The images are logical. They are written to the build directory for review and a
 
 ## 2. Inputs
 
-From `rom/microcode/v1/`:
+From `rom/microcode/`:
 
 | File | Used for |
 |---|---|
@@ -108,7 +108,7 @@ python tools/rom-generation/control-store-packer/src/pack_control_store.py --rep
 
 | Option | Default |
 |---|---|
-| `--artifacts` | `rom/microcode/v1` |
+| `--artifacts` | `rom/microcode` |
 | `--packing-output` | `build/.../control-store-packer/control-store-packing.json` |
 | `--report-output` | `build/.../control-store-packer/packing-report.txt` |
 | `--images-output` | `build/.../control-store-packer/images` |

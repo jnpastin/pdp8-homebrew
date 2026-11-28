@@ -3,15 +3,12 @@
 D2AB PRG0 routines 4 and 5 time the Teletype printer flag with ISZ/JMP delay loops calibrated to
 PDP-8/E instruction timing; the flag must set no earlier than 9 and no later than about 9.55 bit
 times after TLS. The reference model, run alone with the simulated design's cycle counts and
-state durations, shows whether the design meets that window (phase 0: the ISZ + JMP loop must
+state durations, shows whether the design meets that window (the ISZ + JMP loop must
 take 3.75 to 3.85 us).
 
 About 32 million reference-model instructions: run only when PDP8_LONG_TESTS is set (PyPy
-recommended). Expected per design:
-- v1: halt at 2607, "printer flag set prior to 9 bit times" (too slow). # V1-ONLY
-- v2 (slice D: Timing Architecture §5.1 mode 0, FETCH 1.2 us, EXECUTE 1.4 us, so the ISZ + JMP
-  loop takes 3.8 us): the end-of-program halt. (After slice B alone, with 1.2 us states, it
-  halted at 2614, too fast.)
+recommended). Expected: the end-of-program halt. Under Timing Architecture §5.1 mode 0, FETCH
+takes 1.2 us and EXECUTE 1.4 us, so the ISZ + JMP loop takes 3.8 us, as on the PDP-8/E.
 """
 
 import os
@@ -25,7 +22,6 @@ from pdp8_system import maindec  # noqa: E402
 from pdp8_system.lockstep import reference_from  # noqa: E402
 
 LONG = bool(os.environ.get("PDP8_LONG_TESTS"))
-EXPECTED = {"v1": 0o2607, "v2": None}   # error-halt address, or None for a pass
 
 
 def run_reference_alone(name: str, max_steps: int, seed: int = 1):
@@ -49,14 +45,9 @@ def run_reference_alone(name: str, max_steps: int, seed: int = 1):
 @unittest.skipUnless(LONG, "set PDP8_LONG_TESTS=1 to run (about 32 million reference instructions)")
 class D2abTimingTests(unittest.TestCase):
     def test_prg0_timing_result_matches_design(self):
-        m, _ = maindec.prepare("d2ab-prg0", 1)
-        design = m.cpu.design.name
         halt, steps = run_reference_alone("d2ab-prg0", 60_000_000)
-        expected = EXPECTED[design]
         where = "the end of the program" if halt is None else f"a halt at {halt:04o}"
-        want = "the end of the program" if expected is None else f"a halt at {expected:04o}"
-        self.assertEqual(halt, expected, f"design {design}: {where} after {steps} instructions, "
-                                         f"expected {want}")
+        self.assertIsNone(halt, f"{where} after {steps} instructions, expected the end of the program")
 
 
 if __name__ == "__main__":

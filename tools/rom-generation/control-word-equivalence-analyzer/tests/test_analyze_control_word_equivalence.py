@@ -92,12 +92,10 @@ def make_documents(cases, timing=(), extra_inputs=()):
     return {
         "symbolic": {
             "artifact": "symbolic-control-words",
-            "control_design_version": "v1",
             "cases": cases,
         },
         "inputs": {
             "specification_type": "control-input-schema",
-            "control_design_version": "v1",
             "fields": inputs,
             "constraints": [
                 {"kind": "exactly_one", "inputs": ["X1", "X2", "X3"],
@@ -108,12 +106,10 @@ def make_documents(cases, timing=(), extra_inputs=()):
         },
         "words": {
             "specification_type": "control-word-schema",
-            "control_design_version": "v1",
             "fields": words,
         },
         "timing": {
             "artifact": "timing-constraints",
-            "control_design_version": "v1",
             "constraints": [
                 {"id": i, "context": c, "requirement": r,
                  "source": {"path": "timing", "line": 1}}
@@ -578,15 +574,11 @@ class ValidationTests(unittest.TestCase):
         _, diagnostics = run([make_case("p", "MS = FETCH OR A = 1")])
         self.assertEqual(codes(diagnostics), ["UNSUPPORTED_BASE_CONTEXT"])
 
-    def test_artifact_identity_and_version(self):
+    def test_artifact_identity(self):
         documents = make_documents([make_case("p", "MS = FETCH")])
         documents["timing"]["artifact"] = "other"
-        documents["symbolic"]["control_design_version"] = "v2"
         _, diagnostics = build_analysis(documents)
-        self.assertEqual(
-            sorted(codes(diagnostics)),
-            ["CONTROL_DESIGN_VERSION_MISMATCH", "UNEXPECTED_ARTIFACT_TYPE"],
-        )
+        self.assertEqual(sorted(codes(diagnostics)), ["UNEXPECTED_ARTIFACT_TYPE"])
 
 
 # ---------------------------------------------------------------------------

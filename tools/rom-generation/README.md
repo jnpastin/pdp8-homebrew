@@ -453,17 +453,16 @@ A file belongs under `rom/microcode/` when all of the following are true:
 
 Files under `rom/microcode/` must not be generated intermediates unless the repository explicitly identifies them as reviewed and maintained source files.
 
-Version-specific source files should reside under the applicable version directory, such as:
+Maintained source files reside under `rom/microcode/`, such as:
 
 ```text
 rom/
 └── microcode/
-    └── v1/
-        ├── control-specification.yaml
-        ├── micro-operation-mapping.yaml
-        ├── control-address-layout.yaml
-        ├── control-word-layout.yaml
-        └── rom-layout.yaml
+    ├── control-specification.yaml
+    ├── micro-operation-mapping.yaml
+    ├── control-address-layout.yaml
+    ├── control-word-layout.yaml
+    └── rom-layout.yaml
 ```
 
 The exact filenames and formats will be established as the applicable tools are developed.
@@ -537,20 +536,13 @@ No file should be copied between these locations solely for convenience. Each fi
 
 ## 19. Current Status
 
-**Control-design selection (branch `one-cycle-fetch`).** Every tool reads its maintained-artifact directory, its build directory, and the `control_design_version` it writes from `common/design.py`, selected by the `PDP8_DESIGN` environment variable or `run_pipeline.py --design` (default `v1`):
-
-| Design | Maintained | Build | Pipeline |
-|---|---|---|---|
-| `v1` | `rom/microcode/v1/` | `build/simulation_outputs/rom-generation/` | frozen: packer only |
-| `v2` | `rom/microcode/v2/` | `build/simulation_outputs/rom-generation-v2/` | every stage |
-
-The tables below name `rom/microcode/v1/`; for `v2`, read `rom/microcode/v2/`.
+Every tool reads its maintained-artifact directory, `rom/microcode/`, and its build directory, `build/simulation_outputs/rom-generation/`, from `common/design.py`.
 
 The pipeline through logical control-store packing is implemented. Each tool is a Python 3 program using only the standard library, with its own README and tests. Shared predicate parsing is in `common/`.
 
 Stages, in run order:
 
-| Stage | Tool | Promoted artifact (`rom/microcode/v1/`) |
+| Stage | Tool | Promoted artifact (`rom/microcode/`) |
 |---|---|---|
 | Control inputs | `control-input-extractor`, `control-input-schema-generator` | `control-input-schema.json` |
 | Control outputs | `control-output-extractor`, `control-word-schema-generator` | `control-word-schema.json` |
@@ -562,7 +554,7 @@ Stages, in run order:
 | Equivalence analysis | `control-word-equivalence-analyzer` | none; report in `build/` |
 | Logical packing | `control-store-packer` | none; logical images in `build/` |
 
-Each extractor writes candidate definitions and a report to `build/`; each generator writes a candidate artifact that is promoted by copying it into `rom/microcode/v1/` after review.
+Each extractor writes candidate definitions and a report to `build/`; each generator writes a candidate artifact that is promoted by copying it into `rom/microcode/` after review.
 
 The [pipeline runner](./pipeline/README.md) runs all of these stages in order. It presents each tool's diagnostics and asks the user to accept each promotion:
 

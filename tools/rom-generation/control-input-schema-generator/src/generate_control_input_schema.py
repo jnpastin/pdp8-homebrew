@@ -64,8 +64,7 @@ DERIVATION_SECTIONS = ("derivation", "expression", "internal_composition")
 
 SCHEMA_TYPE = "control-input-schema"
 SCHEMA_VERSION = 1
-CONTROL_DESIGN_VERSION = DESIGN.name
-SCHEMA_DESCRIPTION = "Logical control-input schema for version 1 CPU control."
+SCHEMA_DESCRIPTION = "Logical control-input schema for CPU control."
 # "none" is a reviewed decision that the control store reads neither the input's condition
 # nor its value (Control Input Definitions §7); it stands alone. An empty list is unreviewed.
 CONTROL_USES = frozenset({"predicate", "value", "none"})
@@ -454,14 +453,6 @@ def validate_maintained(
                 ERROR, "UNSUPPORTED_SCHEMA_VERSION", "Expected schema_version 1."
             )
         )
-    if data.get("control_design_version") != CONTROL_DESIGN_VERSION:
-        diagnostics.append(
-            make_diagnostic(
-                ERROR,
-                "CONTROL_DESIGN_VERSION_MISMATCH",
-                f"Expected control_design_version {DESIGN.name}.",
-            )
-        )
 
     fields = data.get("fields")
 
@@ -645,7 +636,6 @@ def build_candidate(
     candidate = {
         "specification_type": SCHEMA_TYPE,
         "schema_version": SCHEMA_VERSION,
-        "control_design_version": CONTROL_DESIGN_VERSION,
         "description": SCHEMA_DESCRIPTION,
         "source": {
             "specification_type": EXTRACTOR_TYPE,

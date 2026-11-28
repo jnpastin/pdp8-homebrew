@@ -1,4 +1,4 @@
-"""OPR Group 2, run on the packed v2 images: OPR Group 2 completes in FETCH.
+"""OPR Group 2, run on the packed images: OPR Group 2 completes in FETCH.
 
 - docs/03-microarchitecture/07-opr/02-group2-execution.md (CLA and OSR through the pass unit; the
   skip decision into SKIP at FETCH TP3; HLT_REQ at FETCH TP3)
@@ -100,8 +100,7 @@ class Targeted(unittest.TestCase):
         self.assertEqual((cpu.st["PC"], cpu.st["RUN"]), (0o201, 0))
 
     def test_group2_costs_one_fetch(self):
-        d = D.select("v2")
-        self.assertEqual(D.major_states(d, SKP), ("FETCH",))
+        self.assertEqual(D.major_states(SKP), ("FETCH",))
         cpu, records = one_instruction(SKP, 0, 0, 0)
         self.assertTrue(cpu.boundary_kind(records[3]) == "instruction")
         self.assertEqual(cpu.elapsed_ns, 1200)

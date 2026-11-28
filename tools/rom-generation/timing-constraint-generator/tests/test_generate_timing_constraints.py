@@ -50,7 +50,6 @@ def make_constraint(constraint_id: str = "timing:5.2.5.1", **fields) -> dict:
 def make_extracted(*constraints: dict, **fields) -> dict:
     data = {
         "format_version": 1,
-        "control_design_version": "v1",
         "artifact": "timing-constraints",
         "extraction_stage": "documentation-extraction",
         "sources": ["docs/timing.md"],
@@ -86,7 +85,7 @@ class ArgumentAndReadTests(unittest.TestCase):
         self.assertEqual(options.extracted, DEFAULT_EXTRACTED)
         self.assertEqual(
             options.maintained,
-            Path("rom/microcode/v1/timing-constraints.json"),
+            Path("rom/microcode/timing-constraints.json"),
         )
         self.assertEqual(options.candidate_output, DEFAULT_CANDIDATE)
         self.assertEqual(options.report_output, DEFAULT_REPORT)
@@ -235,15 +234,6 @@ class MaintainedValidationTests(unittest.TestCase):
         self.assertIsNotNone(candidate)
         self.assertEqual(codes(diagnostics), ["NEW_CONSTRAINT"])
 
-    def test_version_mismatch_blocks(self) -> None:
-        maintained = make_extracted(control_design_version="v2")
-
-        candidate, diagnostics = build_candidate(make_extracted(), maintained)
-
-        self.assertIsNone(candidate)
-        self.assertEqual(
-            codes(diagnostics), ["CONTROL_DESIGN_VERSION_MISMATCH"]
-        )
 
     def test_malformed_maintained_constraints_block(self) -> None:
         maintained = make_extracted(
@@ -339,7 +329,6 @@ class ReviewTests(unittest.TestCase):
             candidate,
             {
                 "format_version": 1,
-                "control_design_version": "v1",
                 "artifact": "timing-constraints",
                 "generation_stage": "candidate-generation",
                 "sources": ["docs/timing.md"],

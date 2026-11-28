@@ -1,4 +1,4 @@
-"""v2 instruction durations, TIMING_MODE 0.
+"""Instruction durations, TIMING_MODE 0.
 
 docs/09-timing/02-timing-architecture.md §5.1: fast states (FETCH, DEFER with
 AUTO_INDEX_REQUIRED = 0) 5/8/6/5 TSTEPs = 1.2 us; slow states (DEFER with
@@ -25,7 +25,7 @@ def first_instruction_ns(program):
 
 class V2Durations(unittest.TestCase):
     def test_table(self):
-        d = D.select("v2")
+        d = D.DESIGN
         self.assertEqual(d.ts_ns["FETCH"], (250, 400, 300, 250))      # 5/8/6/5 TSTEPs
         self.assertEqual(d.ts_ns["EXECUTE"], (300, 400, 350, 350))    # 6/8/7/7 TSTEPs
         self.assertEqual(d.state_ns()["DEFER"], 1200)

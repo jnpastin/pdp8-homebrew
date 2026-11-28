@@ -34,7 +34,7 @@ The authoritative source remains [Micro-Operations](../../../docs/03-microarchit
 Default path:
 
 ```text
-rom/microcode/v1/control-word-schema.json
+rom/microcode/control-word-schema.json
 ```
 
 The maintained control-word schema, promoted from the control-word schema generator's candidate. For each field the generator uses:
@@ -58,7 +58,7 @@ The authoritative definitions remain:
 Default path:
 
 ```text
-rom/microcode/v1/micro-operation-mapping.json
+rom/microcode/micro-operation-mapping.json
 ```
 
 The reviewed mapping, normally a promoted candidate. The generator reads its header, and each mapping's `micro_operation`, `assignments` and `notes`:
@@ -157,11 +157,10 @@ Control behavior that is not a micro-operation, such as major-state sequencing, 
 {
   "specification_type": "micro-operation-mapping",
   "schema_version": 1,
-  "control_design_version": "v1",
   "description": "Maps documented micro-operations to symbolic control-field assignments.",
   "sources": {
     "micro_operations": "build/simulation_outputs/rom-generation/micro-operation-extractor/micro-operations.json",
-    "control_word_schema": "rom/microcode/v1/control-word-schema.json"
+    "control_word_schema": "rom/microcode/control-word-schema.json"
   },
   "mappings": [],
   "diagnostics": []
@@ -218,7 +217,6 @@ Each input is validated in full on every run, so one run reports every structura
 
 - `specification_type` equal to `control-word-schema`
 - `schema_version` equal to `1`
-- `control_design_version` equal to `v1`
 - a `fields` array of objects with non-empty, unique names
 - a `control_word_role` of `encoded`, `derived`, or `external_input`
 - an `explicit_value_required` of `Yes`, `No`, or `Conditionally`
@@ -231,7 +229,6 @@ When present:
 
 - `specification_type` equal to `micro-operation-mapping`
 - `schema_version` equal to `1`
-- `control_design_version` equal to `v1`
 - a `mappings` array of objects with non-empty, unique `micro_operation` names
 - an `assignments` array whose entries have non-empty string `field` and `value`
 - a `notes` array
@@ -310,8 +307,8 @@ Optional overrides:
 
 ```text
 --micro-operations INPUT_PATH       default: the extractor output (section 2.1)
---control-word-schema INPUT_PATH    default: rom/microcode/v1/control-word-schema.json
---maintained-mapping INPUT_PATH     default: rom/microcode/v1/micro-operation-mapping.json
+--control-word-schema INPUT_PATH    default: rom/microcode/control-word-schema.json
+--maintained-mapping INPUT_PATH     default: rom/microcode/micro-operation-mapping.json
 --candidate-output OUTPUT_PATH      default: <output directory>/micro-operation-mapping.candidate.json
 --report-output OUTPUT_PATH         default: <output directory>/generation-report.txt
 ```
@@ -365,7 +362,7 @@ The implementation is one Python source file, `src/generate_micro_operation_mapp
 4. Run the micro-operation mapping generator.
 5. Resolve any errors, normally by correcting the documentation.
 6. Compare the candidate with the maintained mapping, and add or update notes in the maintained mapping where needed.
-7. Promote only reviewed changes to `rom/microcode/v1/micro-operation-mapping.json`.
+7. Promote only reviewed changes to `rom/microcode/micro-operation-mapping.json`.
 8. Run the applicable automated tests.
 
 The generator never promotes its candidate.

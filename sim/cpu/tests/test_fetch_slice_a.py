@@ -1,4 +1,4 @@
-"""FETCH, run on the packed v2 images.
+"""FETCH, run on the packed images.
 
 docs/03-microarchitecture/04-fetch-defer.md §3: TS1 PC_TO_MA and PC_INC; TS2 MEM_READ_TO_MB and
 MDB_TO_IR; TS3 IR_ADDR_TO_EA_ADDR, the page from MA; TS4 only the next-state decision.
@@ -10,7 +10,6 @@ import unittest
 
 import _paths  # noqa: F401
 from pdp8_cpu import address as A
-from pdp8_cpu import design as D
 from pdp8_cpu import encodings as E
 from pdp8_cpu.cpu import Cpu
 from pdp8_cpu.images import ControlStore
@@ -19,10 +18,10 @@ from pdp8_memory import Memory
 NOP, TAD_CURRENT_100, HLT = 0o7000, 0o1300, 0o7402
 
 
-def machine(design):
+def machine():
     """NOP at 0376; TAD 0300 (current page, offset 100) at 0377, the last word of page 0200-0377;
     HLT at 0400, the first word of the next page. M[0300] = 0042; M[0700] = 0077 (the wrong page)."""
-    store = ControlStore.load(design=D.select(design))
+    store = ControlStore.load()
     cpu = Cpu(store, Memory())
     cpu.power_on()
     for addr, word in ((0o376, NOP), (0o377, TAD_CURRENT_100), (0o400, HLT),
@@ -45,24 +44,18 @@ def run_to_halt(cpu, limit=100):
 
 
 class CurrentPageAtEndOfPage(unittest.TestCase):
-    """Architectural result: the current page is the instruction's page, in both designs."""
+    """Architectural result: the current page is the instruction's page."""
 
-    def check(self, design):
-        cpu = machine(design)
+    def test_current_page(self):
+        cpu = machine()
         run_to_halt(cpu)
         self.assertEqual(cpu.st["AC"], 0o0042)
         self.assertEqual(cpu.st["PC"], 0o0401)
 
-    def test_v2(self):
-        self.check("v2")
 
-    def test_v1(self):  # V1-ONLY
-        self.check("v1")
-
-
-class FetchTimingV2(unittest.TestCase):
+class FetchTiming(unittest.TestCase):
     def setUp(self):
-        self.cpu = machine("v2")
+        self.cpu = machine()
         self.records = run_to_halt(self.cpu)
         tad_start = next(i for i, r in enumerate(self.records)
                          if r.ms == E.FETCH and r.ts == 1 and r.pc == 0o377)
@@ -91,7 +84,7 @@ class MaprAtTp2(unittest.TestCase):
     """CSO §5.4.3: the mapping ROM is addressed by the pre-TP IR."""
 
     def test_entries_follow_ir(self):
-        cpu = machine("v2")
+        cpu = machine()
         while not (cpu.st["MS"] == E.FETCH and cpu.st.ts == 1 and cpu.st["PC"] == 0o377):
             cpu.step_ts()
         cpu.step_ts()                                   # TS1

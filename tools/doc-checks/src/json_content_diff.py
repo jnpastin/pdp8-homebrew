@@ -3,7 +3,7 @@
 
     python -I tools/doc-checks/src/json_content_diff.py OLD.json NEW.json [LIMIT]
 
-Typical use: copy rom/microcode/v2 aside, run the pipeline, then diff each file against the copy.
+Typical use: copy rom/microcode aside, run the pipeline, then diff each file against the copy.
 Keys named in IGNORE (source line numbers) are skipped; lists of records with a unique id, name,
 micro_operation, field, address, or heading are matched by that key, so a reorder is not a change.
 

@@ -78,7 +78,7 @@ FORMAT_VERSION = 1
 # Control store organization (Control Store Organization sections 4-7).
 ADDRESS_BITS = 15
 DEVICE_WIDTH = 8
-DATAPATH_DEVICES = DESIGN.datapath_devices   # common/design.py; CSO §4.2
+DATAPATH_DEVICES = 5                          # CSO §4.2
 VARIANT_WIDTH = 5
 DP_OVL_WIDTH = 5
 DP_OVL_SEL_WIDTH = 2
@@ -103,16 +103,17 @@ IR_SEQ = ("IR_INDIRECT", "IR_OPR_HLT", "IR_IS_CAF")
 # overlay group, and IR_SEQ = IR_INDIRECT from predecode.
 NON_EXECUTE_GROUP = 1
 NON_EXECUTE_IR_SEQ = "IR_INDIRECT"
-# Outside EXECUTE the datapath slice's VARIANT is the design's class decode
-# (v2: IR_CLASS), and the sequencer slice's A2 the design's A2 decode (v2:
-# IR_NO_EXECUTE); None means 0 (v1). Control Store Organization §5.4.2, §5.6.
-NON_EXECUTE_VARIANT = DESIGN.non_execute_variant
-SEQ_A2 = DESIGN.sequencer_a2
+# Outside EXECUTE the datapath slice's VARIANT is the class decode IR_CLASS,
+# and the sequencer slice's A2 and A1 are IR_NO_EXECUTE and IR_OPR_HLT
+# (Control Store Organization §5.4.2, §5.6). The packer also handles None for
+# each (the input wired 0), which the unit tests use for minimal fixtures.
+NON_EXECUTE_VARIANT = "IR_CLASS"
+SEQ_A2 = "IR_NO_EXECUTE"
 SEQ_A2_BIT = 2
-SEQ_A1 = DESIGN.sequencer_a1
+SEQ_A1 = "IR_OPR_HLT"
 SEQ_A1_BIT = 1
 # The wired state group's low FP_CMD_WIDTH bits are multiplexed by RUN (CSO §6.3).
-STATE_GROUP_RUN_MUX = DESIGN.state_group_run_mux
+STATE_GROUP_RUN_MUX = True
 # The non-EXECUTE contexts in which IR holds the current instruction (it loads
 # at FETCH TP2), so the datapath word may depend on the class. In every other
 # non-EXECUTE context the word must be the same for every class (§5.4.2).
@@ -1143,7 +1144,7 @@ def build_images(packing: Packing) -> None:
         ms_eff = HALTED_CODE if context.halted else context.ms_code
         sequencer[sequencer_address(ms_eff, ts, values, context.halted, irseq, a2, a1)] = word
         # A1 = 1 occurs only with the IR_SEQ and A2 values of the A1 decode's own IR values
-        # (v2: a Group 2 HLT, so IR_INDIRECT = 0 and IR_NO_EXECUTE = 1). The other A1 = 1
+        # (a Group 2 HLT, so IR_INDIRECT = 0 and IR_NO_EXECUTE = 1). The other A1 = 1
         # addresses are unreachable from any IR value; they repeat the A1 = 0 word, so that a
         # word that does not depend on IR is the same at every address an undefined IR (power-on)
         # can form.
@@ -1309,7 +1310,6 @@ def packing_json(packing: Packing, diagnostics: Sequence[Diagnostic]) -> dict[st
     datapath_bits = sum(w for w, _ in packing.slots)
     return {
         "format_version": FORMAT_VERSION,
-        "control_design_version": DESIGN.name,
         "artifact": ARTIFACT,
         "summary": {
             "datapath_bits": datapath_bits,
@@ -1330,7 +1330,7 @@ def packing_json(packing: Packing, diagnostics: Sequence[Diagnostic]) -> dict[st
                                + (f"A2 = {SEQ_A2}, A1 = {SEQ_A1}, A0 = 0" if SEQ_A2 and SEQ_A1
                                   else f"A2 = {SEQ_A2}, A1..A0 = 0" if SEQ_A2 else "A2..A0 = 0"),
         },
-        # Present only for a design that sets them (absent for v1), so v1 output is unchanged.
+        # Present only when set (the unit tests' minimal fixtures leave them unset).
         **({"non_execute_variant": NON_EXECUTE_VARIANT} if NON_EXECUTE_VARIANT else {}),
         **({"sequencer_a2": SEQ_A2} if SEQ_A2 else {}),
         **({"sequencer_a1": SEQ_A1} if SEQ_A1 else {}),
@@ -1347,7 +1347,7 @@ def packing_json(packing: Packing, diagnostics: Sequence[Diagnostic]) -> dict[st
              "bits": [{"bit": bit, "signal": s, "width": signal_width(s)}
                       for s, bit in sorted(g.bits.items(), key=lambda kv: kv[1])],
              # The state group's running face behind the RUN multiplexer (CSO §6.3); "bits"
-             # is then its halted face. Absent for a group with one face (and for v1).
+             # is then its halted face. Absent for a group with one face.
              **({"running_bits": [{"bit": bit, "signal": s, "width": signal_width(s)}
                                   for s, bit in sorted(g.running_bits.items(),
                                                        key=lambda kv: kv[1])]}

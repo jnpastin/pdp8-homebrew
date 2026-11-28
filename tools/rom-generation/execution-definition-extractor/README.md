@@ -187,7 +187,6 @@ Each run first deletes the JSON and report from any earlier run (see the shared 
 ```json
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "execution-definitions",
   "extraction_stage": "documentation-extraction",
   "cases": [],
@@ -278,4 +277,4 @@ The implementation is one Python source file, `src/extract_execution_definitions
 
 ## 10. Relationship to Later Stages
 
-The execution-definition generator reads this output, reports how it differs from the maintained artifact, and writes a candidate for `rom/microcode/v1/execution-definitions.json`. The symbolic control-word generator then combines each maintained case's context, timing state and micro-operations with the micro-operation mapping to compose control words.
+The execution-definition generator reads this output, reports how it differs from the maintained artifact, and writes a candidate for `rom/microcode/execution-definitions.json`. The symbolic control-word generator then combines each maintained case's context, timing state and micro-operations with the micro-operation mapping to compose control words.

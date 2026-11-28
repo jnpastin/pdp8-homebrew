@@ -64,7 +64,6 @@ EXTRACTION_STAGE = "documentation-extraction"
 GENERATION_STAGE = "candidate-generation"
 REQUIRED_TOP_LEVEL = (
     "format_version",
-    "control_design_version",
     "artifact",
     "extraction_stage",
     "sources",
@@ -347,29 +346,17 @@ def validate_maintained(
     if data is None:
         return [], {}
 
-    diagnostics: list[Diagnostic] = []
-
-    if data.get("control_design_version") != extracted.get("control_design_version"):
-        diagnostics.append(
-            make_error(
-                "CONTROL_DESIGN_VERSION_MISMATCH",
-                "Maintained and extracted artifacts have different "
-                "control_design_version values.",
-            )
-        )
-
-    index_diagnostics, definitions = index_definitions(
+    return index_definitions(
         data, "Maintained artifact", "INVALID_MAINTAINED_DEFINITIONS"
     )
-    return diagnostics + index_diagnostics, definitions
 
 
 def validate_references(
     extracted: dict[str, Any], references: dict[str, dict[str, Any]]
 ) -> list[Diagnostic]:
-    """Check each reference specification's type and every design version."""
+    """Check each reference specification's type."""
 
-    diagnostics = [
+    return [
         make_error(
             "INVALID_SPECIFICATION_TYPE",
             f"Expected {label} specification_type {expected!r}, found "
@@ -378,25 +365,6 @@ def validate_references(
         for label, expected in REFERENCE_TYPES.items()
         if references[label].get("specification_type") != expected
     ]
-
-    versions = {"definitions": extracted.get("control_design_version")}
-    versions.update(
-        {
-            label: data.get("control_design_version")
-            for label, data in references.items()
-        }
-    )
-    if len(set(versions.values())) > 1:
-        diagnostics.append(
-            make_error(
-                "CONTROL_DESIGN_VERSION_MISMATCH",
-                ", ".join(
-                    f"{label}={version!r}" for label, version in versions.items()
-                ),
-            )
-        )
-
-    return diagnostics
 
 
 # ---------------------------------------------------------------------------
@@ -864,7 +832,6 @@ def build_candidate(
 
     candidate = {
         "format_version": extracted["format_version"],
-        "control_design_version": extracted["control_design_version"],
         "artifact": ARTIFACT,
         "generation_stage": GENERATION_STAGE,
         "sources": extracted["sources"],

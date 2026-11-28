@@ -3,7 +3,6 @@ import unittest
 import _paths  # noqa: F401
 from _paths import blank_fields
 from pdp8_cpu import derived as D
-from pdp8_cpu import design as DS
 from pdp8_cpu import encodings as E
 from pdp8_cpu.console import FrontPanel
 from pdp8_cpu.datapath import alu, evaluate
@@ -29,16 +28,7 @@ class AluTests(unittest.TestCase):
         self.assertEqual(alu(E.AND, 0o7070, 0o0770, 1), (0o0070, 1))
         self.assertEqual(alu(E.CLEAR, None, None, 1), (0, 1))
 
-    def test_logic_of_the_v1_alu(self):  # V1-ONLY
-        self.assertEqual(alu(E.OR, 0o7000, 0o0007, 0), (0o7007, 0))
-        self.assertEqual(alu(E.NOT, 0o7070, None, 0), (0o0707, 0))
-        self.assertEqual(alu(E.BSW, 0o1234, None, 0), (0o3412, 0))
 
-    def test_rotates_are_a_13_bit_ring(self):  # V1-ONLY
-        self.assertEqual(alu(E.ROR, 0o0001, None, 1), (0o4000, 1))   # RAR: L -> AC11, AC0 -> L
-        self.assertEqual(alu(E.ROL, 0o4000, None, 1), (0o0001, 1))   # RAL
-        self.assertEqual(alu(E.RTR, 0o0003, None, 0), (0o4000, 1))   # RTR: two places right
-        self.assertEqual(alu(E.RTL, 0o6000, None, 0), (0o0001, 1))   # RTL: two places left
 
     def test_undefined_propagates(self):
         self.assertEqual(alu(E.ADD, None, 1, 0), (None, None))
@@ -70,9 +60,9 @@ class InputTests(unittest.TestCase):
     def _skip(self, ir, ac, link):
         st = CpuState()
         st["IR"], st["AC"], st["L"] = ir, ac, link
-        return Conditions(st, ExternalInputs(), FrontPanel()).get("SKIP_TAKEN")
+        return Conditions(st, ExternalInputs(), FrontPanel()).get("OPR_SKIP_REQ")
 
-    def test_skip_taken(self):
+    def test_opr_skip_req(self):
         self.assertEqual(self._skip(0o7500, 0o4000, 0), 1)   # SMA, AC negative
         self.assertEqual(self._skip(0o7500, 0o0001, 0), 0)
         self.assertEqual(self._skip(0o7510, 0o0001, 0), 1)   # SPA, AC positive
@@ -100,11 +90,10 @@ class DatapathTests(unittest.TestCase):
         self.panel = FrontPanel()
         self.ext = ExternalInputs()
 
-    def run_word(self, design=None, **fields):
-        """Evaluate one word; `design` names the wiring (default: PDP8_DESIGN)."""
+    def run_word(self, **fields):
+        """Evaluate one word."""
         cond = Conditions(self.st, self.ext, self.panel)
-        return evaluate(blank_fields(**fields), self.st, self.ext, self.panel, self.mem, cond, E.FETCH,
-                        DS.select(design))
+        return evaluate(blank_fields(**fields), self.st, self.ext, self.panel, self.mem, cond, E.FETCH)
 
     def test_memory_read_into_mb(self):
         self.mem.preload(0, 0o100, [0o4321])
@@ -135,10 +124,10 @@ class DatapathTests(unittest.TestCase):
     def test_reserved_select_only_matters_when_used(self):
         self.run_word(MA_LOAD=0, MA_SRC=3)                # not consumed: no effect (Control Word §5.6)
         with self.assertRaises(SpecViolation):
-            self.run_word(MA_LOAD=1, MA_SRC=3)            # MA_SRC 3 is reserved in both designs
+            self.run_word(MA_LOAD=1, MA_SRC=3)            # MA_SRC 3 is reserved
 
     def test_pc_inc_rules(self):
-        add, inc = (E.alu_code(DS.select().name, op) for op in (E.ADD, E.INC))
+        add, inc = E.ADD, E.INC
         fx = self.run_word(PC_INC=1, ALU_OP=inc, ALU_A_SRC=2)
         self.assertEqual(fx.loads, {"PC": 0o201})
         with self.assertRaises(SpecViolation):
@@ -148,43 +137,33 @@ class DatapathTests(unittest.TestCase):
 
     def test_binary_alu_needs_operand(self):
         with self.assertRaises(SpecViolation):
-            self.run_word(AC_LOAD=1, AC_SRC=0, IDB_DRIVE=1, IDB_SRC=E.field_code(DS.select().name, "IDB_SRC", "ALU"), ALU_OP=E.alu_code(DS.select().name, E.ADD),
+            self.run_word(AC_LOAD=1, AC_SRC=0, IDB_DRIVE=1, IDB_SRC=E.field_code("IDB_SRC", "ALU"), ALU_OP=E.ADD,
                           ALU_B_SRC=0)
 
     def test_ea_formation_page_from_ma(self):
-        # v2: the page is MA[11:7], the instruction's address; PC has already advanced at FETCH TP1
+        # The page is MA[11:7], the instruction's address; PC has already advanced at FETCH TP1
         # (02-micro-operations.md IR_ADDR_TO_EA_ADDR). An instruction at the last word of a page
         # shows the difference: PC is on the next page.
         self.st["IR"], self.st["MA"], self.st["PC"] = 0o1300, 0o4777, 0o5000   # TAD, current page, offset 100
-        fx = self.run_word("v2", EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
+        fx = self.run_word(EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
         self.assertEqual(fx.loads["EA_ADDR"], 0o4700)
         self.st["IR"] = 0o1177                               # zero page
-        fx = self.run_word("v2", EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
+        fx = self.run_word(EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
         self.assertEqual(fx.loads["EA_ADDR"], 0o0177)
 
-    def test_ea_formation_page_from_pc(self):  # V1-ONLY
-        self.st["IR"], self.st["PC"] = 0o1377, 0o4777        # TAD, current page, offset 177
-        fx = self.run_word("v1", EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
-        self.assertEqual(fx.loads["EA_ADDR"], 0o4777)
-        self.st["IR"] = 0o1177                               # zero page
-        fx = self.run_word("v1", EA_ADDR_LOAD=1, EA_ADDR_SRC=1)
-        self.assertEqual(fx.loads["EA_ADDR"], 0o0177)
 
     def test_ir_loads_from_mdb_with_mb(self):
-        # v2 MDB_TO_IR with MEM_READ_TO_MB: IR and MB load the same word at the same TP, one read.
+        # MDB_TO_IR with MEM_READ_TO_MB: IR and MB load the same word at the same TP, one read.
         self.mem.preload(0, 0o100, [0o4321])
-        fx = self.run_word("v2", **{"/RD": 0, "MB_LOAD": 1, "MB_SRC": 1, "IR_LOAD": 1})
+        fx = self.run_word(**{"/RD": 0, "MB_LOAD": 1, "MB_SRC": 1, "IR_LOAD": 1})
         self.assertEqual(fx.loads, {"MB": 0o4321, "IR": 0o4321})
         self.assertEqual(fx.mem_read, (0, 0o100))
 
     def test_ir_load_needs_a_read(self):
-        # v2 MCS IR_LOAD: requires a memory read in the same TS (IR's input is MDB).
+        # MCS IR_LOAD: requires a memory read in the same TS (IR's input is MDB).
         with self.assertRaises(SpecViolation):
-            self.run_word("v2", IR_LOAD=1)
+            self.run_word(IR_LOAD=1)
 
-    def test_ir_loads_from_mb(self):  # V1-ONLY
-        fx = self.run_word("v1", IR_LOAD=1)
-        self.assertEqual(fx.loads, {"IR": 0o1234})
 
     def test_field_merges(self):
         self.st["AC"], self.st["IF"], self.st["DF"], self.st["IB"] = 0o0001, 5, 3, 0o72

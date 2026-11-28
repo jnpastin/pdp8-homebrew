@@ -62,7 +62,7 @@ class DmaArbiter:
 
         `in_last_state`: the CPU is in an instruction's last major state, so that its TS4 asserts
         INSTR_END (docs/04-control/20-control-output-definitions/02-architectural-control-signals.md
-        §4.10): EXECUTE, FETCH of a direct JMP or an OPR, or DEFER of a JMP I. In v1, EXECUTE only."""
+        §4.10): EXECUTE, FETCH of a direct JMP or an OPR, or DEFER of a JMP I."""
         if in_last_state and ts == 4:
             return True
         if in_dma:

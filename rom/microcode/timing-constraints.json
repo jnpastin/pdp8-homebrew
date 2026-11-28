@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "control_design_version": "v1",
   "artifact": "timing-constraints",
   "generation_stage": "candidate-generation",
   "sources": [
@@ -13,7 +12,7 @@
       "requirement": "IO_READ_REQ != 1 AND IO_WRITE_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 106
+        "line": 112
       }
     },
     {
@@ -22,7 +21,7 @@
       "requirement": "IO_CLEAR_AC_REQ != 1 AND IO_SKIP_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 107
+        "line": 113
       }
     },
     {
@@ -31,16 +30,16 @@
       "requirement": "IO_SKIP_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 119
+        "line": 124
       }
     },
     {
       "id": "timing:5.2.5.1",
-      "context": "MS = EXECUTE AND IR_IS_EXTERNAL_IOT = 1 AND TS = 3 AND (IOT_READ_PENDING = 1 OR IOT_WRITE_PENDING = 1)",
+      "context": "MS = EXECUTE AND IR_IS_EXTERNAL_IOT = 1 AND TS = 3 AND (IOT_READ_PENDING = 1)",
       "requirement": "IO_CLEAR_AC_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 137
+        "line": 142
       }
     },
     {
@@ -49,16 +48,16 @@
       "requirement": "IO_SKIP_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 140
+        "line": 144
       }
     },
     {
       "id": "timing:5.2.7.1",
-      "context": "MS = EXECUTE AND IR_IS_EXTERNAL_IOT = 1 AND TS = 4 AND (IOT_READ_PENDING = 1 OR IO_SKIP_REQ = 1)",
+      "context": "MS = EXECUTE AND IR_IS_EXTERNAL_IOT = 1 AND TS = 4 AND (IOT_READ_PENDING = 1)",
       "requirement": "IO_CLEAR_AC_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 160
+        "line": 164
       }
     },
     {
@@ -67,7 +66,7 @@
       "requirement": "IO_READ_REQ != 1 AND IO_WRITE_REQ != 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 163
+        "line": 167
       }
     },
     {
@@ -76,7 +75,7 @@
       "requirement": "IR_INDIRECT = 1",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 358
+        "line": 363
       }
     },
     {
@@ -85,7 +84,7 @@
       "requirement": "IOT_READ_PENDING = 0 AND IOT_WRITE_PENDING = 0",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 364
+        "line": 369
       }
     },
     {
@@ -94,7 +93,16 @@
       "requirement": "IOT_WRITE_PENDING = 0",
       "source": {
         "path": "docs/09-timing/03-major-state-timing.md",
-        "line": 368
+        "line": 373
+      }
+    },
+    {
+      "id": "invariant:9.3.1",
+      "context": "(MS = EXECUTE)",
+      "requirement": "IR_NO_EXECUTE = 0",
+      "source": {
+        "path": "docs/09-timing/03-major-state-timing.md",
+        "line": 379
       }
     }
   ],

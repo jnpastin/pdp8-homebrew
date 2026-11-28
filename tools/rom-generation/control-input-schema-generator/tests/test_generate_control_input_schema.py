@@ -82,7 +82,6 @@ def make_maintained(*fields: dict) -> dict:
     return {
         "specification_type": "control-input-schema",
         "schema_version": 1,
-        "control_design_version": "v1",
         "fields": list(fields),
     }
 
@@ -315,7 +314,7 @@ class MaintainedValidationTests(unittest.TestCase):
     def test_header_is_validated(self) -> None:
         maintained = make_maintained()
         maintained.update(
-            specification_type="other", schema_version=2, control_design_version="v2"
+            specification_type="other", schema_version=2
         )
 
         self.assertEqual(
@@ -323,7 +322,6 @@ class MaintainedValidationTests(unittest.TestCase):
             [
                 "INVALID_SCHEMA_TYPE",
                 "UNSUPPORTED_SCHEMA_VERSION",
-                "CONTROL_DESIGN_VERSION_MISMATCH",
             ],
         )
 

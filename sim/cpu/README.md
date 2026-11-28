@@ -12,12 +12,12 @@ Status: the CPU runs every MAINDEC-8E diagnostic in [test_programs](../test_prog
 
 | Input | Source |
 |---|---|
-| Logical images `mapping.hex`, `datapath-0.hex` …, `sequencer.hex` (as many datapath images as the packing reports: five for v2, six for v1) | `<build>/control-store-packer/images/` (run the ROM-generation pipeline to create them) |
+| Logical images `mapping.hex`, `datapath-0.hex` …, `sequencer.hex` (as many datapath images as the packing reports: five) | `<build>/control-store-packer/images/` (run the ROM-generation pipeline to create them) |
 | Packing description: datapath and sequencer bit layouts, overlay-group pin assignments, device count | `<build>/control-store-packer/control-store-packing.json` |
-| Timing ROM image: the duration of each timing state ([Timing Terminology §3.5](../../docs/09-timing/01-terminology.md#35-timing-rom)); v1 has none and uses the table in `design.py` | `<build>/timing-rom-generator/images/timing.hex` |
-| Field encodings, checked at startup | `rom/microcode/<design>/control-word-schema.json` |
+| Timing ROM image: the duration of each timing state ([Timing Terminology §3.5](../../docs/09-timing/01-terminology.md#35-timing-rom)) | `<build>/timing-rom-generator/images/timing.hex` |
+| Field encodings, checked at startup | `rom/microcode/control-word-schema.json` |
 
-`<build>` is the selected design's build directory: `build/simulation_outputs/rom-generation-v2` for v2, `build/simulation_outputs/rom-generation` for v1 (`design.py`; `PDP8_DESIGN`).
+`<build>` is `build/simulation_outputs/rom-generation` (`design.py`).
 
 The packing description supplies only the physical wiring the packer chose. A field narrower than its shared bits occupies their low-order end ([Control Store Organization §7.2](../../docs/04-control/08-control-store-organization.md#72-physical-bit-sharing)). Address formation, mapping-register fields, and command codes are coded from the documentation and only cross-checked against the packing description.
 
