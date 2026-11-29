@@ -36,7 +36,7 @@ There is one control design. Its maintained artifacts are in `rom/microcode/`, a
    | `run_pipeline.py --dry-run` | "Clean: no warnings, nothing pending" |
    | packed images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
    | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 36) |
-   | system suite under PyPy | 88 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
+   | system suite under PyPy | 92 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
    | `timing_budget.py` | 2,551 checks, 0 failing; main-memory access limit 168.7 ns |
    | `check_links.py` | 0 bad |
 
@@ -140,7 +140,7 @@ python -I -X utf8 tools/timing-budget/src/timing_budget.py
 python -I tools/doc-checks/src/check_links.py
 ```
 
-`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (2 to 3 hours under PyPy); `PDP8_LONG_TESTS=1` adds the D2AB timing routines on the reference model.
+`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (2 to 3 hours under PyPy). It keeps the system from sleeping for the whole run, prints each program's result as it finishes, and prints a status every minute in between. `PDP8_LONG_TESTS=1` adds the D2AB timing routines on the reference model.
 
 ### 6.3 Testing a change in scratch
 
