@@ -100,6 +100,25 @@ class Interrupts(unittest.TestCase):
         self.assertEqual((kl.teleprinter_flag, kl.interrupt_enable), (0, 1))
 
 
+class ReaderRun(unittest.TestCase):
+    """KL8E §9.4 through the microcode; lock-step compares reader_run with the reference model's."""
+
+    def test_kcc_and_krb_set_it_and_kcf_does_not(self):
+        kl = KL8E()
+        m, _ = run({(0, 0o200): [0o6030, HLT]}, kl)                          # KCF
+        self.assertEqual(kl.reader_run, 0)
+        m, _ = run({(0, 0o200): [0o6032, HLT]}, kl)                          # KCC
+        self.assertEqual(kl.reader_run, 1)
+        kl = KL8E()
+        m, _ = run({(0, 0o200): [0o6036, HLT]}, kl, typed=0o301)             # KRB
+        self.assertEqual((kl.reader_run, m.state["AC"]), (1, 0o301))
+
+    def test_caf_clears_it(self):
+        kl = KL8E()
+        run({(0, 0o200): [0o6032, 0o6007, HLT]}, kl)                          # KCC; CAF
+        self.assertEqual(kl.reader_run, 0)
+
+
 class Loopback(unittest.TestCase):
     """The KL8E with its output jumpered to its input (LoopbackJumper), as D2AB PRG1 runs it."""
 

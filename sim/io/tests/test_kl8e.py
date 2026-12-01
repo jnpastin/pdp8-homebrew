@@ -152,6 +152,57 @@ class EventAndClearAtOneTp(unittest.TestCase):
         self.assertEqual((kl.keyboard_flag, kl.keyboard_buffer), (0, 0))
 
 
+def reader_run_by_tp(kl, device, op, ac=0):
+    """Reader run after each of TP1-TP4 of one IOT, as `iot()` plays it."""
+    seen, write_ts = [], None
+    for ts in (1, 2, 3, 4):
+        bus = BusView(1, device, op, ts, False)
+        r = kl.present(bus)
+        kl.commit(bus, ts, ac if ts == write_ts else None, False)
+        if ts in (2, 3) and r.io_write_req:
+            write_ts = ts + 1
+        seen.append(kl.reader_run)
+    return seen
+
+
+class ReaderRun(unittest.TestCase):
+    """§9.4: the reader-run output to an attached paper-tape reader."""
+
+    def test_clear_after_initialization(self):
+        self.assertEqual(KL8E().reader_run, 0)                   # §8
+
+    def test_kcc_sets_it_at_tp2(self):
+        self.assertEqual(reader_run_by_tp(KL8E(), KEYBOARD, 2), [0, 1, 1, 1])
+
+    def test_krb_sets_it_at_tp3(self):
+        kl = KL8E()
+        kl.type_character(0o301)
+        self.assertEqual(reader_run_by_tp(kl, KEYBOARD, 6), [0, 0, 1, 1])
+
+    def test_other_iots_leave_it(self):
+        # KCF, KSF, KRS, KIE, and every device 04 IOT, from both states.
+        for device, op in [(KEYBOARD, op) for op in (0, 1, 4, 5)] + [(TELEPRINTER, op) for op in range(8)]:
+            for before in (0, 1):
+                with self.subTest(device=device, op=op, before=before):
+                    kl = KL8E()
+                    kl.reader_run = before
+                    self.assertEqual(reader_run_by_tp(kl, device, op, ac=1), [before] * 4)
+
+    def test_reception_clears_it(self):
+        kl = KL8E()
+        iot(kl, KEYBOARD, 2)
+        kl.reception_started()
+        self.assertEqual(kl.reader_run, 0)
+
+    def test_initialize_clears_it_and_overrides_kcc(self):
+        kl = KL8E()
+        iot(kl, KEYBOARD, 2)
+        kl.initialize()
+        self.assertEqual(kl.reader_run, 0)
+        iot(kl, KEYBOARD, 2, initialize_at=2)                    # §8: /INITIALIZE overrides the IOT
+        self.assertEqual(kl.reader_run, 0)
+
+
 class Teleprinter(unittest.TestCase):
     def setUp(self):
         self.kl = KL8E()

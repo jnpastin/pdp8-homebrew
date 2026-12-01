@@ -35,8 +35,8 @@ There is one control design. Its maintained artifacts are in `rom/microcode/`, a
    |---|---|
    | `run_pipeline.py --dry-run` | "Clean: no warnings, nothing pending" |
    | packed images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
-   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 44) |
-   | system suite under PyPy | 94 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
+   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 50) |
+   | system suite under PyPy | 96 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
    | `timing_budget.py` | 2,551 checks, 0 failing; main-memory access limit 168.7 ns |
    | `check_links.py` | 0 bad |
 
@@ -84,7 +84,7 @@ Take these in order unless the user says otherwise. Propose each piece and wait 
 
 ### 4.1 Simulator: I/O
 
-- **D2AB beyond PRG0 and PRG1.** PRG0 passes in lock-step, and PRG1 passes with the loop-back jumper (`LoopbackJumper`) at 1200 and 110 baud. The other programs need more test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs, as the jumper and `DmaTestMaster` do: a tape reader at the reader's character rate (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). A looped-back character reaches the receive register when the teleprinter flag sets: PRG1 routine 12 reads KRB right after TSF, with no KSF. That point is inferred from the program; check it against the KL8-E's own documentation when it is at hand. The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
+- **D2AB beyond PRG0 and PRG1.** PRG0 passes in lock-step, and PRG1 passes with the loop-back jumper (`LoopbackJumper`) at 1200 and 110 baud. The other programs need more test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs, as the jumper and `DmaTestMaster` do: a paper-tape reader on the KL8E's reader-run output ([KL8E §9.4](docs/07-io/10-controllers/01-kl8e-uart.md#94-reader-run); both KL8E models implement it), sending a character at the line rate after each KCC or KRB (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). A looped-back character reaches the receive register when the teleprinter flag sets: PRG1 routine 12 reads KRB right after TSF, with no KSF. That point is inferred from the program; check it against the KL8-E's own documentation when it is at hand. The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
 - **The PC8E and D2CA.** Write the PC8E model from [`docs/07-io/10-controllers/02-pc8e-paper-tape.md`](docs/07-io/10-controllers/02-pc8e-paper-tape.md), with its reference-model counterpart and unit tests. D2CA has no write-up in the archive; ask the user whether to reverse-engineer it before starting.
 - **Then the RK8E and OS/8** ([`docs/07-io/10-controllers/03-rk8e-storage.md`](docs/07-io/10-controllers/03-rk8e-storage.md)), with the RK8E diagnostics and the DECX8 RK8 modules as the DEC validation, including DMA.
 

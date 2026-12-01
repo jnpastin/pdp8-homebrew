@@ -42,6 +42,7 @@ class KL8E:
         self.transmit_buffer = 0
         self.teleprinter_flag = 0
         self.interrupt_enable = 1
+        self.reader_run = 0
         self.output_countdown = None
         self.output_due = None
 
@@ -51,6 +52,10 @@ class KL8E:
         if not self.keyboard_flag:
             self.keyboard_buffer = char & 0o377
             self.keyboard_flag = 1
+
+    def reception_started(self):
+        """A character starts to arrive (KL8E §9.4): reader run clears."""
+        self.reader_run = 0
 
     def interrupt_request(self) -> bool:
         return bool(self.interrupt_enable and (self.keyboard_flag or self.teleprinter_flag))
@@ -84,9 +89,10 @@ class KL8E:
                 self.keyboard_flag = 0
             elif op == 1:                                  # KSF
                 skip = bool(self.keyboard_flag)
-            elif op == 2:                                  # KCC
+            elif op == 2:                                  # KCC: also sets reader run (§9.4)
                 ref.ac = 0
                 self.keyboard_flag = 0
+                self.reader_run = 1
             elif op == 4:                                  # KRS
                 ref.ac |= self.keyboard_buffer
             elif op == 5:                                  # KIE: enable <- AC[0] at TP3
@@ -94,6 +100,7 @@ class KL8E:
             elif op == 6:                                  # KRB: AC cleared, read; flag cleared at TP3
                 ref.ac = self.keyboard_buffer
                 self.keyboard_flag = 0
+                self.reader_run = 1                        # §9.4
         else:
             if op == 0:                                    # TFL
                 self.teleprinter_flag = 1

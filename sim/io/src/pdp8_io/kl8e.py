@@ -18,6 +18,10 @@ instruction.
 Keyboard input arrives through `type_character()`, visible at once, as if it had arrived at an
 earlier TP, or `arrive_at_next_tp()`, visible at the next TP after that TP's IOT clears, so a
 character that arrives at the TP of a KCF or KCC sets the flag (Controller Contract §5.1).
+
+`reader_run` is the reader-run output (KL8E §9.4): KCC sets it at TP2 and KRB at TP3, and
+/INITIALIZE clears it. Test equipment standing in for a reader calls `reception_started()` at an
+instruction boundary when it starts to send a character, which clears it.
 """
 
 from __future__ import annotations
@@ -49,6 +53,7 @@ class KL8E:
         self.transmit_buffer = 0
         self.teleprinter_flag = 0
         self.interrupt_enable = 1
+        self.reader_run = 0               # KL8E §9.4
         self.output_countdown = None      # boundaries until the accepted character completes
                                           # (0 while pending, with a baud rate)
         self.output_due = None            # with a baud rate: the time its flag sets
@@ -58,7 +63,7 @@ class KL8E:
 
     def state(self) -> dict:
         return {k: getattr(self, k) for k in ("keyboard_buffer", "keyboard_flag", "transmit_buffer",
-                                              "teleprinter_flag", "interrupt_enable", "output_countdown",
+                                              "teleprinter_flag", "interrupt_enable", "reader_run", "output_countdown",
                                               "output_delay", "baud", "flag_bits", "output_due",
                                               "line_free_at")}
 
@@ -71,6 +76,10 @@ class KL8E:
         if not self.keyboard_flag:
             self.keyboard_buffer = char & 0o377
             self.keyboard_flag = 1
+
+    def reception_started(self):
+        """A character starts to arrive (KL8E §9.4): reader run clears."""
+        self.reader_run = 0
 
     def arrive_at_next_tp(self, char: int):
         """A character arrives, synchronized to the next TP (KL8E §25). It commits after that TP's
@@ -158,10 +167,13 @@ class KL8E:
         if device == KEYBOARD:
             if op in (0, 2) and tp == 2:                         # KCF, KCC
                 self.keyboard_flag = 0
+                if op == 2:                                      # KCC sets reader run (§9.4)
+                    self.reader_run = 1
             elif op == 5 and done == "write":                    # KIE, at TP3
                 self.interrupt_enable = db_write & 1
             elif op == 6 and done == "read":                     # KRB, at TP3
                 self.keyboard_flag = 0
+                self.reader_run = 1                              # §9.4
         else:
             if op == 0 and tp == 2:                              # TFL
                 self.teleprinter_flag = 1
