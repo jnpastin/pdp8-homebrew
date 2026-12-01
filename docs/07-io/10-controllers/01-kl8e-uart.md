@@ -6,10 +6,11 @@ This document defines the architectural contract presented by a KL8E-compatible 
 
 The controller provides:
 
-- console character input at device address `03`
+- console character input at device address `03`, from a keyboard or a paper-tape reader
 - console character output at device address `04`
 - PDP-8/E KL8E-compatible programmer-visible behavior
 - optional interrupt requests based on the console flags
+- the reader-run output that advances an attached paper-tape reader one character at a time
 
 This document does not define the controller implementation.
 
@@ -27,6 +28,7 @@ This document defines:
 - IOT semantics
 - IOT response timing
 - externally visible busy and completion behavior
+- the reader-run output
 - unsupported-operation behavior
 
 This document does not define:
@@ -38,7 +40,7 @@ This document does not define:
 - character framing
 - voltage levels
 - connector type
-- physical flow-control mechanism
+- physical flow-control mechanism, other than the reader-run output
 - terminal implementation
 - address-configuration hardware
 - controller component selection
@@ -63,6 +65,7 @@ Internal implementation differences are permitted only when they do not change t
 - /INITIALIZE behavior
 - controller flags
 - IOT results
+- the reader-run output
 
 ---
 
@@ -96,6 +99,8 @@ The controller presents the following state:
 - one shared interrupt-enable bit
 
 No additional state is visible through the KL8E-compatible device addresses.
+
+The controller also holds a reader-run bit (section 9.4). Software cannot read it, but it observes its effect: an attached reader sends a character only after KCC or KRB.
 
 ---
 
@@ -166,9 +171,12 @@ The controller enters its initialized state when /INITIALIZE is asserted.
 | Teleprinter transmit register | 000 |
 | Teleprinter flag | Clear |
 | Shared interrupt enable | Set |
+| Reader run | Clear |
 | Controller interrupt contribution | Inactive |
 
 Initialization sets the shared interrupt enable, as on the PDP-8/E, where "the INTER ENABLE flip-flop is also set by CAF and by operation of the CLEAR key" (PDP-8/E Maintenance Manual, volume 1, §3.46.2, p. 3-160). Software disables the controller's interrupt contribution with KIE (`AC[0] = 0`). Both flags are clear after initialization, so no interrupt request results until a flag sets.
+
+Initialization clears reader run, as on the PDP-8/E, where the CLEAR key clears "all flags which are on the clear flag bus (including both the keyboard flag and the reader run enable)" (PDP-8/E Small Computer Handbook, 1973, KL8-E, p. 6-57). A program must therefore issue KCC or KRB before an attached reader sends a character.
 
 /INITIALIZE cancels any controller operation not yet reported as complete.  
 Any characters not yet represented by a completed programmer-visible operation may be discarded.
@@ -210,9 +218,31 @@ The controller must not replace the visible character while the keyboard flag re
 
 If additional characters cannot be accepted while the visible character remains pending, the controller may reject or discard the additional characters.
 
-The method used to limit or control incoming traffic is outside this contract.
+Apart from reader run (section 9.4), the method used to limit or control incoming traffic is outside this contract.
 
 No receive-overrun status is visible through the KL8E-compatible interface.
+
+### 9.4 Reader Run
+
+On the PDP-8/E, the KL8-E advances the Teletype's paper-tape reader through its reader enable leads. To read a character, "the control de-energizes a relay in the Teletype unit to release the tape feed latch". The latch then "stops tape motion only when a complete character has been sensed, and before sensing of the next character is started" (PDP-8/E Small Computer Handbook, 1973, KL8-E, pp. 6-55 and 6-56). Reader characters arrive through the keyboard receive register, like keyboard characters.
+
+The controller holds one reader-run bit and presents it on its reader-run output to an attached reader. While reader run is set, the reader may send one character.
+
+Reader run is set by:
+
+- `KCC`, at TP2
+- `KRB`, at TP3
+
+Each sets it at the TP where it clears the keyboard flag. The Handbook: KCC "clears the keyboard flag and AC and sets the reader run flip-flop", and KRB "also sets the reader run flip-flop to begin assembly of another character" (PDP-8/E Small Computer Handbook, 1973, KL8-E, pp. 6-56 and 6-57). KCF clears the keyboard flag "without setting the reader run flip-flop" (p. 6-56). KSF, KRS, KIE, and the device 04 IOTs do not change reader run.
+
+Reader run is cleared by:
+
+- the start of a character's reception
+- /INITIALIZE (section 8)
+
+The Handbook does not say when reader run clears. Clearing it when a character starts to arrive is inferred from the tape feed latch, which lets one character through for each release. If a character starts to arrive at the same TP as KCC or KRB sets reader run, reader run is set: the program's request stands for the next character.
+
+A character from the keyboard and a character from the reader set the keyboard flag in the same way. The Handbook: "The keyboard can also load characters into the TTI register provided the reader is deactivated" (p. 6-56). Which source the terminal sends is outside this contract.
 
 ---
 
@@ -222,11 +252,11 @@ No receive-overrun status is visible through the KL8E-compatible interface.
 |---:|---|---|
 | `6030` | KCF | Clear keyboard flag |
 | `6031` | KSF | Request skip when keyboard flag is set |
-| `6032` | KCC | Clear AC and clear keyboard flag |
+| `6032` | KCC | Clear AC, clear keyboard flag, and set reader run |
 | `6033` | Undefined | Ignore |
 | `6034` | KRS | OR keyboard receive register into AC |
 | `6035` | KIE | Load shared interrupt enable from `AC[0]` |
-| `6036` | KRB | Clear AC, read keyboard receive register, and clear keyboard flag |
+| `6036` | KRB | Clear AC, read keyboard receive register, clear keyboard flag, and set reader run |
 | `6037` | Undefined | Ignore |
 
 ---
@@ -240,6 +270,8 @@ At TP2:
 ```text
 KEYBOARD_FLAG <- 0
 ```
+
+KCF does not set reader run (section 9.4).
 
 ### 11.2 Response Signals
 
@@ -282,6 +314,7 @@ At TP2:
 ```text
 AC <- 0
 KEYBOARD_FLAG <- 0
+READER_RUN <- 1
 ```
 
 KCC does not transfer the keyboard receive register.
@@ -368,6 +401,7 @@ At TP3:
 ```text
 AC <- AC OR DB
 KEYBOARD_FLAG <- 0
+READER_RUN <- 1
 ```
 
 The character represented by the keyboard receive register is consumed at TP3. AC was cleared at TP2, so AC receives the character.
@@ -598,6 +632,8 @@ The controller may set:
 - keyboard flag when a complete input character becomes visible
 - teleprinter flag when the accepted output operation completes
 
+The controller clears reader run when a character starts to arrive (section 9.4).
+
 The implementation-specific synchronization mechanism is outside this contract.
 
 ---
@@ -615,8 +651,8 @@ The interrupt service routine identifies the requesting interface using the cont
 The interrupt service routine clears or services the keyboard interrupt condition using the existing keyboard operations:
 
 - KCF clears the keyboard flag without reading the keyboard receive register.
-- KCC clears the keyboard flag and clears `AC` without reading the keyboard receive register.
-- KRB reads the keyboard receive register and clears the keyboard flag.
+- KCC clears the keyboard flag and clears `AC` without reading the keyboard receive register, and sets reader run.
+- KRB reads the keyboard receive register, clears the keyboard flag, and sets reader run.
 
 KRS reads the keyboard receive register without clearing the keyboard flag. Therefore, KRS alone does not remove a keyboard interrupt condition.
 
@@ -680,7 +716,7 @@ The controller implementation must satisfy this contract but may choose its own:
 - internal state machines
 - UART technology
 - physical terminal interface
-- flow-control mechanism
+- flow-control mechanism, other than the reader-run output
 - baud-rate handling
 - framing
 - electrical representation
