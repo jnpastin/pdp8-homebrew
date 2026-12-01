@@ -15,9 +15,10 @@ one process, and about 12,000 per process with every core busy:
 - `short`: D0CC to D0JC (0.7 to 4.6 million instructions each) and D1EC (10.3 million). About
   15 minutes, bounded by D1EC.
 - `all`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
-  million), D1AA (127 million), and D2AB PRG0 (about 32 million), whose timing routines then run on
-  the microcoded CPU rather than only on the reference model (test_d2ab_timing.py). About 2 to 3
-  hours, bounded by D1AA and D1BC.
+  million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
+  the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
+  with the loop-back jumper, at 1200 baud (12.1 million) and 110 baud (145.2 million). About 3 to 4
+  hours, bounded by D2AB PRG1 at 110 baud.
 
 Not run: D2CA, which needs a PC8-E reader/punch model and has no write-up
 (sim/test_programs/README.md).
@@ -129,6 +130,8 @@ LONG = (
     ("d1bc", 165_000_000, "marker"),        # first pass "5" after 125,006,147 instructions
     ("d1aa", 165_000_000, "marker"),        # first "5" after 127,159,300 instructions
     ("d2ab-prg0", 60_000_000, "end halt"),  # about 32 million
+    ("d2ab-prg1", 16_000_000, "end halt"),  # 12,125,333 instructions
+    ("d2ab-prg1-110", 189_000_000, "end halt"),  # 145,221,908 instructions
 )
 
 

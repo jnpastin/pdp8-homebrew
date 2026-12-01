@@ -36,4 +36,4 @@ The system suite is much faster under PyPy. Long runs are opt-in:
 |---|---|
 | `PDP8_LONG_TESTS=1` | the MAINDEC-8E-D2AB timing routines on the reference model |
 | `PDP8_FULL_PASSES=short` | complete passes of D0CC to D0JC and D1EC in lock-step (about 15 minutes) |
-| `PDP8_FULL_PASSES=all` | also D1HA, D1FB, D1BC, D1AA, and D2AB (about 2 to 3 hours) |
+| `PDP8_FULL_PASSES=all` | also D1HA, D1FB, D1BC, D1AA, and D2AB PRG0 and PRG1 (about 3 to 4 hours) |

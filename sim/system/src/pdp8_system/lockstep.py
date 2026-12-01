@@ -57,10 +57,13 @@ def reference_from(machine: Machine) -> Reference:
     ref.timing = dict(machine.cpu.timing)        # the simulator's durations; the reference
                                                  # model's own major states (model.py)
     ref.elapsed_ns = machine.cpu.elapsed_ns
-    ref.devices = [_reference_device(d) for d in machine.devices]
+    by_identity = {}
+    ref.devices = []
+    for device in machine.devices:
+        by_identity[id(device)] = _reference_device(device, by_identity)
+        ref.devices.append(by_identity[id(device)])
     arbiter = machine.dma
     if arbiter is not None:
-        by_identity = {id(d): r for d, r in zip(machine.devices, ref.devices)}
         ref.dma_controllers = [by_identity[id(c)] for c in arbiter.controllers]
         ref.burst_limits = dict(arbiter.burst_limits)
         ref.default_burst_limit = arbiter.default_burst_limit
@@ -71,11 +74,16 @@ def reference_from(machine: Machine) -> Reference:
     return ref
 
 
-def _reference_device(device):
+def _reference_device(device, by_identity):
+    """The reference model's counterpart; `by_identity` maps the devices listed before it."""
     if type(device).__name__ == "KL8E":
         return ReferenceKL8E.from_state(device.state())
     if type(device).__name__ == "DmaTestMaster":       # test equipment: the same model in both
         return copy.deepcopy(device)
+    if type(device).__name__ == "LoopbackJumper":     # test equipment, wired to the reference KL8E
+        if id(device.kl8e) not in by_identity:
+            raise Divergence("a loop-back jumper must follow its KL8E in the device list")
+        return copy.deepcopy(device, {id(device.kl8e): by_identity[id(device.kl8e)]})
     raise Divergence(f"no reference model for controller {type(device).__name__}")
 
 

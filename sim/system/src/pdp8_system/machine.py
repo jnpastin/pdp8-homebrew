@@ -13,10 +13,10 @@ from pdp8_cpu.cpu import Cpu, TraceRecord
 from pdp8_cpu.errors import ImageError, SimError
 from pdp8_cpu.design import DESIGN
 from pdp8_cpu.images import ControlStore
-from pdp8_io import KL8E, DmaArbiter, DmaTestMaster
+from pdp8_io import KL8E, DmaArbiter, DmaTestMaster, LoopbackJumper
 from pdp8_memory import Memory
 
-__all__ = ["KL8E", "DmaArbiter", "DmaTestMaster", "Machine", "SimError", "TraceRecord", "load_store"]
+__all__ = ["KL8E", "DmaArbiter", "DmaTestMaster", "LoopbackJumper", "Machine", "SimError", "TraceRecord", "load_store"]
 
 _STORE_CACHE: dict = {}
 
