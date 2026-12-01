@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pdp8_system.lockstep import Lockstep
-from pdp8_system.machine import KL8E, Machine, load_store
+from pdp8_system.lockstep import Divergence, Lockstep
+from pdp8_system.machine import KL8E, LoopbackJumper, Machine, load_store
 
 HLT, NOP = 0o7402, 0o7000
 
@@ -98,6 +98,28 @@ class Interrupts(unittest.TestCase):
         kl = KL8E()
         run({(0, 0o200): [0o7200, 0o6035, 0o6040, 0o6007, HLT]}, kl)
         self.assertEqual((kl.teleprinter_flag, kl.interrupt_enable), (0, 1))
+
+
+class Loopback(unittest.TestCase):
+    """The KL8E with its output jumpered to its input (LoopbackJumper), as D2AB PRG1 runs it."""
+
+    def test_a_sent_character_is_received(self):
+        # TAD char; TLS; KSF; JMP .-1; KRB; HLT. The character returns when the teleprinter flag
+        # sets; the reference model's KL8E receives it at the same instruction.
+        kl = KL8E(baud=1200)
+        m = Machine(load_store(), devices=[kl, LoopbackJumper(kl)])
+        m.deposit_block(0o200, [0o1210, 0o6046, 0o6031, 0o5202, 0o6036, HLT])
+        m.deposit_block(0o210, [0o0301])
+        m.load_address(0o200)
+        m.start()
+        Lockstep(m).run(20_000)
+        self.assertEqual((m.state["AC"], m.state["PC"], kl.keyboard_flag, kl.printed), (0o301, 0o206, 0, [0o301]))
+
+    def test_the_jumper_follows_its_kl8e(self):
+        kl = KL8E(baud=1200)
+        m = Machine(load_store(), devices=[LoopbackJumper(kl), kl])
+        with self.assertRaises(Divergence):
+            Lockstep(m)
 
 
 if __name__ == "__main__":

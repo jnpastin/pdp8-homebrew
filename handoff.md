@@ -35,8 +35,8 @@ There is one control design. Its maintained artifacts are in `rom/microcode/`, a
    |---|---|
    | `run_pipeline.py --dry-run` | "Clean: no warnings, nothing pending" |
    | packed images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
-   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 36) |
-   | system suite under PyPy | 92 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
+   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 44) |
+   | system suite under PyPy | 94 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
    | `timing_budget.py` | 2,551 checks, 0 failing; main-memory access limit 168.7 ns |
    | `check_links.py` | 0 bad |
 
@@ -84,7 +84,7 @@ Take these in order unless the user says otherwise. Propose each piece and wait 
 
 ### 4.1 Simulator: I/O
 
-- **D2AB beyond PRG0.** PRG0 passes in lock-step. The other programs need test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs (as `DmaTestMaster` does): a loop-back jumper (PRG1), a tape reader at the reader's character rate (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
+- **D2AB beyond PRG0 and PRG1.** PRG0 passes in lock-step, and PRG1 passes with the loop-back jumper (`LoopbackJumper`) at 1200 and 110 baud. The other programs need more test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs, as the jumper and `DmaTestMaster` do: a tape reader at the reader's character rate (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). A looped-back character reaches the receive register when the teleprinter flag sets: PRG1 routine 12 reads KRB right after TSF, with no KSF. That point is inferred from the program; check it against the KL8-E's own documentation when it is at hand. The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
 - **The PC8E and D2CA.** Write the PC8E model from [`docs/07-io/10-controllers/02-pc8e-paper-tape.md`](docs/07-io/10-controllers/02-pc8e-paper-tape.md), with its reference-model counterpart and unit tests. D2CA has no write-up in the archive; ask the user whether to reverse-engineer it before starting.
 - **Then the RK8E and OS/8** ([`docs/07-io/10-controllers/03-rk8e-storage.md`](docs/07-io/10-controllers/03-rk8e-storage.md)), with the RK8E diagnostics and the DECX8 RK8 modules as the DEC validation, including DMA.
 
@@ -92,7 +92,6 @@ Take these in order unless the user says otherwise. Propose each piece and wait 
 
 Raise these with the user; do not resolve them alone.
 
-- **Flags' "Consumed By" lists:** `EAI` lists `MB_INC` and `MEM_WRITE_FROM_MB`, and `MBZ` lists `PC_INC`, though each reaches them only through a derived flag; `IR_INDIRECT` omits its FETCH TS4 sequencing use ([Primitive Flags](docs/04-control/10-control-input-definitions/01-flags.md); Control Input Index §7). It is a parsed document: diff the artifacts.
 - **Repeated DMA drive states:** [Interface and Ownership Control](docs/04-control/30-direct-control-definitions/02-interface-and-ownership-control.md) §5.2 and §5.4 state the same DMA drive states under two headings. Merging them changes the parsed artifacts.
 - **Long sentences:** about a dozen sentences in `docs/` run over the conventions' 40 words (Documentation Conventions §3.2).
 - **KEY CONTROL and INT INHIBIT:** on the KM8-E, console loads (KEY CONTROL) also set INT INHIBIT (PDP-8/E Maintenance Manual, volume 2, §2.10.1, p. 2-11). Check the console docs against it when the front panel is designed.
@@ -140,7 +139,7 @@ python -I -X utf8 tools/timing-budget/src/timing_budget.py
 python -I tools/doc-checks/src/check_links.py
 ```
 
-`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (2 to 3 hours under PyPy). It keeps the system from sleeping for the whole run, prints each program's result as it finishes, and prints a status every minute in between. `PDP8_LONG_TESTS=1` adds the D2AB timing routines on the reference model.
+`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (3 to 4 hours under PyPy, bounded by D2AB PRG1 at 110 baud). It keeps the system from sleeping for the whole run, prints each program's result as it finishes, and prints a status every minute in between. `PDP8_LONG_TESTS=1` adds the D2AB timing routines on the reference model.
 
 ### 6.3 Testing a change in scratch
 

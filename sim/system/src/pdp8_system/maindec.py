@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 from .lockstep import Lockstep, disassemble
-from .machine import KL8E, Machine, load_store
+from .machine import KL8E, LoopbackJumper, Machine, load_store
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -46,6 +46,7 @@ class Diagnostic:
     info_lines: tuple = ()             # regexes for whole lines of information, not errors
     pass_halts: frozenset = frozenset()  # PC after a documented end-of-program halt: the run passed
     kl8e_baud: int | None = None       # model the Teletype line at this baud rate (KL8E timing)
+    loopback: bool = False             # the KL8E's output is jumpered to its input (LoopbackJumper)
     jump_to_self_errors: bool = False  # a JMP to its own address that keeps looping is an error (§6)
     printout_halts: bool = False       # every error printout is followed by a halt (§6), so the
                                        # halt alone is the error; other text is not judged
@@ -106,6 +107,19 @@ DIAGNOSTICS = {
                             switches=0o0000, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
                             pass_halts=frozenset({0o0301}), kl8e_baud=110, printout_halts=True),
+    # §4.3: PRG1 tests the EIA logic with output jumpered to input (§7.3). SR = 0001 starts it;
+    # halts and pass as PRG0. It runs at any EIA rate (§7.1); 1200 baud is the shortest run, and
+    # 110 baud the only one with an 11-bit frame.
+    "d2ab-prg1": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG1 (EIA loop-back, 1200 baud)",
+                            switches=0o0001, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o1200)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=1200, loopback=True,
+                            printout_halts=True),
+    "d2ab-prg1-110": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG1 (EIA loop-back, 110 baud)",
+                                switches=0o0001, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                                continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                                pass_halts=frozenset({0o0301}), kl8e_baud=110, loopback=True,
+                                printout_halts=True),
     # §4.1: start at 0200 (IF = DF = 0); it types a banner and "SETUP SR & CONT" and halts (at
     # 2634); then SR06-08 = 0 and SR09-11 = 7 select stacks 0-7, and CONTINUE. It reports the stacks
     # it found and selected (STACK_INFO; observed "8 STACKS IN THIS SYSTEM") and tests in silence.
@@ -169,7 +183,7 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
     """A machine with the program loaded and started as its write-up directs."""
     d = DIAGNOSTICS[name]
     kl = KL8E(baud=d.kl8e_baud)
-    m = Machine(load_store(), devices=[kl])
+    m = Machine(load_store(), devices=[kl, LoopbackJumper(kl)] if d.loopback else [kl])
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
     for address, value in d.deposits:

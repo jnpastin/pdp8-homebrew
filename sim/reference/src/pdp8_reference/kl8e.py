@@ -45,6 +45,13 @@ class KL8E:
         self.output_countdown = None
         self.output_due = None
 
+    def type_character(self, char: int):
+        """A character arrives at an instruction boundary (KL8E §25). Ignored while the previous one
+        is pending (§9.3), as in the timing-state model."""
+        if not self.keyboard_flag:
+            self.keyboard_buffer = char & 0o377
+            self.keyboard_flag = 1
+
     def interrupt_request(self) -> bool:
         return bool(self.interrupt_enable and (self.keyboard_flag or self.teleprinter_flag))
 

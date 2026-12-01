@@ -29,8 +29,16 @@ How output completes is outside the controller contract (§17.4). The model comp
 
 `pdp8_io.DmaTestMaster` is test equipment, not a device model. It performs a queue of prepared single-word transfers, loaded by `load()` or at an instruction boundary by `schedule`, and follows the DMA controller contract: it requests only while its next transfer is prepared, completes one word per selection, and deasserts after its last word before the TP3 update. It has no IOTs or interrupt. The DMA logic is validated against real devices later, with the RK8E diagnostics and the DECX8 RK8 exerciser.
 
-## 5. Testing
+## 5. Loop-Back Jumper
+
+`pdp8_io.LoopbackJumper(kl8e)` is test equipment, not a device model: the jumper from the KL8-E's EIA output to its input that MAINDEC-8E-D2AB PRG1 needs (write-up §4.3, §7.3). It follows its KL8E in the device list and has no IOTs or interrupt. At each instruction boundary it notices a character the KL8E has started on the line, and delivers it with `type_character()` at the first boundary at or after `receive_bits` bit times from the start bit. A character that arrives while the keyboard flag is set is discarded (KL8E §9.3).
+
+`receive_bits` defaults to the KL8E's `flag_bits`, so the character reaches the receive register at the boundary where the teleprinter flag sets. D2AB requires no later: PRG1 routine 12 waits on TSF and then reads with KRB, without a KSF. The write-up does not give the KL8-E's receive timing, so this point is inferred from the program. Lock-step gives the reference model its own jumper, wired to the reference model's KL8E.
+
+## 6. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
+
+`tests/test_loopback.py` drives a KL8E and its jumper with no CPU: when a character arrives, a character waiting for the line, discard while the flag is set, and the frame at 110 baud.
 
 `tests/test_dma.py` drives the arbiter and the test master with no CPU, checking DMA Arbitration's enable, aggregation, selection, non-preemption, burst-limit and fairness, and initialization rules, and the master's request timing. DMA through the control store is tested in lock-step in `sim/system/tests/test_dma.py`.
