@@ -3,7 +3,8 @@
 from .bus import BusView, Response
 from .dma import DmaArbiter, DmaTestMaster
 from .kl8e import KL8E
+from .keyboard import Keyboard
 from .loopback import LoopbackJumper
 from .tape_reader import BINARY_COUNT_PATTERN, PaperTapeReader
 
-__all__ = ["KL8E", "BusView", "DmaArbiter", "DmaTestMaster", "LoopbackJumper", "PaperTapeReader", "BINARY_COUNT_PATTERN", "Response"]
+__all__ = ["KL8E", "BusView", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "BINARY_COUNT_PATTERN", "Response"]

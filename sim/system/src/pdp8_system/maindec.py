@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 from .lockstep import Lockstep, disassemble
-from .machine import BINARY_COUNT_PATTERN, KL8E, LoopbackJumper, Machine, PaperTapeReader, load_store
+from .machine import BINARY_COUNT_PATTERN, KL8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader, load_store
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -30,6 +30,16 @@ BEL, NUL, RUBOUT, CR, LF = 0o207, 0o000, 0o377, 0o215, 0o212
 NEWLINE = frozenset({CR, LF})
 # Lines D1FB and D1BC type after setup, reporting the memory they found and will test.
 STACK_INFO = (r"\d STACKS IN THIS SYSTEM", r"STACKS SEL'D ARE( \d)* ?", r"PROG WILL (NOT )?RELOCATE")
+
+
+def teletype(text: str) -> bytes:
+    """The codes an ASR33 keyboard sends for `text`: 7-bit ASCII with bit 8 set ("A" is 301)."""
+    return bytes(0o200 | ord(c) for c in text)
+
+
+def d2ab_line(characters: str) -> str:
+    """A line of D2AB PRG11's printout: 24 groups of the three characters typed (observed)."""
+    return characters * 24 + "\r\n"
 
 
 @dataclass(frozen=True)
@@ -53,6 +63,11 @@ class Diagnostic:
     stop_reads: int | None = None      # after the reader has started this many characters, SR0 = 1
     count_halts: frozenset = frozenset()  # PC after the halt SR0 = 1 asks for, with the program's
                                        # accumulated error count in AC: AC = 0 is a pass
+    keys: tuple = ()                   # the operator's typing (Keyboard): (prompt, keys) steps
+    sr_steps: tuple = ()               # (prompt, SR): SR set once the prompt has printed, in order
+    expected: tuple = ()               # texts that must print, in order: the user's check of the
+                                       # printout; one missing is a failure
+    expected_ends: bool = False        # the last expected text ends the run, which passed
     jump_to_self_errors: bool = False  # a JMP to its own address that keeps looping is an error (§6)
     printout_halts: bool = False       # every error printout is followed by a halt (§6), so the
                                        # halt alone is the error; other text is not judged
@@ -148,6 +163,33 @@ DIAGNOSTICS = {
                                   switches=0o0010, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                                   kl8e_baud=110, reader_tape=BINARY_COUNT_PATTERN, running_switches=0o0500,
                                   stop_reads=768, count_halts=frozenset({0o5720}), printout_halts=True),
+    # §4.8: PRG6 types its title and halts at 0236 for its options. Routine 0 asks for a key and
+    # checks that KSF skips on its flag; routine 1 echoes each key and routine 2 types its octal
+    # code, each until RUBOUT (§8.7); then the end halt. The user checks that the printout matches
+    # the keys (§4.8 note): here the echo must be the keys and the octal lines their codes.
+    # 10.8 million instructions.
+    "d2ab-prg6": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG6 (keyboard)",
+                            switches=0o0006, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=110,
+                            keys=(("PRESS A KEY", teletype("K")),
+                                  ("RUBOUT ENDS ROUTINE.", teletype("PDP-8/E") + bytes([RUBOUT])),
+                                  ("RUBOUT ENDS ROUTINE.", teletype("8E") + bytes([RUBOUT]))),
+                            expected=("KYBD TEST", "PRESS A KEY", "ECHO TEST", "PDP-8/E",
+                                      "OCTAL EQUIVALENT TEST", "0270", "0305", "0377"),
+                            printout_halts=True),
+    # §4.11: PRG11 asks for three characters and a fourth: RUBOUT for lines at full speed, any
+    # other for random stalls between characters. It types lines of the three until SR0 = 1, then
+    # asks again when the line is done. Here a line of ABC at full speed, then SR0, and a line of
+    # XYZ with stalls ends the run. It has no halts. 14 million instructions.
+    "d2ab-prg11": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG11 (printer exerciser)",
+                             switches=0o0011, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)), kl8e_baud=110,
+                             keys=(("TYPE IN DATA :", teletype("ABC") + bytes([RUBOUT])),
+                                   ("TYPE IN DATA :", teletype("XYZ "))),
+                             sr_steps=((d2ab_line("ABC"), 0o4000), ("TYPE IN DATA :", 0o0000)),
+                             expected=("PRINTER EXERCISER", d2ab_line("ABC"), "TYPE IN DATA :",
+                                       d2ab_line("XYZ")),
+                             expected_ends=True, printout_halts=True),
     # §4.12: PRG12 punches the binary count pattern test tape until stopped (§8.11). It has no
     # documented halt; test_d2ab_tapes.py checks what it punches against BINARY_COUNT_PATTERN.
     "d2ab-prg12": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG12 (tape generator)",
@@ -188,6 +230,10 @@ def d2ab_routine(program: str, routine: int) -> Diagnostic:
 # test, the flag set within 103 ms of KCC (§6.1, halt 3706), about 5.4 million.
 DIAGNOSTICS["d2ab-prg2-r4"] = d2ab_routine("d2ab-prg2", 4)
 DIAGNOSTICS["d2ab-prg2-r5"] = d2ab_routine("d2ab-prg2", 5)
+# PRG6 routine 1: the echo test alone, typed "PDP-8/E" and RUBOUT.
+DIAGNOSTICS["d2ab-prg6-r1"] = replace(
+    d2ab_routine("d2ab-prg6", 1), keys=(("RUBOUT ENDS ROUTINE.", teletype("PDP-8/E") + bytes([RUBOUT])),),
+    expected=("ECHO TEST", "PDP-8/E"))
 
 
 @dataclass
@@ -200,15 +246,17 @@ class Outcome:
     continued: int = 0                 # documented halts continued from
     completed: bool = False            # stopped at a documented end-of-program halt
     error_text: list = field(default_factory=list)
+    missing: str | None = None         # the first expected text not printed
 
     @property
     def passed(self) -> bool:
-        return self.halt is None and not self.error_text
+        return self.halt is None and not self.error_text and self.missing is None
 
     def summary(self) -> str:
         status = "PASS" if self.passed else "FAIL"
         detail = (f"halt {self.halt}" if self.halt else
-                  f"error printout {text(self.error_text)!r}" if self.error_text else "")
+                  f"error printout {text(self.error_text)!r}" if self.error_text else
+                  f"not printed {self.missing!r}" if self.missing is not None else "")
         return (f"{self.name}: {status} after {self.steps} instructions, {self.markers} pass markers"
                 + (f"; {detail}" if detail else "") + f"; printed {text(self.printed)[:120]!r}")
 
@@ -241,6 +289,8 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
         devices.append(LoopbackJumper(kl))
     if d.reader_tape is not None:
         devices.append(PaperTapeReader(kl, d.reader_tape))
+    if d.keys:
+        devices.append(Keyboard(kl, d.keys))
     m = Machine(load_store(), devices=devices)
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
@@ -261,6 +311,8 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
     m, kl = prepare(name, seed)
     reader = next((x for x in m.devices if isinstance(x, PaperTapeReader)), None)
     running = stopping = False                 # running_switches set; SR0 set for stop_reads
+    expected = InOrder(d.expected)
+    switching = InOrder(tuple(prompt for prompt, _ in d.sr_steps))
     outcome = Outcome(name)
     stepper = _LockstepStepper(m) if lockstep else _SimStepper(m)
     seen = 0
@@ -299,6 +351,12 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
                 m.panel.sr, running = d.running_switches, True
             if d.stop_reads is not None and not stopping and reader.sent >= d.stop_reads:
                 m.panel.sr, stopping = m.panel.sr | 0o4000, True
+        for i in switching.feed(kl.printed):
+            m.panel.sr = d.sr_steps[i][1]
+        expected.feed(kl.printed)
+        if d.expected_ends and expected.done():
+            outcome.completed = True
+            break
         if halted:
             if m.state["PC"] in d.count_halts:
                 if m.state["AC"] == 0:
@@ -323,8 +381,41 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
             progress(outcome)
     if pending:
         _judge_line(d, pending, outcome)
+    expected.feed(kl.printed)
+    outcome.missing = expected.missing()
     outcome.printed = list(kl.printed)
     return outcome
+
+
+class InOrder:
+    """Texts that must print in order, each after the previous one, compared in 7 bits."""
+
+    def __init__(self, texts):
+        self.texts = tuple(texts)
+        self.found = 0                         # texts found
+        self.position = 0                      # where the next text may start
+        self.searched = 0                      # printed characters already searched
+
+    def done(self) -> bool:
+        return self.found == len(self.texts)
+
+    def missing(self):
+        return None if self.done() else self.texts[self.found]
+
+    def feed(self, printed) -> list:
+        """Search what has printed since the last call: the indexes of the texts found."""
+        found = []
+        while not self.done() and len(printed) > self.searched:
+            wanted = self.texts[self.found]
+            start = max(self.position, self.searched - len(wanted) + 1)
+            at = "".join(chr(c & 0o177) for c in printed[start:]).find(wanted)
+            if at < 0:
+                self.searched = len(printed)
+                break
+            self.position = self.searched = start + at + len(wanted)
+            found.append(self.found)
+            self.found += 1
+        return found
 
 
 def only_markers(d: Diagnostic, chars) -> bool:

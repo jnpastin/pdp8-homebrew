@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system.lockstep import Divergence, Lockstep
 from pdp8_system.machine import KL8E, LoopbackJumper, Machine, PaperTapeReader, load_store
+from pdp8_system.machine import Keyboard as TypedKeyboard   # the equipment; Keyboard names tests
 
 HLT, NOP = 0o7402, 0o7000
 
@@ -135,6 +136,32 @@ class TapeReader(unittest.TestCase):
         self.assertEqual((m.memory.read(0, 0o220), m.state["AC"], m.state["PC"]), (0o101, 0o102, 0o211))
         # The second KRB's request is still pending: the machine halted before the line was free.
         self.assertEqual((reader.sent, kl.reader_run), (2, 1))
+
+
+class ScriptedKeyboard(unittest.TestCase):
+    """The Teletype keyboard typed to a script (Keyboard), as D2AB PRG6 and PRG11 are operated."""
+
+    def test_keys_typed_after_the_prompt(self):
+        # TAD "?"; TLS; TSF; JMP .-1; KSF; JMP .-1; KRB; DCA 220; KSF; JMP .-1; KRB; HLT. The keys
+        # start once "?" has printed; the reference model's KL8E receives each at the same
+        # instruction. At 1200 baud, to keep the run short.
+        kl = KL8E(baud=1200)
+        keyboard = TypedKeyboard(kl,(("?", b"\xc1\xc2"),))
+        m = Machine(load_store(), devices=[kl, keyboard])
+        m.deposit_block(0o200, [0o1230, 0o6046, 0o6041, 0o5202, 0o6031, 0o5204, 0o6036, 0o3220,
+                                0o6031, 0o5210, 0o6036, HLT])
+        m.deposit_block(0o230, [0o0277])
+        m.load_address(0o200)
+        m.start()
+        Lockstep(m).run(60_000)
+        self.assertEqual((m.memory.read(0, 0o220), m.state["AC"], m.state["PC"]), (0o301, 0o302, 0o214))
+        self.assertEqual((kl.printed, keyboard.typed, keyboard.done()), ([0o277], 2, True))
+
+    def test_the_keyboard_follows_its_kl8e(self):
+        kl = KL8E(baud=1200)
+        m = Machine(load_store(), devices=[TypedKeyboard(kl), kl])
+        with self.assertRaises(Divergence):
+            Lockstep(m)
 
 
 class Loopback(unittest.TestCase):
