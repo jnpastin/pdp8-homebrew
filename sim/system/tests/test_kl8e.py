@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system.lockstep import Divergence, Lockstep
-from pdp8_system.machine import KL8E, LoopbackJumper, Machine, load_store
+from pdp8_system.machine import KL8E, LoopbackJumper, Machine, PaperTapeReader, load_store
 
 HLT, NOP = 0o7402, 0o7000
 
@@ -117,6 +117,24 @@ class ReaderRun(unittest.TestCase):
         kl = KL8E()
         run({(0, 0o200): [0o6032, 0o6007, HLT]}, kl)                          # KCC; CAF
         self.assertEqual(kl.reader_run, 0)
+
+
+class TapeReader(unittest.TestCase):
+    """The Teletype reader on the KL8E's reader-run output (PaperTapeReader), as D2AB PRG2 reads it."""
+
+    def test_kcc_and_krb_each_read_one_character(self):
+        # KCC; KSF; JMP .-1; KRB; DCA 220; KSF; JMP .-1; KRB; HLT. At 1200 baud, to keep the run
+        # short; the reference model's KL8E receives each character at the same instruction.
+        kl = KL8E(baud=1200)
+        reader = PaperTapeReader(kl, b"ABC")
+        m = Machine(load_store(), devices=[kl, reader])
+        m.deposit_block(0o200, [0o6032, 0o6031, 0o5201, 0o6036, 0o3220, 0o6031, 0o5205, 0o6036, HLT])
+        m.load_address(0o200)
+        m.start()
+        Lockstep(m).run(40_000)
+        self.assertEqual((m.memory.read(0, 0o220), m.state["AC"], m.state["PC"]), (0o101, 0o102, 0o211))
+        # The second KRB's request is still pending: the machine halted before the line was free.
+        self.assertEqual((reader.sent, kl.reader_run), (2, 1))
 
 
 class Loopback(unittest.TestCase):

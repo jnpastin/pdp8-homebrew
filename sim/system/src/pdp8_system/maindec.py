@@ -11,12 +11,12 @@ pass in every program except D1FB, whose "5" marks elapsed run time (its write-u
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 
 from .lockstep import Lockstep, disassemble
-from .machine import KL8E, LoopbackJumper, Machine, load_store
+from .machine import BINARY_COUNT_PATTERN, KL8E, LoopbackJumper, Machine, PaperTapeReader, load_store
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -47,6 +47,7 @@ class Diagnostic:
     pass_halts: frozenset = frozenset()  # PC after a documented end-of-program halt: the run passed
     kl8e_baud: int | None = None       # model the Teletype line at this baud rate (KL8E timing)
     loopback: bool = False             # the KL8E's output is jumpered to its input (LoopbackJumper)
+    reader_tape: bytes | None = None   # a tape loop in the Teletype reader (PaperTapeReader)
     jump_to_self_errors: bool = False  # a JMP to its own address that keeps looping is an error (§6)
     printout_halts: bool = False       # every error printout is followed by a halt (§6), so the
                                        # halt alone is the error; other text is not judged
@@ -115,6 +116,23 @@ DIAGNOSTICS = {
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
                             pass_halts=frozenset({0o0301}), kl8e_baud=1200, loopback=True,
                             printout_halts=True),
+    # §4.4, §4.5: PRG2 and PRG3 read the binary count pattern tape in the Teletype reader, on the
+    # 110-baud current loop only (§7.1). SR = 0002 or 0003 starts them; halts and pass as PRG0.
+    "d2ab-prg2": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG2 (input logic)",
+                            switches=0o0002, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=110,
+                            reader_tape=BINARY_COUNT_PATTERN, printout_halts=True),
+    "d2ab-prg3": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG3 (reader)",
+                            switches=0o0003, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=110,
+                            reader_tape=BINARY_COUNT_PATTERN, printout_halts=True),
+    # §4.12: PRG12 punches the binary count pattern test tape until stopped (§8.11). It has no
+    # documented halt; test_d2ab_tapes.py checks what it punches against BINARY_COUNT_PATTERN.
+    "d2ab-prg12": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG12 (tape generator)",
+                             switches=0o0012, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)), kl8e_baud=110,
+                             printout_halts=True),
     "d2ab-prg1-110": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG1 (EIA loop-back, 110 baud)",
                                 switches=0o0001, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                                 continue_halts=frozenset({0o0237}), continue_switches=0o0000,
@@ -135,6 +153,21 @@ DIAGNOSTICS = {
                        ignored=NEWLINE, continue_halts=frozenset({0o2633}), continue_switches=0o0007,
                        preamble=True, info_lines=STACK_INFO),
 }
+
+
+def d2ab_routine(program: str, routine: int) -> Diagnostic:
+    """One routine of a D2AB program (§4.2-§4.5 SR options): at the 0236 halt, SR1 = 1 selects the
+    routine in SR6-11 and SR0 = 1 halts at its end (0324, §5.1). Selected, the routine repeats and
+    the program never reaches its end halt, so the first routine-end halt is the pass."""
+    d = DIAGNOSTICS[program]
+    return replace(d, title=f"{d.title}, routine {routine:o}", continue_switches=0o6000 | routine,
+                   pass_halts=frozenset({0o0325}))
+
+
+# PRG2 routine 4: the reader's interrupt (§8.3), about 98,000 instructions. Routine 5: the timing
+# test, the flag set within 103 ms of KCC (§6.1, halt 3706), about 5.4 million.
+DIAGNOSTICS["d2ab-prg2-r4"] = d2ab_routine("d2ab-prg2", 4)
+DIAGNOSTICS["d2ab-prg2-r5"] = d2ab_routine("d2ab-prg2", 5)
 
 
 @dataclass
@@ -183,7 +216,12 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
     """A machine with the program loaded and started as its write-up directs."""
     d = DIAGNOSTICS[name]
     kl = KL8E(baud=d.kl8e_baud)
-    m = Machine(load_store(), devices=[kl, LoopbackJumper(kl)] if d.loopback else [kl])
+    devices = [kl]
+    if d.loopback:
+        devices.append(LoopbackJumper(kl))
+    if d.reader_tape is not None:
+        devices.append(PaperTapeReader(kl, d.reader_tape))
+    m = Machine(load_store(), devices=devices)
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
     for address, value in d.deposits:
