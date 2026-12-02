@@ -103,6 +103,12 @@ class TeletypeReader(unittest.TestCase):
         outcome = maindec.run("d2ab-prg2-r4", 150_000)
         self.assertTrue(outcome.completed and outcome.passed, outcome.summary())
 
+    def test_prg10_with_random_stalls(self):
+        # §4.10: halt on error (SR5) set once it is running. Its first loop of the tape is not
+        # checked, so a bounded run allows no halt; the full passes check two loops.
+        outcome = maindec.run("d2ab-prg10", 150_000)
+        self.assertTrue(outcome.passed and outcome.steps == 150_000, outcome.summary())
+
 
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
