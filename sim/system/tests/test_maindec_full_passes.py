@@ -12,16 +12,18 @@ otherwise a new line each minute. The system is kept from sleeping for the whole
 going while unattended (stay_awake). Lock-step runs about 22,000 instructions/s in
 one process, and about 12,000 per process with every core busy:
 
-- `short`: D0CC to D0JC (0.7 to 4.6 million instructions each) and D1EC (10.3 million). About
-  15 minutes, bounded by D1EC.
+- `short`: D0CC to D0JC (0.7 to 4.6 million instructions each), D1EC (10.3 million), and D2AB
+  PRG2 routine 5, the reader timing test (5.4 million). About 15 minutes, bounded by D1EC.
 - `all`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
   million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
   the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
-  with the loop-back jumper, at 1200 baud (12.1 million) and 110 baud (145.2 million). About 3 to 4
+  with the loop-back jumper, at 1200 baud (12.1 million) and 110 baud (145.2 million), and D2AB
+  PRG2 with the Teletype reader (75.3 million). About 3 to 4
   hours, bounded by D2AB PRG1 at 110 baud.
 
 Not run: D2CA, which needs a PC8-E reader/punch model and has no write-up
-(sim/test_programs/README.md).
+(sim/test_programs/README.md); and D2AB PRG3 (487.6 million instructions, about 10 hours),
+a one-off run: maindec.run("d2ab-prg3", 640_000_000).
 """
 
 import contextlib
@@ -123,6 +125,7 @@ SHORT = (
     ("d0ib", 4_900_000, "marker"),
     ("d0jc", 6_000_000, "marker"),
     ("d1ec", 13_500_000, "marker"),         # first "EC" after 10,335,681 instructions
+    ("d2ab-prg2-r5", 7_100_000, "end halt"),  # 5,429,450 instructions: the reader timing test
 )
 LONG = (
     ("d1ha", 120_000_000, "marker"),        # first bell after 92,510,728 instructions
@@ -132,6 +135,7 @@ LONG = (
     ("d2ab-prg0", 60_000_000, "end halt"),  # about 32 million
     ("d2ab-prg1", 16_000_000, "end halt"),  # 12,125,333 instructions
     ("d2ab-prg1-110", 189_000_000, "end halt"),  # 145,221,908 instructions
+    ("d2ab-prg2", 98_000_000, "end halt"),  # 75,323,226 instructions, with the Teletype reader
 )
 
 

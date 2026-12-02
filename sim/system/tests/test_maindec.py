@@ -95,6 +95,15 @@ class InstructionTest2(unittest.TestCase):
 
 
 
+class TeletypeReader(unittest.TestCase):
+    """MAINDEC-8E-D2AB PRG2 routine 4 with the binary count pattern tape in the Teletype reader: the
+    reader's flag interrupts, and no other device does (§8.3). About 98,000 instructions."""
+
+    def test_prg2_routine_4(self):
+        outcome = maindec.run("d2ab-prg2-r4", 150_000)
+        self.assertTrue(outcome.completed and outcome.passed, outcome.summary())
+
+
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
 

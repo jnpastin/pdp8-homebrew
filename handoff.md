@@ -35,8 +35,8 @@ There is one control design. Its maintained artifacts are in `rom/microcode/`, a
    |---|---|
    | `run_pipeline.py --dry-run` | "Clean: no warnings, nothing pending" |
    | packed images | 40 datapath bits in 5 devices, a 7-bit sequencer slice, 105,411 verified address checks |
-   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 50) |
-   | system suite under PyPy | 96 tests OK, 2 skipped (the long D2AB timing test and the opt-in full passes) |
+   | `python sim/run_all_tests.py --quick` | "All suites passed": the tool tests, the link check, and the unit suites (cpu 141, memory 3, reference 18, io 60) |
+   | system suite under PyPy | 99 tests OK, 3 skipped (the long D2AB timing and tape tests, and the opt-in full passes) |
    | `timing_budget.py` | 2,551 checks, 0 failing; main-memory access limit 168.7 ns |
    | `check_links.py` | 0 bad |
 
@@ -84,7 +84,7 @@ Take these in order unless the user says otherwise. Propose each piece and wait 
 
 ### 4.1 Simulator: I/O
 
-- **D2AB beyond PRG0 and PRG1.** PRG0 passes in lock-step, and PRG1 passes with the loop-back jumper (`LoopbackJumper`) at 1200 and 110 baud. The other programs need more test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs, as the jumper and `DmaTestMaster` do: a paper-tape reader on the KL8E's reader-run output ([KL8E §9.4](docs/07-io/10-controllers/01-kl8e-uart.md#94-reader-run); both KL8E models implement it), sending a character at the line rate after each KCC or KRB (PRG2, PRG3, PRG10), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4, PRG5, PRG12). A looped-back character reaches the receive register when the teleprinter flag sets: PRG1 routine 12 reads KRB right after TSF, with no KSF. That point is inferred from the program; check it against the KL8-E's own documentation when it is at hand. The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
+- **D2AB beyond PRG0 to PRG3.** In lock-step, PRG0 passes; PRG1 passes with the loop-back jumper (`LoopbackJumper`) at 1200 and 110 baud; PRG2 passes with the paper-tape reader (`PaperTapeReader`) on the KL8E's reader-run output ([KL8E §9.4](docs/07-io/10-controllers/01-kl8e-uart.md#94-reader-run)), reading the binary count pattern tape loop (`BINARY_COUNT_PATTERN`, as PRG12 punches it). PRG3 passes in lock-step as a one-off run (487.6 million instructions, about 11 hours), outside the full passes. The other programs need more test equipment around the unchanged KL8E model, injecting inputs at instruction boundaries so the reference model's KL8E sees the same inputs: PRG10 (the reader, with its halt-on-error option set once it is running), a punch-to-reader loop (PRG5, PRG7), scripted keystrokes (PRG6, PRG11), and output capture (PRG4). A looped-back or read character reaches the receive register when the teleprinter flag sets: PRG1 routine 12 reads KRB right after TSF, with no KSF. That point, and the reader starting at the first boundary after KCC or KRB, are inferred; the Small Computer Handbook's KL8-E pages (6-55 to 6-57) give neither. The write-up is in `sim/test_programs/maindec-8e-d2ab/` (§4 procedure, §5.1 and §6.1 halts, §7 tapes).
 - **The PC8E and D2CA.** Write the PC8E model from [`docs/07-io/10-controllers/02-pc8e-paper-tape.md`](docs/07-io/10-controllers/02-pc8e-paper-tape.md), with its reference-model counterpart and unit tests. D2CA has no write-up in the archive; ask the user whether to reverse-engineer it before starting.
 - **Then the RK8E and OS/8** ([`docs/07-io/10-controllers/03-rk8e-storage.md`](docs/07-io/10-controllers/03-rk8e-storage.md)), with the RK8E diagnostics and the DECX8 RK8 modules as the DEC validation, including DMA.
 
@@ -139,7 +139,7 @@ python -I -X utf8 tools/timing-budget/src/timing_budget.py
 python -I tools/doc-checks/src/check_links.py
 ```
 
-`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (3 to 4 hours under PyPy, bounded by D2AB PRG1 at 110 baud). It keeps the system from sleeping for the whole run, prints each program's result as it finishes, and prints a status every minute in between. `PDP8_LONG_TESTS=1` adds the D2AB timing routines on the reference model.
+`PDP8_FULL_PASSES=all` runs every MAINDEC to a full pass (3 to 4 hours under PyPy, bounded by D2AB PRG1 at 110 baud). It keeps the system from sleeping for the whole run, prints each program's result as it finishes, and prints a status every minute in between. `PDP8_LONG_TESTS=1` adds the D2AB timing routines and the PRG12 tape check on the reference model.
 
 ### 6.3 Testing a change in scratch
 

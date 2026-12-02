@@ -35,9 +35,17 @@ How output completes is outside the controller contract (§17.4). The model comp
 
 `receive_bits` defaults to the KL8E's `flag_bits`, so the character reaches the receive register at the boundary where the teleprinter flag sets. D2AB requires no later: PRG1 routine 12 waits on TSF and then reads with KRB, without a KSF. The write-up does not give the KL8-E's receive timing, so this point is inferred from the program. Lock-step gives the reference model its own jumper, wired to the reference model's KL8E.
 
-## 6. Testing
+## 6. Paper-Tape Reader
+
+`pdp8_io.PaperTapeReader(kl8e, tape, loop)` is test equipment, not a device model: the Teletype's low-speed paper-tape reader on the KL8E's reader-run output, which MAINDEC-8E-D2AB PRG2, PRG3, and PRG10 read (write-up §4.4, §4.5, §4.10). It follows its KL8E in the device list and has no IOTs or interrupt. At each instruction boundary, while `reader_run` is set and the line is free, it starts the next tape character and calls `reception_started()`. The character reaches the receive register at the loop-back jumper's receive point, and the line stays busy for a whole frame, so the reader runs at most at the line's character rate (10 per second at 110 baud). Starting at the first boundary after reader run sets is inferred; the Teletype's delay is not documented, and D2AB PRG2 routine 5 requires the flag within 103 ms of KCC.
+
+`pdp8_io.BINARY_COUNT_PATTERN` is D2AB's binary count pattern test tape (§7.2), which is not in the archive: 000 to 377 in order, as D2AB PRG12 punches it. The reader loops it by default, as §7.2 directs.
+
+## 7. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
+
+`tests/test_tape_reader.py` drives a KL8E and its reader with no CPU: one character per KCC or KRB, none for KCF, the line's character rate, a request made while a character is arriving, and the tape loop.
 
 `tests/test_loopback.py` drives a KL8E and its jumper with no CPU: when a character arrives, a character waiting for the line, discard while the flag is set, and the frame at 110 baud.
 
