@@ -48,6 +48,11 @@ class Diagnostic:
     kl8e_baud: int | None = None       # model the Teletype line at this baud rate (KL8E timing)
     loopback: bool = False             # the KL8E's output is jumpered to its input (LoopbackJumper)
     reader_tape: bytes | None = None   # a tape loop in the Teletype reader (PaperTapeReader)
+    running_switches: int | None = None  # SR set once the program is running (the reader has
+                                       # started its first character), for options read at any time
+    stop_reads: int | None = None      # after the reader has started this many characters, SR0 = 1
+    count_halts: frozenset = frozenset()  # PC after the halt SR0 = 1 asks for, with the program's
+                                       # accumulated error count in AC: AC = 0 is a pass
     jump_to_self_errors: bool = False  # a JMP to its own address that keeps looping is an error (§6)
     printout_halts: bool = False       # every error printout is followed by a halt (§6), so the
                                        # halt alone is the error; other text is not judged
@@ -128,6 +133,21 @@ DIAGNOSTICS = {
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
                             pass_halts=frozenset({0o0301}), kl8e_baud=110,
                             reader_tape=BINARY_COUNT_PATTERN, printout_halts=True),
+    # §4.10: PRG10 reads the binary count pattern tape until stopped (§7.1 "continuous"), with SR
+    # options "set at any time": SR3 = 1 reads at full speed, SR3 = 0 with random stalls between
+    # characters; SR5 = 1 halts on a read error (5707, the bad character in AC; §6.1); SR0 = 1
+    # halts at 5717 with the accumulated error count in AC (§6.1). Observed, it checks from the
+    # tape's second loop, and acts on SR0 only then: a wrong character in the first 256 is counted
+    # only when it comes round. 768 characters check two loops: 42.3 million instructions with
+    # stalls, 30.7 million at full speed.
+    "d2ab-prg10": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG10 (reader, random stalls)",
+                             switches=0o0010, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                             kl8e_baud=110, reader_tape=BINARY_COUNT_PATTERN, running_switches=0o0100,
+                             stop_reads=768, count_halts=frozenset({0o5720}), printout_halts=True),
+    "d2ab-prg10-fast": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG10 (reader, full speed)",
+                                  switches=0o0010, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                                  kl8e_baud=110, reader_tape=BINARY_COUNT_PATTERN, running_switches=0o0500,
+                                  stop_reads=768, count_halts=frozenset({0o5720}), printout_halts=True),
     # §4.12: PRG12 punches the binary count pattern test tape until stopped (§8.11). It has no
     # documented halt; test_d2ab_tapes.py checks what it punches against BINARY_COUNT_PATTERN.
     "d2ab-prg12": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG12 (tape generator)",
@@ -239,6 +259,8 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
     """Run until `max_steps` instructions, an error, or `stop_after_markers` pass markers."""
     d = DIAGNOSTICS[name]
     m, kl = prepare(name, seed)
+    reader = next((x for x in m.devices if isinstance(x, PaperTapeReader)), None)
+    running = stopping = False                 # running_switches set; SR0 set for stop_reads
     outcome = Outcome(name)
     stepper = _LockstepStepper(m) if lockstep else _SimStepper(m)
     seen = 0
@@ -272,7 +294,18 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
                 outcome.markers += markers
                 outcome.error_text += errors
         seen = len(kl.printed)
+        if reader is not None:
+            if d.running_switches is not None and not running and reader.sent >= 1:
+                m.panel.sr, running = d.running_switches, True
+            if d.stop_reads is not None and not stopping and reader.sent >= d.stop_reads:
+                m.panel.sr, stopping = m.panel.sr | 0o4000, True
         if halted:
+            if m.state["PC"] in d.count_halts:
+                if m.state["AC"] == 0:
+                    outcome.completed = True
+                else:
+                    outcome.halt = f"error count {m.state['AC']:o} at the {pc:04o} count halt"
+                break
             if m.state["PC"] in d.pass_halts:
                 outcome.completed = True
                 break
