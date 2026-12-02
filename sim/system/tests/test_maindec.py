@@ -110,6 +110,41 @@ class TeletypeReader(unittest.TestCase):
         self.assertTrue(outcome.passed and outcome.steps == 150_000, outcome.summary())
 
 
+class PrintedInOrder(unittest.TestCase):
+    """maindec.InOrder: the expected printout and the prompts for SR steps, compared in 7 bits."""
+
+    def chars(self, s):
+        return [ord(c) | 0o200 for c in s]
+
+    def test_texts_in_order(self):
+        wanted = maindec.InOrder(("ECHO", "AB", "0301"))
+        printed = self.chars("ECHO TEST\r\nAB")
+        self.assertEqual(wanted.feed(printed), [0, 1])
+        self.assertEqual(wanted.missing(), "0301")
+        printed += self.chars("\r\n03")
+        self.assertEqual(wanted.feed(printed), [])
+        printed += self.chars("01\r\n")                       # a text printed in pieces
+        self.assertEqual((wanted.feed(printed), wanted.done(), wanted.missing()), ([2], True, None))
+
+    def test_each_text_after_the_previous(self):
+        # The second ">" must print after the first: one ">" is not both.
+        wanted = maindec.InOrder((">", ">"))
+        printed = self.chars(">")
+        self.assertEqual(wanted.feed(printed), [0])
+        printed += self.chars("A\r\n>")
+        self.assertEqual(wanted.feed(printed), [1])
+
+    def test_a_text_out_of_order_is_missing(self):
+        wanted = maindec.InOrder(("B", "A"))
+        wanted.feed(self.chars("AB"))
+        self.assertEqual(wanted.missing(), "A")
+
+    def test_a_missing_text_fails_the_run(self):
+        outcome = maindec.Outcome("d2ab-prg6", missing="0270")
+        self.assertFalse(outcome.passed)
+        self.assertIn("not printed '0270'", outcome.summary())
+
+
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
 

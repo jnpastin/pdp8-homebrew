@@ -41,9 +41,15 @@ How output completes is outside the controller contract (§17.4). The model comp
 
 `pdp8_io.BINARY_COUNT_PATTERN` is D2AB's binary count pattern test tape (§7.2), which is not in the archive: 000 to 377 in order, as D2AB PRG12 punches it. The reader loops it by default, as §7.2 directs.
 
-## 7. Testing
+## 7. Keyboard
+
+`pdp8_io.Keyboard(kl8e, script)` is test equipment, not a device model: the Teletype keyboard, typed by an operator who answers what the program prints, as MAINDEC-8E-D2AB PRG6 and PRG11 ask (write-up §4.8, §4.11). The script is a list of (prompt, keys) steps: a step's keys start once its prompt has printed after the previous step's last key, compared in 7 bits. Keys are sent as given; an ASR33 sends bit 8 set, so "A" is 301. A key goes down the same line as the reader's characters, timed the same way, and its start clears reader run. The next key waits until the line is free and the program has read the last one, since a key arriving while the keyboard flag is set would be lost (KL8E §9.3). Typing at the first boundary at which a key may start is inferred; a real typist is slower. The keyboard follows its KL8E in the device list and has no IOTs or interrupt.
+
+## 8. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
+
+`tests/test_keyboard.py` drives a KL8E and its keyboard with no CPU: no key before its prompt, a key's arrival and its clearing of reader run, the next key waiting for the keyboard flag and for the line, each step waiting for its own prompt, and a prompt printed in pieces.
 
 `tests/test_tape_reader.py` drives a KL8E and its reader with no CPU: one character per KCC or KRB, none for KCF, the line's character rate, a request made while a character is arriving, and the tape loop.
 
