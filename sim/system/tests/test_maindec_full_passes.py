@@ -14,17 +14,18 @@ one process, and about 12,000 per process with every core busy:
 
 - `short`: D0CC to D0JC (0.7 to 4.6 million instructions each), D1EC (10.3 million), and D2AB
   PRG2 routine 5, the reader timing test (5.4 million). About 15 minutes, bounded by D1EC.
-- `all`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
+- `long`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
   million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
   the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
   with the loop-back jumper, at 1200 baud (12.1 million) and 110 baud (145.2 million), and D2AB
   PRG2 with the Teletype reader (75.3 million), and D2AB PRG10 reading 768 characters with
   random stalls (42.3 million) and at full speed (30.7 million), judged by its error count
   halt. About 3 to 4 hours, bounded by D2AB PRG1 at 110 baud.
+- `all`: also D2AB PRG3 with the Teletype reader (487.6 million). About 11 hours, bounded by
+  PRG3.
 
 Not run: D2CA, which needs a PC8-E reader/punch model and has no write-up
-(sim/test_programs/README.md); and D2AB PRG3 (487.6 million instructions, about 10 hours),
-a one-off run: maindec.run("d2ab-prg3", 640_000_000).
+(sim/test_programs/README.md).
 """
 
 import contextlib
@@ -140,13 +141,18 @@ LONG = (
     ("d2ab-prg10", 55_000_000, "end halt"),  # 42,337,453 instructions: 768 characters, with stalls
     ("d2ab-prg10-fast", 40_000_000, "end halt"),  # 30,715,778 instructions: at full speed
 )
+ALL = (
+    ("d2ab-prg3", 640_000_000, "end halt"),  # 487,614,565 instructions, with the Teletype reader
+)
 
 
 def selected():
     if MODE == "short":
         return SHORT
-    if MODE == "all":
+    if MODE == "long":
         return SHORT + LONG
+    if MODE == "all":
+        return SHORT + LONG + ALL
     return ()
 
 
@@ -174,7 +180,7 @@ def identifier(name: str) -> str:
     return name[:3].upper()
 
 
-@unittest.skipUnless(selected(), "set PDP8_FULL_PASSES=short or all to run (PyPy recommended)")
+@unittest.skipUnless(selected(), "set PDP8_FULL_PASSES=short, long, or all to run (PyPy recommended)")
 class FullPasses(unittest.TestCase):
     def test_programs(self):
         jobs = selected()
