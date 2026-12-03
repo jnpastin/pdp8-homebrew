@@ -2,19 +2,20 @@
 
 ## 1. Purpose
 
-DEC MAINDEC-8E diagnostic programs used to validate the simulator, with their provenance. Each program is loaded into the simulator through console DEPOSIT, so the console microcode runs too.
+DEC MAINDEC diagnostic programs used to validate the simulator, with their provenance. Each program is loaded into the simulator through console DEPOSIT, so the console microcode runs too.
 
-The files are data: paper-tape images in DEC BIN format (`-pb`), octal dumps of those tapes (`.od`), label text or photographs (`.lbl`, `.lbl.jpg`), and program write-ups (`-d.pdf`). Nothing here is executed on the host.
+The files are data: paper-tape images in DEC BIN format (`-pb`), octal dumps of those tapes (`.od`), label text or photographs (`.lbl`, `.lbl.jpg`), program write-ups (`-d.pdf`), and assembly listings and sources (`.lst`, `.pal`). Nothing here is executed on the host.
 
 ## 2. Source
 
-All files come from the MAINDEC-8E collection of the deramp.com DEC archive:
+All files come from the deramp.com DEC archive: DHPCA from its MAINDEC 08 collection, the others from its MAINDEC-8E collection:
 
 ```text
 https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/01%20DEC%20PDP-8%20Family%20Software/03%20MAINDEC%20Maintenance%20progams/MAINDEC%208E/
+https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/01%20DEC%20PDP-8%20Family%20Software/03%20MAINDEC%20Maintenance%20progams/MAINDEC%2008/
 ```
 
-Each program came from the sub-folder named in section 3, retrieved on 2026-11-18. Where a folder holds several revisions, the latest tape revision was taken.
+Each program came from the sub-folder named in section 3, retrieved on 2026-11-18 (DHPCA on 2026-12-03). Where a folder holds several revisions, the latest tape revision was taken.
 
 ## 3. Programs
 
@@ -36,7 +37,7 @@ Each program came from the sub-folder named in section 3, retrieved on 2026-11-1
 | `maindec-8e-d1fb` | D1FB Extended Memory Address Test | `MAINDEC-8E D1F Extended Memory Address Test` | 2 | |
 | `maindec-8e-d1ha` | D1HA Memory Extension and Time Share Control Test | `MAINDEC-8E D1H Memory Extension and Timeshare Control Test` | 2 | the D1HB write-up is included, but the archive holds only the D1HA tape; time-share (user mode) is not implemented |
 | `maindec-8e-d2ab` | D2AB Teletype KL8 Data Control Test | `MAINDEC-8E D2A PDP8E Teletype-KL8 Data Control Test` | 3 | its binary count pattern test tape (MAINDEC-00-D2G3-PT) is not in the archive; the simulator generates it as PRG12 punches it (`BINARY_COUNT_PATTERN`) |
-| `maindec-8e-d2ca` | D2CA High Speed Reader Punch Tests | `MAINDEC-8E D2CA High Speed Reader Punch Tests` | 3 | no write-up in the archive; not run, because it needs a PC8-E reader/punch model |
+| `maindec-08-dhpca` | DHPCA High-Speed Reader/Punch Tests | `MAINDEC-08 DHPCA PC8-E High Speed Reader Punch Test` | 3 | replaces MAINDEC-8E-D2CA, from which its memory image differs in 92 words at 2203-2235 and 3201-3302, around PRG0's and PRG1's interrupt-enable tests;the tape, listing, and source are revision B, whose memory image is identical to revision A's, and the write-up is A's (the listing holds it too); its test tapes MAINDEC-00-D2G1, D2G2, and D2G4 are not in the archive; not yet run |
 
 ## 4. Integrity
 
@@ -103,5 +104,8 @@ SHA-256 of every file, as retrieved.
 | `maindec-8e-d2ab/maindec-8E-d2ab-pb` | 6982 | `ec9b35a7ba516561390d8eac74aae06255a256f61d29f930285e1a670ccc6606` |
 | `maindec-8e-d2ab/maindec-8E-d2ab-pb.lbl.jpg` | 305016 | `c0f3e825a68fb04d3cf7241df5982ec53edb5a1fc50ea34393c2e1e2ed07c68c` |
 | `maindec-8e-d2ab/maindec-8E-d2ab-pb.od` | 34910 | `6ce044bb05e1d90d2531a0277b77d4d68fbd8477490c9fb2598baa79d6e06b53` |
-| `maindec-8e-d2ca/maindec-8E-d2ca-pb` | 3620 | `43aac9411dd22e0ead5eb134ade5a3e9b06ddc5190c82a5f4fb367f49f958d29` |
-| `maindec-8e-d2ca/maindec-8E-d2ca-pb.od` | 18100 | `b7c2b507399b994268c66634132d49dce5b94150e7198ee719d4aeb8d108cc78` |
+| `maindec-08-dhpca/maindec-08-dhpca-a-d.pdf` | 2021179 | `7843cb0fe23d5e207b8f446b198b5a17575180fba4c9a82e57b27c7d0288b05f` |
+| `maindec-08-dhpca/maindec-08-dhpca-b-pb` | 3640 | `4b81ae9b911d5bdb83311748287a2df133221d4dd2caa92b771ed050c67ec0a8` |
+| `maindec-08-dhpca/maindec-08-dhpca-b-pb.od` | 18200 | `edd78f125b3c615de9935078474f66e00006f11484483379fa7846cf49edd3c8` |
+| `maindec-08-dhpca/maindec-08-dhpca-b.lst` | 121105 | `400ce8f17de852908ad88958fcd69cf60ff96ce0729c2b1a37ae9453dd5db04d` |
+| `maindec-08-dhpca/maindec-08-dhpca-b.pal` | 56718 | `09e6dd02e8f0fe841ce64379e7884ee2cd6ef29a1c3cee567afa4db0fccbb9e7` |

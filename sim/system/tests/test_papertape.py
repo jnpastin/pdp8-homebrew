@@ -1,5 +1,6 @@
 """The BIN paper-tape loader, checked against every MAINDEC tape, its octal dump, and its listing."""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -42,6 +43,19 @@ class TapeFormat(unittest.TestCase):
         words = {a: v for f, a, v in read_tape(PROGRAMS / "maindec-8e-d0ab" / "maindec-8E-d0ab-pb").words}
         self.assertEqual([words[a] for a in range(0o5307, 0o5315)],
                          [0o1120, 0o6046, 0o6041, 0o5311, 0o6042, 0o5147])
+
+    def test_dhpca_decodes_as_its_listing(self):
+        # Every word the MAINDEC-08-DHPCA-B listing shows matches the tape. The listing does not
+        # show the literals PAL places at the end of each page.
+        d = PROGRAMS / "maindec-08-dhpca"
+        words = {a: v for f, a, v in read_tape(d / "maindec-08-dhpca-b-pb").words}
+        listed = {}
+        for line in (d / "maindec-08-dhpca-b.lst").read_text(encoding="latin-1").splitlines():
+            m = re.match(r"\s*\d+\s+([0-7]{5})\s+([0-7]{4})\b", line)
+            if m:
+                listed[int(m.group(1), 8)] = int(m.group(2), 8)
+        self.assertEqual(len(listed), 1751)
+        self.assertEqual({a: words.get(a) for a in listed}, listed)
 
     def test_format_rules(self):
         # leader, field 1, origin 0200, data 1234 5670, checksum, trailer; a rubout pair is skipped.
