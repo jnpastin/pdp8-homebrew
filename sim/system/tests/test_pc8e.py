@@ -62,6 +62,18 @@ class Copy(unittest.TestCase):
         self.assertGreater(m.cpu.elapsed_ns, 3 * 20_000_000)
 
 
+class Replacement(unittest.TestCase):
+    def test_a_second_pls_replaces_the_character(self):
+        # PC8E §16.3: CLA CMA; PLS; CLA; PLS; PSF; JMP .-1; then TAD (252); PCF; PPC; PSF; JMP .-1;
+        # HLT. The second PLS replaces 377 before output begins, so the first operation punches 000,
+        # once.
+        program = [0o7340, 0o6026, 0o7200, 0o6026, 0o6021, 0o5204, 0o1214, 0o6022, 0o6024, 0o6021,
+                   0o5211, HLT, 0o0252]
+        for pc8e, steps in ((PC8E(), 2000), (PC8E(timed=True), 200_000)):
+            m = run(program, {}, pc8e, steps)
+            self.assertEqual((pc8e.punched, m.state["PC"]), ([0o000, 0o252], 0o214))
+
+
 class Interrupts(unittest.TestCase):
     def test_reader_interrupt_service(self):
         # Main: ION; RFC; JMP . Service at 0001: JMP I (300). Handler at 0300: RSF; HLT (not the

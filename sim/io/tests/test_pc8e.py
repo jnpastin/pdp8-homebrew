@@ -173,27 +173,36 @@ class Punch(unittest.TestCase):
         boundaries(self.pc, 1)
         self.assertEqual((self.pc.punch_flag, self.pc.punched), (1, [0o001, 0o377]))
 
-    def test_ppc_accepts_at_tp4_and_leaves_the_flag(self):
-        # §21: IO_WRITE_REQ in TS3, DB written in TS4, buffer at TP4; PPC does not clear the flag.
+    def test_ppc_loads_at_tp3_and_leaves_the_flag(self):
+        # §21: IO_WRITE_REQ in TS2, DB written in TS3, buffer at TP3; PPC does not clear the flag.
         iot(self.pc, PUNCH, 6, ac=0o001)
         boundaries(self.pc, self.pc.punch_delay)
         r = iot(self.pc, PUNCH, 4, ac=0o252)
-        self.assertEqual(r.write_ts, 3)
-        self.assertEqual((r.after[3][1:], r.after[4][1:]), ((1, 0o001), (1, 0o252)))
+        self.assertEqual(r.write_ts, 2)
+        self.assertEqual((r.after[2][1:], r.after[3][1:]), ((1, 0o001), (1, 0o252)))
         boundaries(self.pc, self.pc.punch_delay)
         self.assertEqual(self.pc.punched, [0o001, 0o252])
 
-    def test_busy_punch_discards_the_new_character(self):
-        # §16.3, §21, §22: no IO_WRITE_REQ, the accepted character is kept, PLS leaves the flag.
+    def test_a_replacement_before_output_begins_is_output_once(self):
+        # §16.3: PLS 377 then PLS 000 before the first boundary: one operation, which outputs 000.
+        for ac in (0o377, 0o000):
+            self.assertEqual(iot(self.pc, PUNCH, 6, ac=ac).write_ts, 2)
+        self.assertEqual(self.pc.punch_buffer, 0o000)
+        boundaries(self.pc, self.pc.punch_delay + 5)
+        self.assertEqual((self.pc.punch_flag, self.pc.punched), (1, [0o000]))
+
+    def test_pls_during_an_operation_replaces_the_character_and_clears_the_flag(self):
+        # §16.3, §22: PLS during an operation begins no other and clears the flag the previous
+        # operation set. Untimed, output begins as the operation completes, so PLS's character is
+        # the one output.
         iot(self.pc, PUNCH, 6, ac=0o001)
-        boundaries(self.pc, self.pc.punch_delay)
-        iot(self.pc, PUNCH, 4, ac=0o002)                         # PPC: busy, flag still set
-        for op in (4, 6):
-            r = iot(self.pc, PUNCH, op, ac=0o003)
-            self.assertIsNone(r.write_ts)
-            self.assertEqual(r.after[4][1:], (1, 0o002))
-        boundaries(self.pc, self.pc.punch_delay)
-        self.assertEqual(self.pc.punched, [0o001, 0o002])
+        boundaries(self.pc, self.pc.punch_delay)                 # 001 punched, the flag set
+        iot(self.pc, PUNCH, 4, ac=0o003)                         # PPC: an operation begins
+        boundaries(self.pc, 1)
+        r = iot(self.pc, PUNCH, 6, ac=0o002)                     # PLS during the operation
+        self.assertEqual((r.write_ts, r.after[3][1:]), (2, (0, 0o002)))
+        boundaries(self.pc, self.pc.punch_delay + 5)
+        self.assertEqual((self.pc.punch_flag, self.pc.punched), (1, [0o001, 0o002]))
 
 
 class Interrupts(unittest.TestCase):
@@ -313,8 +322,8 @@ class TimedReader(unittest.TestCase):
 
 
 class TimedPunch(unittest.TestCase):
-    """Vol. 3 p. 2-4: a character waits for the next PUNCH SYNC (every 20 ms, inferred) and the
-    flag sets 10 ms after it."""
+    """Vol. 3 p. 2-4: an operation waits for the next PUNCH SYNC (every 20 ms, inferred), punches
+    the buffer as it is then, and the flag sets 10 ms after it."""
 
     def test_flag_10_ms_after_the_next_sync(self):
         pc = PC8E(timed=True)
@@ -325,6 +334,20 @@ class TimedPunch(unittest.TestCase):
         self.assertEqual(pc.punch_flag, 0)
         pc.at_boundary(30 * MS)
         self.assertEqual((pc.punch_flag, pc.punched), (1, [0o001]))
+
+    def test_the_buffer_at_the_sync_is_punched(self):
+        # §16.3: a PLS before the sync replaces the character; one after it is not punched.
+        pc = PC8E(timed=True)
+        iot(pc, PUNCH, 6, ac=0o377)
+        pc.at_boundary(3 * MS)                                   # sync at 20 ms
+        iot(pc, PUNCH, 6, ac=0o000)
+        pc.at_boundary(19 * MS)
+        pc.at_boundary(20 * MS)                                  # output begins: 000
+        iot(pc, PUNCH, 6, ac=0o125)
+        pc.at_boundary(25 * MS)
+        pc.at_boundary(30 * MS)
+        pc.at_boundary(60 * MS)
+        self.assertEqual((pc.punch_flag, pc.punched, pc.punch_buffer), (1, [0o000], 0o125))
 
     def test_back_to_back_characters_punch_at_50_a_second(self):
         pc = PC8E(timed=True)

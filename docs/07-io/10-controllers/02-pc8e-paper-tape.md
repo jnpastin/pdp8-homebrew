@@ -366,13 +366,15 @@ The reader flag is set later, at a TP event, when the requested next character b
 
 ### 16.1 Punch Buffer
 
-The punch buffer contains the character accepted through the most recent valid `PPC` or `PLS` operation.
+The punch buffer contains the character loaded by the most recent `PPC` or `PLS`.
+
+The punch buffer keeps that character until the next `PPC` or `PLS`, or /INITIALIZE.
 
 ### 16.2 Punch Flag
 
-The punch flag indicates completion of the accepted programmer-visible punch operation.
+The punch flag indicates completion of a punch operation.
 
-The punch flag is set when the accepted character has completed output.
+The punch flag is set when a punch operation has completed output.
 
 The punch flag is cleared by:
 
@@ -382,29 +384,36 @@ The punch flag is cleared by:
 
 If a punch operation completes at the same TP as one of these clears, the flag is set ([Controller Contract §5.1](../04-controller-contract.md#51-event-and-clear-at-the-same-tp)).
 
-### 16.3 Punch Acceptance Contract
+### 16.3 Punch Operation Contract
 
-Software is expected to test the punch flag before supplying another character.
+`PPC` and `PLS` always load the punch buffer. The controller never refuses a punch character.
 
-The controller must preserve an accepted character until:
+If no punch operation is in progress, `PPC` or `PLS` begins one.
 
-- the punch operation completes
-- /INITIALIZE cancels the operation
+If a punch operation is in progress, `PPC` or `PLS` replaces the punch buffer and does not begin another operation. The operation in progress completes once and sets the punch flag once.
 
-If the controller cannot accept a character supplied through `PPC` or `PLS`:
+A punch operation outputs the character held in the punch buffer when its output begins:
 
-- the new character is discarded
-- the previously accepted character is not overwritten
-- the active punch operation is not changed
-- the controller does not report completion of the discarded character
+- a replacement before output begins changes the character output
+- a replacement after output begins does not change the character output, and that operation does not output the replacement; the replacement stays in the punch buffer
 
-The controller must not discard an already accepted character to accept a newer character.
+When output begins is outside this contract (§16.4).
+
+Software that waits for the punch flag before supplying each character is unaffected by these rules: each character it supplies begins a new operation and is output.
+
+These rules follow the PC8-E (PDP-8/E Maintenance Manual, volume 3, chapter 2):
+
+- "Either the 6024 L signal or the 6026 L signal enables the Buffer Register to be loaded at TP3 time with the information carried on the DATA 4-11 lines. [...] Note that the information loaded at this time remains in the register until another punch instruction is issued or until the FEED switch is activated" (§2.9, p. 2-18). The load does not depend on whether the punch is busy.
+- "When the 6026 IOT instruction is issued, for example, the PUNCH RUN flip-flop, E10, is set." A PUNCH SYNC from the punch mechanism then triggers the PUNCH BUSY one-shot, whose 10-ms PUNCH DONE signal punches "the character that was placed on the HOLE 1-8 lines by the punch buffer logic" (§2.8, p. 2-18).
+- "After the tape has been punched and the punch mechanical cycle ends, the PUNCH BUSY one-shot times out. The PUNCH RUN flip-flop is cleared and [...] sets the PUNCH FLAG flip-flop" (§2.10, p. 2-18).
+
+A punch instruction while PUNCH RUN is set leaves it set, and the one-shot clears it once when it times out: one operation and one flag. The manual does not say which character is punched when the buffer is replaced during PUNCH DONE, while the HOLE 1-8 lines drive the solenoids. This contract takes the character held when output begins (inferred).
 
 ### 16.4 Punch Completion Contract
 
-The punch flag must not be set merely because the character was accepted by the controller.
+The punch flag must not be set merely because a character was loaded into the punch buffer.
 
-The punch flag is set only when the programmer-visible punch operation has completed.
+The punch flag is set only when a punch operation has completed.
 
 If output cannot complete, the punch flag may remain clear indefinitely.
 
@@ -420,9 +429,9 @@ How the controller performs or detects physical punch completion is outside this
 | `6021` | PSF | Request skip when punch flag is set |
 | `6022` | PCF | Clear punch flag |
 | `6023` | Undefined | Ignore |
-| `6024` | PPC | Accept `AC[7:0]` as the next punch character |
+| `6024` | PPC | Load the punch buffer from `AC[7:0]`; begin a punch operation if none is in progress |
 | `6025` | Undefined | Ignore |
-| `6026` | PLS | Accept `AC[7:0]`, clear punch flag, and begin the punch operation |
+| `6026` | PLS | Load the punch buffer from `AC[7:0]`, clear punch flag, and begin a punch operation if none is in progress |
 | `6027` | Undefined | Ignore |
 
 ---
@@ -485,32 +494,27 @@ No controller response signal is required.
 
 ### 21.1 Controller Contract
 
+During TS2:
+
+- the controller asserts `IO_WRITE_REQ`
+
+At TP2, CPU control accepts the write request.
+
 During TS3:
-
-- the controller asserts `IO_WRITE_REQ` when it can accept a character
-
-At TP3, CPU control accepts the write request.
-
-During TS4:
 
 - CPU control asserts `/DB_WRITE`
 - the CPU drives AC onto DB
 
-At TP4, when the request was accepted:
+At TP3:
 
 ```text
 PUNCH_BUFFER <- DB[7:0]
 ```
 
-The accepted character becomes the active programmer-visible punch operation.  
+If no punch operation is in progress, a punch operation begins (§16.3).  
 PPC does not clear the punch flag.
 
-If the controller cannot accept the character:
-
-- it does not assert `IO_WRITE_REQ`
-- no DB transfer occurs
-- the new character is discarded
-- the active punch operation is not modified
+The buffer loads at TP3, as on the PC8-E: for a 6024 or 6026, "At TP3 time of the instruction the PUNCH STROBE signal clocks the register" (PDP-8/E Maintenance Manual, volume 3, chapter 2, p. 2-2).
 
 ---
 
@@ -520,7 +524,7 @@ If the controller cannot accept the character:
 
 During TS2:
 
-- the controller asserts `IO_WRITE_REQ` when it can accept a character
+- the controller asserts `IO_WRITE_REQ`
 
 At TP2, CPU control accepts the write request.
 
@@ -529,24 +533,16 @@ During TS3:
 - CPU control asserts `/DB_WRITE`
 - the CPU drives AC onto DB
 
-At TP3, when the request was accepted:
+At TP3:
 
 ```text
 PUNCH_BUFFER <- DB[7:0]
 PUNCH_FLAG <- 0
 ```
 
-The accepted character becomes the active programmer-visible punch operation.
+If no punch operation is in progress, a punch operation begins (§16.3). PLS clears the punch flag whether or not an operation is in progress.
 
-The commit is at TP3, not TP4, so that the instruction-completion decision at TP4 sees the cleared punch flag ([Controller Contract §9.1](../04-controller-contract.md#91-interrupt-contribution)).
-
-If the controller cannot accept the character:
-
-- it does not assert `IO_WRITE_REQ`
-- no DB transfer occurs
-- the new character is discarded
-- the active punch operation is not modified
-- the punch flag is not cleared
+The commit is at TP3, not TP4, so that the instruction-completion decision at TP4 sees the cleared punch flag ([Controller Contract §9.1](../04-controller-contract.md#91-interrupt-contribution)). The PC8-E loads its buffer at TP3 as well (§21).
 
 ---
 
@@ -561,7 +557,7 @@ Programmer-visible state changes occur only at TP events.
 The controller may set:
 
 - reader flag when the requested reader character becomes visible
-- punch flag when the accepted punch operation completes
+- punch flag when a punch operation completes
 
 The implementation-specific synchronization mechanism is outside this contract.
 
@@ -587,9 +583,9 @@ After RFC or RRB RFC, completion of the requested reader operation sets the read
 The interrupt service routine clears or services the punch interrupt condition using the existing punch operations:
 
 - PCF clears the punch flag.
-- PLS accepts a new punch character and clears the punch flag when the character is accepted.
+- PLS loads a new punch character and clears the punch flag.
 
-PPC accepts a new punch character without clearing the punch flag. Therefore, PPC alone does not remove a punch interrupt condition.
+PPC loads a new punch character without clearing the punch flag. Therefore, PPC alone does not remove a punch interrupt condition.
 
 RPE and PCE control whether reader and punch flags contribute to the controller interrupt request:
 
