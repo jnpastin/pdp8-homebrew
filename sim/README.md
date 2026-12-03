@@ -38,3 +38,5 @@ The system suite is much faster under PyPy. Long runs are opt-in:
 | `PDP8_FULL_PASSES=short` | complete passes of D0CC to D0JC and D1EC, and D2AB PRG2 routine 5, PRG4 routine 4, and PRG6 routine 1, in lock-step (about 15 minutes) |
 | `PDP8_FULL_PASSES=long` | also D1HA, D1FB, D1BC, D1AA, D2AB PRG0, PRG1, PRG2, PRG5, PRG6, PRG10, and PRG11, and routines of D2AB PRG4 and PRG7 (about 4 hours) |
 | `PDP8_FULL_PASSES=all` | also D2AB PRG3, PRG4, and PRG7 (about a day) |
+
+Any other value of `PDP8_FULL_PASSES` fails the system suite instead of skipping the full passes.
