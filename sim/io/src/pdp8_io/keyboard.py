@@ -4,7 +4,8 @@ MAINDEC-8E-D2AB PRG6 and PRG11 ask the operator to type (write-up §4.8, §4.11)
 answers what the program has typed ("follow typed instructions", §4.8 H). The script is a list of
 steps, each a prompt and the keys typed after it: a step's keys start only once its prompt has been
 printed after the previous step's last key. Printed characters are compared in 7 bits, so a prompt
-is plain text. Keys are sent as given (an ASR33 sends its characters with bit 8 set: "A" is 301).
+is plain text. Keys are sent as given (an ASR33 sends its characters with bit 8 set: "A" is 301;
+inferred: the D2AB write-up does not say, but its code tests for RUBOUT as 377).
 
 A key goes down the same line as the reader's characters, timed the same way (tape_reader.py): it
 reaches the receive register `receive_bits` bit times after its start bit, the line is busy for the

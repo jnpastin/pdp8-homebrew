@@ -34,7 +34,9 @@ STACK_INFO = (r"\d STACKS IN THIS SYSTEM", r"STACKS SEL'D ARE( \d)* ?", r"PROG W
 
 
 def teletype(text: str) -> bytes:
-    """The codes an ASR33 keyboard sends for `text`: 7-bit ASCII with bit 8 set ("A" is 301)."""
+    """The codes an ASR33 keyboard sends for `text`: 7-bit ASCII with bit 8 set ("A" is 301).
+    Bit 8 is inferred: the write-up does not say, but D2AB's own code tests for RUBOUT as 377
+    (KRB, TAD (-377), SZA at 1233 to 1235)."""
     return bytes(0o200 | ord(c) for c in text)
 
 
@@ -148,7 +150,9 @@ DIAGNOSTICS = {
                             pass_halts=frozenset({0o0301}), kl8e_baud=110, printout_halts=True),
     # §4.3: PRG1 tests the EIA logic with output jumpered to input (§7.3). SR = 0001 starts it;
     # halts and pass as PRG0. It runs at any EIA rate (§7.1); 1200 baud is the shortest run, and
-    # 110 baud the only one with an 11-bit frame.
+    # 110 baud the only one with an 11-bit frame. §4.3 gives "normal run is with SR=0200", a bit
+    # not in its option list; observed, SR = 0200 runs the same instructions to the end halt as
+    # SR = 0000, which the run uses.
     "d2ab-prg1": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG1 (EIA loop-back, 1200 baud)",
                             switches=0o0001, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o1200)),
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
@@ -156,6 +160,8 @@ DIAGNOSTICS = {
                             printout_halts=True),
     # §4.4, §4.5: PRG2 and PRG3 read the binary count pattern tape in the Teletype reader, on the
     # 110-baud current loop only (§7.1). SR = 0002 or 0003 starts them; halts and pass as PRG0.
+    # §4.5 gives PRG3's normal run as SR = 0200, as §4.3 does PRG1's; observed, it runs the same
+    # instructions to the end halt as SR = 0000, which the run uses.
     "d2ab-prg2": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG2 (input logic)",
                             switches=0o0002, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
@@ -169,7 +175,8 @@ DIAGNOSTICS = {
     # §4.10: PRG10 reads the binary count pattern tape until stopped (§7.1 "continuous"), with SR
     # options "set at any time": SR3 = 1 reads at full speed, SR3 = 0 with random stalls between
     # characters; SR5 = 1 halts on a read error (5707, the bad character in AC; §6.1); SR0 = 1
-    # halts at 5717 with the accumulated error count in AC (§6.1). Observed, it checks from the
+    # halts at 5717 with the accumulated error count in AC (§6.1). §4.10's "SR6=0 NO HALT ON
+    # ERROR" is read as a misprint for SR5 = 0. Observed, it checks from the
     # tape's second loop, and acts on SR0 only then: a wrong character in the first 256 is counted
     # only when it comes round. 768 characters check two loops: 42.3 million instructions with
     # stalls, 30.7 million at full speed.
@@ -210,7 +217,9 @@ DIAGNOSTICS = {
                              expected_ends=True, printout_halts=True),
     # §4.6: PRG4 types the printer's test patterns (§8.5), which the user checks by eye; here each
     # is checked for what §8.5 documents. Routines 31 to 42 and 45 to 50 are for the KSR35 and
-    # KSR37, and do nothing on the ASR33 selected (§4.1). 411.2 million instructions.
+    # KSR37 only (§8.5); observed, they print nothing on the ASR33 selected (§4.1). Routine 1
+    # prints "16 groups of ----I" (§8.5); observed, 14 print, so 16 is read as octal. The
+    # routines' headings ("CR TEST" and so on) are as observed. 411.2 million instructions.
     "d2ab-prg4": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG4 (printer)",
                             switches=0o0004, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                             continue_halts=frozenset({0o0237}), continue_switches=0o0000,
@@ -225,8 +234,9 @@ DIAGNOSTICS = {
     # and checks it; then again with stalls between characters, and so on until stopped (§8.6).
     # SR5 = 1, set once it runs, halts on a read error (1452, the bad character in AC); SR5 = 0
     # halts at the end of the block if there were errors (1465, the count in AC). Neither halt is
-    # in §6.1; both are read from the code. A block is 653 characters punched with its leader and
-    # trailer, so the run passes when the third starts: both blocks punched, read, and checked.
+    # in §6.1; both are read from the code. Observed, a block is 653 characters punched with its
+    # leader, sync character, and trailer (§8.6 gives only the data block's 512), so the run
+    # passes when the third starts: both blocks punched, read, and checked.
     # 168.6 million instructions.
     "d2ab-prg5": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG5 (punch)",
                             switches=0o0005, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)), kl8e_baud=110,
@@ -238,7 +248,8 @@ DIAGNOSTICS = {
     # AC). §4.9 gives "normal run is with SR=0200, to halt on error", but its option list has
     # SR5 = 1, and observed, SR = 0200 does not halt on a wrong character (it halts at 1465 at
     # the block's end, with the error count in AC, as SR = 0000 does), so 0200 is read as a
-    # misprint for 0100. 1,225.6 million instructions, 47.7 to 50.4 million per routine.
+    # misprint for 0100. §4.3 and §4.5 give the same SR = 0200 for PRG1 and PRG3, where it
+    # selects nothing either. 1,225.6 million instructions, 47.7 to 50.4 million per routine.
     "d2ab-prg7": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG7 (reader, printer, punch)",
                             switches=0o0007, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
                             continue_halts=frozenset({0o0237}), continue_switches=0o0100,
