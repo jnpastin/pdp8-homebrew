@@ -1,0 +1,714 @@
+{
+  "format_version": 1,
+  "artifact": "control-store-packing",
+  "summary": {
+    "datapath_bits": 40,
+    "datapath_devices": 5,
+    "execute_variants": {
+      "TS1": 4,
+      "TS2": 19,
+      "TS3": 8,
+      "TS4": 7
+    },
+    "overlay_groups": 4,
+    "overlay_select_bits_needed": 2,
+    "ir_seq_single_bit_feasible": true,
+    "verified_addresses": 105411
+  },
+  "address_maps": {
+    "mapping_rom": "A14..A3 = IR[11:0], A2..A1 = TS_CODE (TS-1), A0 = 0; the entry at TS n is the EXECUTE entry for TS n+1",
+    "datapath_slice": "A14..A12 = MS_EFF, A11..A10 = TS_CODE (TS-1), A9..A5 = VARIANT, A4..A0 = DP_OVL",
+    "sequencer_slice": "A14..A12 = MS_EFF, A11..A10 = TS_CODE (TS-1), A9 = HLT_REQ, A8 = FP_STOP, A7..A5 = SEQ_OVL, A4 = /DMA_REQ, A3 = IR_SEQ, A2 = IR_NO_EXECUTE, A1 = IR_OPR_HLT, A0 = 0"
+  },
+  "non_execute_variant": "IR_CLASS",
+  "sequencer_a2": "IR_NO_EXECUTE",
+  "sequencer_a1": "IR_OPR_HLT",
+  "mapping_rom": {
+    "fields": {
+      "VARIANT": [
+        0,
+        5
+      ],
+      "DP_OVL_SEL": [
+        5,
+        2
+      ],
+      "IR_SEQ": [
+        7,
+        1
+      ]
+    },
+    "ir_seq_decode": {
+      "NON_EXECUTE:TS1": "IR_INDIRECT",
+      "NON_EXECUTE:TS2": "IR_INDIRECT",
+      "NON_EXECUTE:TS3": "IR_INDIRECT",
+      "NON_EXECUTE:TS4": "IR_INDIRECT",
+      "EXECUTE:TS1": null,
+      "EXECUTE:TS2": null,
+      "EXECUTE:TS3": null,
+      "EXECUTE:TS4": "IR_IS_CAF"
+    }
+  },
+  "fp_cmd": {
+    "FP_START": 1,
+    "FP_CONTINUE": 2,
+    "FP_CLEAR": 3,
+    "FP_LOAD_ADDRESS": 4,
+    "FP_EXAMINE": 5,
+    "FP_DEPOSIT": 6
+  },
+  "overlay_groups": [
+    {
+      "code": 0,
+      "bits": [
+        {
+          "bit": 0,
+          "signal": "IOT_READ_PENDING",
+          "width": 1
+        },
+        {
+          "bit": 1,
+          "signal": "IOT_WRITE_PENDING",
+          "width": 1
+        },
+        {
+          "bit": 2,
+          "signal": "IO_CLEAR_AC_REQ",
+          "width": 1
+        },
+        {
+          "bit": 3,
+          "signal": "IO_READ_REQ",
+          "width": 1
+        },
+        {
+          "bit": 4,
+          "signal": "IO_WRITE_REQ",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "code": 1,
+      "bits": [
+        {
+          "bit": 0,
+          "signal": "FP_CMD",
+          "width": 3
+        },
+        {
+          "bit": 3,
+          "signal": "AUTO_INDEX_REQUIRED",
+          "width": 1
+        },
+        {
+          "bit": 4,
+          "signal": "CIFP",
+          "width": 1
+        }
+      ],
+      "running_bits": [
+        {
+          "bit": 2,
+          "signal": "SKIP",
+          "width": 1
+        },
+        {
+          "bit": 3,
+          "signal": "AUTO_INDEX_REQUIRED",
+          "width": 1
+        },
+        {
+          "bit": 4,
+          "signal": "CIFP",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "code": 2,
+      "bits": [
+        {
+          "bit": 0,
+          "signal": "/INT_REQ",
+          "width": 1
+        },
+        {
+          "bit": 1,
+          "signal": "IOT_READ_PENDING",
+          "width": 1
+        },
+        {
+          "bit": 2,
+          "signal": "IOT_WRITE_PENDING",
+          "width": 1
+        },
+        {
+          "bit": 3,
+          "signal": "IO_CLEAR_AC_REQ",
+          "width": 1
+        },
+        {
+          "bit": 4,
+          "signal": "IO_SKIP_REQ",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "bits": [
+        {
+          "bit": 0,
+          "signal": "CIFP",
+          "width": 1
+        },
+        {
+          "bit": 1,
+          "signal": "IE",
+          "width": 1
+        },
+        {
+          "bit": 2,
+          "signal": "ISZ_SKIP_REQ",
+          "width": 1
+        }
+      ]
+    }
+  ],
+  "non_execute_overlay_group": 1,
+  "execute_variants": {
+    "TS1": [
+      {
+        "variant": 0,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 2048
+      },
+      {
+        "variant": 1,
+        "overlay_group": 3,
+        "signals": [
+          "CIFP"
+        ],
+        "ir_values": 512
+      },
+      {
+        "variant": 2,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 511
+      },
+      {
+        "variant": 3,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      }
+    ],
+    "TS2": [
+      {
+        "variant": 0,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 768
+      },
+      {
+        "variant": 1,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 768
+      },
+      {
+        "variant": 2,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 3,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 4,
+        "overlay_group": 3,
+        "signals": [
+          "IE"
+        ],
+        "ir_values": 1
+      },
+      {
+        "variant": 5,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 6,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 7,
+        "overlay_group": 2,
+        "signals": [
+          "/INT_REQ"
+        ],
+        "ir_values": 1
+      },
+      {
+        "variant": 8,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 9,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 10,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 38
+      },
+      {
+        "variant": 11,
+        "overlay_group": 0,
+        "signals": [
+          "IO_CLEAR_AC_REQ",
+          "IO_READ_REQ",
+          "IO_WRITE_REQ"
+        ],
+        "ir_values": 440
+      },
+      {
+        "variant": 12,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 8
+      },
+      {
+        "variant": 13,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 8
+      },
+      {
+        "variant": 14,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 8
+      },
+      {
+        "variant": 15,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 16,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 17,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 18,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      }
+    ],
+    "TS3": [
+      {
+        "variant": 0,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 1,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 2,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 3,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 256
+      },
+      {
+        "variant": 4,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 256
+      },
+      {
+        "variant": 5,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 6,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 72
+      },
+      {
+        "variant": 7,
+        "overlay_group": 0,
+        "signals": [
+          "IOT_READ_PENDING",
+          "IOT_WRITE_PENDING",
+          "IO_CLEAR_AC_REQ",
+          "IO_READ_REQ",
+          "IO_WRITE_REQ"
+        ],
+        "ir_values": 440
+      }
+    ],
+    "TS4": [
+      {
+        "variant": 0,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1095
+      },
+      {
+        "variant": 1,
+        "overlay_group": 3,
+        "signals": [
+          "ISZ_SKIP_REQ"
+        ],
+        "ir_values": 256
+      },
+      {
+        "variant": 2,
+        "overlay_group": 3,
+        "signals": [
+          "ISZ_SKIP_REQ"
+        ],
+        "ir_values": 256
+      },
+      {
+        "variant": 3,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 4,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 512
+      },
+      {
+        "variant": 5,
+        "overlay_group": 0,
+        "signals": [],
+        "ir_values": 1
+      },
+      {
+        "variant": 6,
+        "overlay_group": 2,
+        "signals": [
+          "IOT_READ_PENDING",
+          "IOT_WRITE_PENDING",
+          "IO_CLEAR_AC_REQ",
+          "IO_SKIP_REQ"
+        ],
+        "ir_values": 440
+      }
+    ]
+  },
+  "datapath_layout": [
+    {
+      "offset": 0,
+      "width": 3,
+      "fields": [
+        "AC_SRC",
+        "DF_SRC",
+        "MA_SRC"
+      ]
+    },
+    {
+      "offset": 3,
+      "width": 3,
+      "fields": [
+        "DIF_SRC",
+        "ALU_A_SRC",
+        "EA_ADDR_SRC"
+      ]
+    },
+    {
+      "offset": 6,
+      "width": 3,
+      "fields": [
+        "IDB_SRC",
+        "IOT_TRANSFER_VAL"
+      ]
+    },
+    {
+      "offset": 9,
+      "width": 2,
+      "fields": [
+        "ALU_OP",
+        "IF_SRC"
+      ]
+    },
+    {
+      "offset": 11,
+      "width": 2,
+      "fields": [
+        "L_OP",
+        "MB_SRC",
+        "PC_SRC"
+      ]
+    },
+    {
+      "offset": 13,
+      "width": 2,
+      "fields": [
+        "MDB_SRC"
+      ]
+    },
+    {
+      "offset": 15,
+      "width": 1,
+      "fields": [
+        "/RD"
+      ]
+    },
+    {
+      "offset": 16,
+      "width": 1,
+      "fields": [
+        "/WR"
+      ]
+    },
+    {
+      "offset": 17,
+      "width": 1,
+      "fields": [
+        "AB_SRC",
+        "IE_VAL"
+      ]
+    },
+    {
+      "offset": 18,
+      "width": 1,
+      "fields": [
+        "AC_LOAD"
+      ]
+    },
+    {
+      "offset": 19,
+      "width": 1,
+      "fields": [
+        "ALU_B_SRC",
+        "CIFP_VAL"
+      ]
+    },
+    {
+      "offset": 20,
+      "width": 1,
+      "fields": [
+        "CIFP_LOAD"
+      ]
+    },
+    {
+      "offset": 21,
+      "width": 1,
+      "fields": [
+        "DF_LOAD"
+      ]
+    },
+    {
+      "offset": 22,
+      "width": 1,
+      "fields": [
+        "DIF_LOAD"
+      ]
+    },
+    {
+      "offset": 23,
+      "width": 1,
+      "fields": [
+        "EA_ADDR_LOAD"
+      ]
+    },
+    {
+      "offset": 24,
+      "width": 1,
+      "fields": [
+        "IB_LOAD"
+      ]
+    },
+    {
+      "offset": 25,
+      "width": 1,
+      "fields": [
+        "IDB_DRIVE"
+      ]
+    },
+    {
+      "offset": 26,
+      "width": 1,
+      "fields": [
+        "IE_LOAD"
+      ]
+    },
+    {
+      "offset": 27,
+      "width": 1,
+      "fields": [
+        "IF_LOAD"
+      ]
+    },
+    {
+      "offset": 28,
+      "width": 1,
+      "fields": [
+        "II_LOAD"
+      ]
+    },
+    {
+      "offset": 29,
+      "width": 1,
+      "fields": [
+        "II_VAL"
+      ]
+    },
+    {
+      "offset": 30,
+      "width": 1,
+      "fields": [
+        "IOT_TRANSFER_LOAD"
+      ]
+    },
+    {
+      "offset": 31,
+      "width": 1,
+      "fields": [
+        "IR_LOAD"
+      ]
+    },
+    {
+      "offset": 32,
+      "width": 1,
+      "fields": [
+        "L_LOAD"
+      ]
+    },
+    {
+      "offset": 33,
+      "width": 1,
+      "fields": [
+        "MA_LOAD"
+      ]
+    },
+    {
+      "offset": 34,
+      "width": 1,
+      "fields": [
+        "MB_LOAD"
+      ]
+    },
+    {
+      "offset": 35,
+      "width": 1,
+      "fields": [
+        "MFB_SRC"
+      ]
+    },
+    {
+      "offset": 36,
+      "width": 1,
+      "fields": [
+        "MQ_LOAD"
+      ]
+    },
+    {
+      "offset": 37,
+      "width": 1,
+      "fields": [
+        "MQ_SRC"
+      ]
+    },
+    {
+      "offset": 38,
+      "width": 1,
+      "fields": [
+        "PC_INC"
+      ]
+    },
+    {
+      "offset": 39,
+      "width": 1,
+      "fields": [
+        "PC_LOAD"
+      ]
+    }
+  ],
+  "sequencer_layout": [
+    {
+      "offset": 0,
+      "width": 1,
+      "field": "/INITIALIZE"
+    },
+    {
+      "offset": 1,
+      "width": 3,
+      "field": "MS_NEXT"
+    },
+    {
+      "offset": 4,
+      "width": 1,
+      "field": "RUN_NEXT"
+    },
+    {
+      "offset": 5,
+      "width": 1,
+      "field": "HLT_REQ_NEXT"
+    },
+    {
+      "offset": 6,
+      "width": 1,
+      "field": "MS_LOAD"
+    }
+  ],
+  "ir_seq_needs": {
+    "NON_EXECUTE:TS1": [],
+    "NON_EXECUTE:TS2": [],
+    "NON_EXECUTE:TS3": [],
+    "NON_EXECUTE:TS4": [
+      "IR_INDIRECT"
+    ],
+    "EXECUTE:TS1": [],
+    "EXECUTE:TS2": [],
+    "EXECUTE:TS3": [],
+    "EXECUTE:TS4": [
+      "IR_IS_CAF"
+    ]
+  },
+  "diagnostics": []
+}

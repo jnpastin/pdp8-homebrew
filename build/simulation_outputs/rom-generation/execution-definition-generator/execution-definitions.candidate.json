@@ -1,0 +1,1567 @@
+{
+  "format_version": 1,
+  "artifact": "execution-definitions",
+  "generation_stage": "candidate-generation",
+  "cases": [
+    {
+      "id": "fetch-defer:3.1",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 58
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = FETCH"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "PC_TO_MA",
+        "PC_INC"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "CIFP = 0",
+          "micro_operation": "II_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "fetch-defer:3.2",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 76
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = FETCH"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "MEM_READ_TO_MB",
+        "MDB_TO_IR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "fetch-defer:3.3",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 88
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = FETCH"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "IR_ADDR_TO_EA_ADDR"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IR_CLASS = 001",
+          "micro_operation": "IR_ADDR_TO_PC"
+        },
+        {
+          "predicate": "IR_CLASS = 011 OR IR_CLASS = 100 OR IR_CLASS = 101",
+          "micro_operation": "OPR_PASS"
+        },
+        {
+          "predicate": "IR_CLASS = 101",
+          "micro_operation": "OPR_PASS_TO_MQ"
+        },
+        {
+          "predicate": "IR_CLASS = 001 AND CIFP = 1",
+          "micro_operation": "II_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "fetch-defer:3.4",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 118
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = FETCH"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IR_CLASS = 100 AND SKIP = 1",
+          "micro_operation": "PC_INC"
+        },
+        {
+          "predicate": "IR_CLASS = 001 AND CIFP = 1",
+          "micro_operation": "DIF_TO_IF"
+        },
+        {
+          "predicate": "IR_CLASS = 001 AND CIFP = 1",
+          "micro_operation": "CIFP_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "fetch-defer:4.2",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 156
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DEFER"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "fetch-defer:4.3",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 166
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DEFER"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "MEM_READ_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "fetch-defer:4.4",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 176
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DEFER"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "AUTO_INDEX_REQUIRED = 1",
+          "micro_operation": "MB_INC"
+        },
+        {
+          "predicate": "IR_CLASS = 010 AND CIFP = 1",
+          "micro_operation": "II_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "fetch-defer:4.5",
+      "source": {
+        "path": "docs/03-microarchitecture/04-fetch-defer.md",
+        "line": 192
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DEFER"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "MB_TO_EA_ADDR"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "AUTO_INDEX_REQUIRED = 1",
+          "micro_operation": "MEM_WRITE_FROM_MB"
+        },
+        {
+          "predicate": "IR_CLASS = 010",
+          "micro_operation": "MB_TO_PC"
+        },
+        {
+          "predicate": "IR_CLASS = 010 AND CIFP = 1",
+          "micro_operation": "DIF_TO_IF"
+        },
+        {
+          "predicate": "IR_CLASS = 010 AND CIFP = 1",
+          "micro_operation": "CIFP_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "mri:3.1:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 30
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 000"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.1:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 30
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 000"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "MEM_READ_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.1:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 30
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 000"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "AC_AND_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.1:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 30
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 000"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.2:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 48
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 001"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.2:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 48
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 001"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "MEM_READ_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.2:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 48
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 001"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "ADD_AC_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.2:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 48
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 001"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.3:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 66
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 010"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.3:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 66
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 010"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "MEM_READ_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.3:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 66
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 010"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "MB_INC"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.3:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 66
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 010"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "MEM_WRITE_FROM_MB"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "ISZ_SKIP_REQ = 1",
+          "micro_operation": "PC_INC"
+        }
+      ]
+    },
+    {
+      "id": "mri:3.4:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 90
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 011"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.4:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 90
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 011"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "AC_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.4:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 90
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 011"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "MEM_WRITE_FROM_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.4:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 90
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 011"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "AC_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.5:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 108
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 100"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "EA_ADDR_TO_MA"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "CIFP = 1",
+          "micro_operation": "DIF_TO_IF"
+        },
+        {
+          "predicate": "CIFP = 1",
+          "micro_operation": "CIFP_CLEAR"
+        },
+        {
+          "predicate": "CIFP = 1",
+          "micro_operation": "II_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "mri:3.5:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 108
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 100"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "PC_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.5:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 108
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 100"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "MEM_WRITE_FROM_MB",
+        "PC_LOAD_EA_ADDR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "mri:3.5:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/05-mri-execution.md",
+        "line": 108
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MRI = 1",
+        "IR_MRI_OPCODE = 100"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "PC_INC"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:external:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 135
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_EXTERNAL_IOT = 1"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:external:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 135
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_EXTERNAL_IOT = 1"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IO_CLEAR_AC_REQ = 1",
+          "micro_operation": "AC_CLEAR"
+        }
+      ]
+    },
+    {
+      "id": "iot:external:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 135
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_EXTERNAL_IOT = 1"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IO_CLEAR_AC_REQ = 1",
+          "micro_operation": "AC_CLEAR"
+        },
+        {
+          "predicate": "IOT_READ_PENDING = 1",
+          "micro_operation": "DB_READ_TO_AC"
+        }
+      ]
+    },
+    {
+      "id": "iot:external:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 135
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_EXTERNAL_IOT = 1"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IO_CLEAR_AC_REQ = 1",
+          "micro_operation": "AC_CLEAR"
+        },
+        {
+          "predicate": "IO_SKIP_REQ = 1",
+          "micro_operation": "PC_INC"
+        },
+        {
+          "predicate": "IOT_READ_PENDING = 1",
+          "micro_operation": "DB_READ_TO_AC"
+        }
+      ]
+    },
+    {
+      "id": "iot:9.1:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 176
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 010"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.1:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 176
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 010"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "IE_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.1:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 176
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 010"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.1:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 176
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 010"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.2:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 194
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 001"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.2:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 194
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 001"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "IE_SET",
+        "II_SET"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.2:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 194
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 001"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.2:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 194
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 001"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.3:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 217
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 000"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.3:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 217
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 000"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "IE_CLEAR"
+      ],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IE = 1",
+          "micro_operation": "PC_INC"
+        }
+      ]
+    },
+    {
+      "id": "iot:9.3:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 217
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 000"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.3:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 217
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 000"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.4:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 246
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 011"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.4:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 246
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 011"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "/INT_REQ = 0",
+          "micro_operation": "PC_INC"
+        }
+      ]
+    },
+    {
+      "id": "iot:9.4:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 246
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 011"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.4:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 246
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 011"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.5:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 275
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_GTF = 1"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "AC_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.5:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 275
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_GTF = 1"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "GTF_FLAGS_TO_AC"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.5:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 275
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_GTF = 1"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.5:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 275
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_GTF = 1"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.6:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 298
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_RTF = 1"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.6:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 298
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_RTF = 1"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "AC_TO_L",
+        "AC_TO_DF",
+        "AC_TO_DIF",
+        "IE_SET",
+        "II_SET",
+        "CIFP_SET"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.6:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 298
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_RTF = 1"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.6:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 298
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_RTF = 1"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.7:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 329
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 110"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.7:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 329
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 110"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.7:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 329
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 110"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.7:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 329
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_IOT = 1",
+        "IR_IOA = 000000",
+        "IR_IOT_OP = 110"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.8:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 353
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_CAF = 1"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.8:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 353
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_CAF = 1"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.8:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 353
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_CAF = 1"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:9.8:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 353
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_CAF = 1"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "AC_CLEAR",
+        "L_CLEAR",
+        "IE_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:10.1:ts1",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 393
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MEMEXT_IOT = 1"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:10.1:ts2",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 393
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MEMEXT_IOT = 1"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": [
+        {
+          "predicate": "IR_WRITES_DF = 1",
+          "micro_operation": "IR_DF_TO_DF"
+        },
+        {
+          "predicate": "IR_WRITES_IF = 1",
+          "micro_operation": "IR_IF_TO_DIF"
+        },
+        {
+          "predicate": "IR_WRITES_IF = 1 OR IR_RESTORES_IB = 1",
+          "micro_operation": "II_SET"
+        },
+        {
+          "predicate": "IR_WRITES_IF = 1 OR IR_RESTORES_IB = 1",
+          "micro_operation": "CIFP_SET"
+        },
+        {
+          "predicate": "IR_READS_DF = 1",
+          "micro_operation": "DF_TO_AC"
+        },
+        {
+          "predicate": "IR_READS_IF = 1",
+          "micro_operation": "IF_TO_AC"
+        },
+        {
+          "predicate": "IR_READS_IB = 1",
+          "micro_operation": "IB_TO_AC"
+        },
+        {
+          "predicate": "IR_RESTORES_IB = 1",
+          "micro_operation": "IB_TO_DF"
+        },
+        {
+          "predicate": "IR_RESTORES_IB = 1",
+          "micro_operation": "IB_TO_DIF"
+        }
+      ]
+    },
+    {
+      "id": "iot:10.1:ts3",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 393
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MEMEXT_IOT = 1"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "iot:10.1:ts4",
+      "source": {
+        "path": "docs/03-microarchitecture/06-iot-execution.md",
+        "line": 393
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = EXECUTE",
+        "IR_IS_MEMEXT_IOT = 1"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "interrupt:4.1",
+      "source": {
+        "path": "docs/03-microarchitecture/08-interrupt-execution.md",
+        "line": 61
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = INTERRUPT"
+      ],
+      "timing_state": 1,
+      "micro_operations": [
+        "PC_TO_MB",
+        "MA_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "interrupt:4.2",
+      "source": {
+        "path": "docs/03-microarchitecture/08-interrupt-execution.md",
+        "line": 72
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = INTERRUPT"
+      ],
+      "timing_state": 2,
+      "micro_operations": [
+        "IF_DF_TO_IB",
+        "IF_CLEAR",
+        "DF_CLEAR",
+        "DIF_CLEAR",
+        "CIFP_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "interrupt:4.3",
+      "source": {
+        "path": "docs/03-microarchitecture/08-interrupt-execution.md",
+        "line": 89
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = INTERRUPT"
+      ],
+      "timing_state": 3,
+      "micro_operations": [
+        "MEM_WRITE_FROM_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "interrupt:4.4",
+      "source": {
+        "path": "docs/03-microarchitecture/08-interrupt-execution.md",
+        "line": 98
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = INTERRUPT"
+      ],
+      "timing_state": 4,
+      "micro_operations": [
+        "PC_SET_1",
+        "IE_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "dma:3.1",
+      "source": {
+        "path": "docs/03-microarchitecture/10-dma-execution.md",
+        "line": 37
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DMA"
+      ],
+      "timing_state": 1,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "dma:3.2",
+      "source": {
+        "path": "docs/03-microarchitecture/10-dma-execution.md",
+        "line": 47
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DMA"
+      ],
+      "timing_state": 2,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "dma:3.3",
+      "source": {
+        "path": "docs/03-microarchitecture/10-dma-execution.md",
+        "line": 57
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DMA"
+      ],
+      "timing_state": 3,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "dma:3.4",
+      "source": {
+        "path": "docs/03-microarchitecture/10-dma-execution.md",
+        "line": 67
+      },
+      "execution_model": "major-state",
+      "context": [
+        "MS = DMA"
+      ],
+      "timing_state": 4,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:6",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 137
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_LOAD_ADDRESS = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [
+        "CIFP_CLEAR",
+        "FP_SR_TO_PC",
+        "FP_IF_TO_DIF",
+        "FP_IF_TO_IF",
+        "FP_DF_TO_DF"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:7",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 177
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_EXAMINE = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [
+        "PC_TO_MA",
+        "PC_INC",
+        "MEM_READ_TO_MB"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:8",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 212
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_DEPOSIT = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [
+        "PC_TO_MA",
+        "PC_INC",
+        "FP_SR_TO_MB",
+        "MEM_WRITE_FROM_FP_SR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:9",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 256
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_CLEAR = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [
+        "AC_CLEAR",
+        "L_CLEAR",
+        "IE_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:10",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 309
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_START = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [
+        "AC_CLEAR",
+        "L_CLEAR",
+        "MQ_CLEAR",
+        "IE_CLEAR",
+        "II_CLEAR"
+      ],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:11",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 360
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_CONTINUE = 1"
+      ],
+      "timing_state": null,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    },
+    {
+      "id": "console:15",
+      "source": {
+        "path": "docs/03-microarchitecture/09-console-execution.md",
+        "line": 539
+      },
+      "execution_model": "console-transaction",
+      "context": [
+        "RUN = 0",
+        "FP_START = 0",
+        "FP_CLEAR = 0",
+        "FP_CONTINUE = 0",
+        "FP_LOAD_ADDRESS = 0",
+        "FP_EXAMINE = 0",
+        "FP_DEPOSIT = 0"
+      ],
+      "timing_state": null,
+      "micro_operations": [],
+      "conditional_micro_operations": []
+    }
+  ],
+  "diagnostics": []
+}

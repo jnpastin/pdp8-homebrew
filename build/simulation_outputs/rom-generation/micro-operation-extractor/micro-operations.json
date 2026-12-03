@@ -1,0 +1,1288 @@
+{
+  "format_version": 1,
+  "extraction_stage": "definition-validation",
+  "source": {
+    "path": "docs/03-microarchitecture/02-micro-operations.md"
+  },
+  "micro_operations": [
+    {
+      "name": "AC_AND_MB",
+      "category": "Arithmetic / Logical",
+      "description": "Performs a bitwise AND between the accumulator and the memory buffer, storing the result in the accumulator.",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC ← AC AND MB"
+      ],
+      "sources": [
+        "AC",
+        "MB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_AND_MB",
+        "line": 132
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "AC_CLEAR",
+      "category": "State Manipulation",
+      "description": "Sets the accumulator to zero, discarding any previous value. The zero is the AC input multiplexer's hardwired input (AC_SRC = ZERO), not an ALU result, so an AC clear can share a TS with an ALU operation such as PC_INC.",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_CLEAR",
+        "line": 150
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "AC_TO_DF",
+      "category": "Register Transfer",
+      "description": "Transfers AC[2:0] into the Data Field register.",
+      "targets": [
+        "DF"
+      ],
+      "expression": [
+        "DF ← AC[2:0]"
+      ],
+      "sources": [
+        "AC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_TO_DF",
+        "line": 169
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "AC_TO_DIF",
+      "category": "Register Transfer",
+      "description": "Transfers AC[5:3] into the Deferred Instruction Field register.",
+      "targets": [
+        "DIF"
+      ],
+      "expression": [
+        "DIF ← AC[5:3]"
+      ],
+      "sources": [
+        "AC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_TO_DIF",
+        "line": 188
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "AC_TO_L",
+      "category": "Register Transfer",
+      "description": "Transfers AC[11] into the Link register without modifying AC.",
+      "targets": [
+        "L"
+      ],
+      "expression": [
+        "L ← AC[11]"
+      ],
+      "sources": [
+        "AC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_TO_L",
+        "line": 207
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "AC_TO_MB",
+      "category": "Register Transfer",
+      "description": "Transfers the value of the accumulator into the memory buffer for subsequent use in memory write operations.",
+      "targets": [
+        "MB"
+      ],
+      "expression": [
+        "MB ← AC"
+      ],
+      "sources": [
+        "AC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "AC_TO_MB",
+        "line": 226
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "ADD_AC_MB",
+      "category": "Arithmetic / Logical",
+      "description": "Adds the value in MB to the accumulator and stores the result in AC. A carry out of the most significant bit complements the Link register.",
+      "targets": [
+        "AC",
+        "L"
+      ],
+      "expression": [
+        "AC ← (AC + MB) mod 4096",
+        "L ← L XOR carry"
+      ],
+      "sources": [
+        "AC",
+        "MB",
+        "L"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "ADD_AC_MB",
+        "line": 245
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "CIFP_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the deferred instruction-field pending register when the pending field is applied by JMP or JMS, discarded during interrupt entry, or reset by Load Address.",
+      "targets": [
+        "CIFP"
+      ],
+      "expression": [
+        "CIFP ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "CIFP_CLEAR",
+        "line": 265
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "CIFP_SET",
+      "category": "State Manipulation",
+      "description": "Sets the CIF-pending register, marking a deferred instruction-field change initiated by CIF, RMF, or RTF and preserving interrupt inhibition until the field is applied by the next JMP or JMS.",
+      "targets": [
+        "CIFP"
+      ],
+      "expression": [
+        "CIFP ← 1"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "CIFP_SET",
+        "line": 284
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "DB_READ_TO_AC",
+      "category": "I/O / External",
+      "description": "Reads the value present on the System Data Bus (DB) and ORs it into the Accumulator (AC). This is the only defined mechanism for CPU ingestion of data from the DB domain.",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC ← AC OR DB_input"
+      ],
+      "sources": [
+        "AC",
+        "DB_input"
+      ],
+      "preconditions": [
+        {
+          "text": "A device is currently driving DB",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 322
+          }
+        },
+        {
+          "text": "DB contains valid data within DB_VALID of the TS ([Timing Terminology §5.8](../09-timing/01-terminology.md#58-db-transfer-window-db_valid))",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 323
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "text": "AC must not be written by any other μop in the same TS",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 326
+          }
+        },
+        {
+          "text": "DB_input validity is defined externally and must not be assumed by control",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 327
+          }
+        }
+      ],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "DB_READ_TO_AC",
+        "line": 303
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "DF_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the data field register.",
+      "targets": [
+        "DF"
+      ],
+      "expression": [
+        "DF ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "DF_CLEAR",
+        "line": 331
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "DF_TO_AC",
+      "category": "Register Transfer",
+      "description": "Transfers the current DF register value to AC[5:3]",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC[5:3] ← AC[5:3] OR DF",
+        "AC remaining bits unaffected"
+      ],
+      "sources": [
+        "AC",
+        "DF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "DF_TO_AC",
+        "line": 350
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "DIF_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the deferred instruction field register.",
+      "targets": [
+        "DIF"
+      ],
+      "expression": [
+        "DIF ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "DIF_CLEAR",
+        "line": 370
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "DIF_TO_IF",
+      "category": "Register Transfer",
+      "description": "Applies the pending deferred instruction field by transferring DIF into IF at the next JMP or JMS, gated by CIFP.",
+      "targets": [
+        "IF"
+      ],
+      "expression": [
+        "IF ← DIF"
+      ],
+      "sources": [
+        "DIF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "DIF_TO_IF",
+        "line": 389
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "EA_ADDR_TO_MA",
+      "category": "Register Transfer",
+      "description": "Transfers the effective address (address portion) into the memory address register for operand access.",
+      "targets": [
+        "MA"
+      ],
+      "expression": [
+        "MA ← EA_ADDR"
+      ],
+      "sources": [
+        "EA_ADDR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "EA_ADDR_TO_MA",
+        "line": 408
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "FP_DF_TO_DF",
+      "category": "Register Transfer",
+      "description": "Loads the Data Field register from the Front Panel DF switch setting.",
+      "targets": [
+        "DF"
+      ],
+      "expression": [
+        "DF ← FP_DF"
+      ],
+      "sources": [
+        "FP_DF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "FP_DF_TO_DF",
+        "line": 427
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "FP_IF_TO_DIF",
+      "category": "Register Transfer",
+      "description": "Loads the Deferred Instruction Field register from the Front Panel IF switch setting.",
+      "targets": [
+        "DIF"
+      ],
+      "expression": [
+        "DIF ← FP_IF"
+      ],
+      "sources": [
+        "FP_IF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "FP_IF_TO_DIF",
+        "line": 446
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "FP_IF_TO_IF",
+      "category": "Register Transfer",
+      "description": "Loads the Instruction Field register from the Front Panel IF switch setting.",
+      "targets": [
+        "IF"
+      ],
+      "expression": [
+        "IF ← FP_IF"
+      ],
+      "sources": [
+        "FP_IF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "FP_IF_TO_IF",
+        "line": 465
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "FP_SR_TO_MB",
+      "category": "Register Transfer",
+      "description": "Loads the Memory Buffer register from the Front Panel Switch Register.",
+      "targets": [
+        "MB"
+      ],
+      "expression": [
+        "MB ← FP_SR"
+      ],
+      "sources": [
+        "FP_SR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "FP_SR_TO_MB",
+        "line": 484
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "FP_SR_TO_PC",
+      "category": "Register Transfer",
+      "description": "Loads the Program Counter register from the Front Panel Switch Register.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "PC ← FP_SR"
+      ],
+      "sources": [
+        "FP_SR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "FP_SR_TO_PC",
+        "line": 503
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "GTF_FLAGS_TO_AC",
+      "category": "Register Transfer",
+      "description": "Assembles the implemented PDP-8/E processor flags word and ORs it into AC.",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC[11] ← AC[11] OR L",
+        "AC[10] ← AC[10]",
+        "AC[9] ← AC[9] OR (/INT_REQ = 0)",
+        "AC[8] ← AC[8]",
+        "AC[7] ← AC[7] OR IE",
+        "AC[6] ← AC[6]",
+        "AC[5:3] ← AC[5:3] OR IB[5:3]",
+        "AC[2:0] ← AC[2:0] OR IB[2:0]"
+      ],
+      "sources": [
+        "AC",
+        "L",
+        "/INT_REQ",
+        "IE",
+        "IB"
+      ],
+      "preconditions": [
+        {
+          "text": "AC was cleared by AC_CLEAR at the preceding TP.",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 548
+          }
+        },
+        {
+          "text": "/INT_REQ is stable during the active TS ([External Inputs §7](../04-control/10-control-input-definitions/04-external-inputs.md#int_req)).",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 549
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "text": "Bits 10, 8, and 6 remain clear because AC was cleared at the preceding TP and this micro-operation does not set them.",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 552
+          }
+        },
+        {
+          "text": "Observing /INT_REQ does not acknowledge, clear, or consume any controller interrupt condition.",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 553
+          }
+        }
+      ],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "GTF_FLAGS_TO_AC",
+        "line": 522
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IB_TO_AC",
+      "category": "Register Transfer",
+      "description": "Transfers the saved instruction and data fields from IB into AC[5:0].",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC[5:3] ← AC[5:3] OR IB[5:3]",
+        "AC[2:0] ← AC[2:0] OR IB[2:0]",
+        "AC remaining bits unaffected"
+      ],
+      "sources": [
+        "AC",
+        "IB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IB_TO_AC",
+        "line": 557
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IB_TO_DF",
+      "category": "Register Transfer",
+      "description": "Transfers the DF value from IB (IB[2:0]) to the DF register",
+      "targets": [
+        "DF"
+      ],
+      "expression": [
+        "DF ← IB[2:0]"
+      ],
+      "sources": [
+        "IB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IB_TO_DF",
+        "line": 578
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IB_TO_DIF",
+      "category": "Register Transfer",
+      "description": "Transfers the saved IF value from IB (IB[5:3]) into DIF as a pending (deferred) instruction field change.",
+      "targets": [
+        "DIF"
+      ],
+      "expression": [
+        "DIF ← IB[5:3]"
+      ],
+      "sources": [
+        "IB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IB_TO_DIF",
+        "line": 597
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IE_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the interrupt enable register.",
+      "targets": [
+        "IE"
+      ],
+      "expression": [
+        "IE ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IE_CLEAR",
+        "line": 616
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IE_SET",
+      "category": "State Manipulation",
+      "description": "Sets the interrupt enable register.",
+      "targets": [
+        "IE"
+      ],
+      "expression": [
+        "IE ← 1"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IE_SET",
+        "line": 635
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IF_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the instruction field register.",
+      "targets": [
+        "IF"
+      ],
+      "expression": [
+        "IF ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IF_CLEAR",
+        "line": 654
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IF_DF_TO_IB",
+      "category": "Register Transfer",
+      "description": "Loads the contents of IF and DF into IB",
+      "targets": [
+        "IB"
+      ],
+      "expression": [
+        "IB ← concat(IF, DF)"
+      ],
+      "sources": [
+        "IF",
+        "DF"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "concat(IF, DF) is a combinational datapath value",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 692
+          }
+        }
+      ],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IF_DF_TO_IB",
+        "line": 673
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IF_TO_AC",
+      "category": "Register Transfer",
+      "description": "Transfers the current IF register value to AC[5:3]",
+      "targets": [
+        "AC"
+      ],
+      "expression": [
+        "AC[5:3] ← AC[5:3] OR IF",
+        "AC remaining bits unaffected"
+      ],
+      "sources": [
+        "AC",
+        "IF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IF_TO_AC",
+        "line": 696
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "II_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the interrupt inhibit register, allowing interrupt recognition.",
+      "targets": [
+        "II"
+      ],
+      "expression": [
+        "II ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "II_CLEAR",
+        "line": 716
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "II_SET",
+      "category": "State Manipulation",
+      "description": "Sets the interrupt inhibit register, preventing interrupt recognition until it is cleared.",
+      "targets": [
+        "II"
+      ],
+      "expression": [
+        "II ← 1"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "II_SET",
+        "line": 735
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IR_ADDR_TO_EA_ADDR",
+      "category": "Address Formation",
+      "description": "Constructs the base effective address from the instruction address field using page selection rules. MA holds the instruction's address (IA) throughout FETCH.",
+      "targets": [
+        "EA_ADDR"
+      ],
+      "expression": [
+        "if IR_ZERO_PAGE == 1:",
+        "EA_ADDR ← (0…0 || IR[6:0])",
+        "else:",
+        "EA_ADDR ← (MA[11:7] || IR[6:0])"
+      ],
+      "sources": [
+        "IR",
+        "MA"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IR_ADDR_TO_EA_ADDR",
+        "line": 754
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IR_ADDR_TO_PC",
+      "category": "Control Flow",
+      "description": "Loads the program counter with the address formed from the instruction address field by the same page selection rules as IR_ADDR_TO_EA_ADDR. Used by a direct JMP at FETCH TP3, where EA_ADDR loads at the same TP and so cannot be the source.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "if IR_ZERO_PAGE == 1:",
+        "PC ← (0…0 || IR[6:0])",
+        "else:",
+        "PC ← (MA[11:7] || IR[6:0])"
+      ],
+      "sources": [
+        "IR",
+        "MA"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IR_ADDR_TO_PC",
+        "line": 776
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IR_DF_TO_DF",
+      "category": "Register Transfer",
+      "description": "Transfers the current field value from the IR to DF",
+      "targets": [
+        "DF"
+      ],
+      "expression": [
+        "DF ← IR[5:3]"
+      ],
+      "sources": [
+        "IR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IR_DF_TO_DF",
+        "line": 798
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "IR_IF_TO_DIF",
+      "category": "Register Transfer",
+      "description": "Transfers the current field value from the IR to DIF",
+      "targets": [
+        "DIF"
+      ],
+      "expression": [
+        "DIF ← IR[5:3]"
+      ],
+      "sources": [
+        "IR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "IR_IF_TO_DIF",
+        "line": 817
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "L_CLEAR",
+      "category": "State Manipulation",
+      "description": "Sets the Link to zero, discarding any previous value.",
+      "targets": [
+        "L"
+      ],
+      "expression": [
+        "L ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "L_CLEAR",
+        "line": 836
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MA_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the memory address register.",
+      "targets": [
+        "MA"
+      ],
+      "expression": [
+        "MA ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MA_CLEAR",
+        "line": 855
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MB_INC",
+      "category": "State Manipulation",
+      "description": "Increments the value stored in MB, producing a new value for subsequent use.",
+      "targets": [
+        "MB"
+      ],
+      "expression": [
+        "MB ← MB + 1"
+      ],
+      "sources": [
+        "MB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MB_INC",
+        "line": 874
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MB_TO_EA_ADDR",
+      "category": "Register Transfer",
+      "description": "Transfers the value currently held in MB into EA_ADDR as the resolved effective address (address portion).",
+      "targets": [
+        "EA_ADDR"
+      ],
+      "expression": [
+        "EA_ADDR ← MB"
+      ],
+      "sources": [
+        "MB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MB_TO_EA_ADDR",
+        "line": 893
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MB_TO_PC",
+      "category": "Control Flow",
+      "description": "Loads the program counter with the value in the memory buffer, through the IDB. Used by a JMP I at DEFER TP4, where MB holds the resolved pointer after any auto-index increment.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "PC ← MB"
+      ],
+      "sources": [
+        "MB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MB_TO_PC",
+        "line": 912
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MDB_TO_IR",
+      "category": "Register Transfer",
+      "description": "Loads the instruction register with the instruction word on MDB during an instruction-fetch memory read, at the same TP at which MEM_READ_TO_MB loads MB.",
+      "targets": [
+        "IR"
+      ],
+      "expression": [
+        "IR ← MDB"
+      ],
+      "sources": [
+        "MDB"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Selected only in the same TS as MEM_READ_TO_MB (MDB carries memory data only during a read).",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 950
+          }
+        },
+        {
+          "text": "Selected only in FETCH.",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 951
+          }
+        }
+      ],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MDB_TO_IR",
+        "line": 931
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MEM_READ_TO_MB",
+      "category": "Memory Operations",
+      "description": "Reads the value at the address on AB, from MA, or from PC for EXAMINE (AB_SRC), and places it into the memory buffer.",
+      "targets": [
+        "MB"
+      ],
+      "expression": [
+        "MB ← M[MEM_ADDR]",
+        "Where:",
+        "MEM_ADDR = {MFB, AB}",
+        "    AB  = MA when AB_SRC = MA, PC when AB_SRC = PC",
+        "    MFB = IF when MFB_SRC = IF, DF when MFB_SRC = DF"
+      ],
+      "sources": [
+        "MA or PC",
+        "IF or DF"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MEM_READ_TO_MB",
+        "line": 955
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MEM_WRITE_FROM_FP_SR",
+      "category": "Memory Operations",
+      "description": "Writes the value currently present in the Front Panel Switch Register to the memory location specified by PC (AB_SRC = PC), for DEPOSIT.",
+      "targets": [
+        "M[MEM_ADDR]"
+      ],
+      "expression": [
+        "M[MEM_ADDR] ← FP_SR",
+        "Where:",
+        "MEM_ADDR = {MFB, AB}",
+        "    AB  = MA when AB_SRC = MA, PC when AB_SRC = PC",
+        "    MFB = IF when MFB_SRC = IF, DF when MFB_SRC = DF"
+      ],
+      "sources": [
+        "MA or PC",
+        "IF or DF",
+        "FP_SR"
+      ],
+      "preconditions": [],
+      "constraints": [
+        {
+          "text": "Intended for front-panel deposit operations",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 1007
+          }
+        },
+        {
+          "text": "May be executed concurrently with FP_SR_TO_MB",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 1008
+          }
+        },
+        {
+          "text": "Does not depend on MB contents",
+          "source": {
+            "path": "docs/03-microarchitecture/02-micro-operations.md",
+            "line": 1009
+          }
+        }
+      ],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MEM_WRITE_FROM_FP_SR",
+        "line": 981
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MEM_WRITE_FROM_MB",
+      "category": "Memory Operations",
+      "description": "Writes the value stored in MB to the memory location on AB (MA, or PC for a console DEPOSIT's address, per AB_SRC).",
+      "targets": [
+        "M[MEM_ADDR]"
+      ],
+      "expression": [
+        "M[MEM_ADDR] ← MB",
+        "Where:",
+        "MEM_ADDR = {MFB, AB}",
+        "    AB  = MA when AB_SRC = MA, PC when AB_SRC = PC",
+        "    MFB = IF when MFB_SRC = IF, DF when MFB_SRC = DF"
+      ],
+      "sources": [
+        "MA or PC",
+        "IF or DF",
+        "MB"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MEM_WRITE_FROM_MB",
+        "line": 1013
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "MQ_CLEAR",
+      "category": "State Manipulation",
+      "description": "Clears the Multiplier Quotient register.",
+      "targets": [
+        "MQ"
+      ],
+      "expression": [
+        "MQ ← 0"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "MQ_CLEAR",
+        "line": 1040
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "OPR_PASS",
+      "category": "Arithmetic / Logical",
+      "description": "Loads AC and L from the OPR pass unit, which performs the AC and L operations of a whole OPR instruction in one pass. The pass unit's stage functions are selected directly by IR bits ([OPR Pass Unit §4](./07-opr/00-pass-unit.md#4-stage-selection)); this μop selects only that AC and L load from it. Selected in FETCH TS3 when IR_CLASS = 011, 100, or 101.",
+      "targets": [
+        "AC",
+        "L"
+      ],
+      "expression": [
+        "(L, AC) ← OPR_PASS(L, AC, MQ, FP_SR, IR)"
+      ],
+      "sources": [
+        "AC",
+        "L",
+        "MQ",
+        "FP_SR",
+        "IR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "OPR_PASS",
+        "line": 1059
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "OPR_PASS_TO_MQ",
+      "category": "Arithmetic / Logical",
+      "description": "Loads MQ from the OPR pass unit's MQ output: with MQL, the AC after CLA; without MQL, MQ itself, so MQ is reloaded unchanged ([Group 3 Execution §4](./07-opr/03-group3-execution.md#4-opr-pass)). Selected in FETCH TS3 when IR_CLASS = 101, at the same TP as OPR_PASS, so SWP exchanges AC and MQ.",
+      "targets": [
+        "MQ"
+      ],
+      "expression": [
+        "MQ ← OPR_PASS_MQ(AC, MQ, IR)"
+      ],
+      "sources": [
+        "AC",
+        "MQ",
+        "IR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "OPR_PASS_TO_MQ",
+        "line": 1078
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "PC_INC",
+      "category": "Control Flow",
+      "description": "Increments the program counter to point to the next sequential instruction.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "PC ← PC + 1"
+      ],
+      "sources": [
+        "PC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "PC_INC",
+        "line": 1097
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "PC_LOAD_EA_ADDR",
+      "category": "Control Flow",
+      "description": "Replaces the program counter with the contents of the EA register.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "PC ← EA_ADDR"
+      ],
+      "sources": [
+        "EA_ADDR"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "PC_LOAD_EA_ADDR",
+        "line": 1116
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "PC_SET_1",
+      "category": "State Manipulation",
+      "description": "Sets the program counter to address 0001.",
+      "targets": [
+        "PC"
+      ],
+      "expression": [
+        "PC ← 0001"
+      ],
+      "sources": [],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "PC_SET_1",
+        "line": 1135
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "PC_TO_MA",
+      "category": "Register Transfer",
+      "description": "Transfers the program counter into the memory address register for instruction fetch.",
+      "targets": [
+        "MA"
+      ],
+      "expression": [
+        "MA ← PC"
+      ],
+      "sources": [
+        "PC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "PC_TO_MA",
+        "line": 1154
+      },
+      "extraction_status": "definition-validated"
+    },
+    {
+      "name": "PC_TO_MB",
+      "category": "Register Transfer",
+      "description": "Transfers the program counter into the memory buffer, typically used to stage a return address for storage in memory.",
+      "targets": [
+        "MB"
+      ],
+      "expression": [
+        "MB ← PC"
+      ],
+      "sources": [
+        "PC"
+      ],
+      "preconditions": [],
+      "constraints": [],
+      "source": {
+        "path": "docs/03-microarchitecture/02-micro-operations.md",
+        "heading": "PC_TO_MB",
+        "line": 1173
+      },
+      "extraction_status": "definition-validated"
+    }
+  ],
+  "diagnostics": []
+}

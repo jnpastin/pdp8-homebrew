@@ -1,0 +1,108 @@
+Control Store Packing Report
+============================
+
+Status: SUCCEEDED
+Errors: 0
+
+Summary
+-------
+Datapath bits: 40 of 40
+EXECUTE variants: TS1=4, TS2=19, TS3=8, TS4=7
+Overlay groups: 4 (select bits needed: 2)
+IR_SEQ as a single bit: feasible
+Verified address checks: 105411
+
+Overlay groups
+--------------
+0: [0] IOT_READ_PENDING, [1] IOT_WRITE_PENDING, [2] IO_CLEAR_AC_REQ, [3] IO_READ_REQ, [4] IO_WRITE_REQ
+1 (RUN = 0): [0..2] FP_CMD, [3] AUTO_INDEX_REQUIRED, [4] CIFP
+1 (RUN = 1): [2] SKIP, [3] AUTO_INDEX_REQUIRED, [4] CIFP
+2: [0] /INT_REQ, [1] IOT_READ_PENDING, [2] IOT_WRITE_PENDING, [3] IO_CLEAR_AC_REQ, [4] IO_SKIP_REQ
+3: [0] CIFP, [1] IE, [2] ISZ_SKIP_REQ
+Non-EXECUTE group (wired): 1
+
+EXECUTE variants
+----------------
+TS1 v00: group 0, 2048 IR values, signals none
+TS1 v01: group 3, 512 IR values, signals CIFP
+TS1 v02: group 0, 511 IR values, signals none
+TS1 v03: group 0, 1 IR values, signals none
+TS2 v00: group 0, 768 IR values, signals none
+TS2 v01: group 0, 768 IR values, signals none
+TS2 v02: group 0, 512 IR values, signals none
+TS2 v03: group 0, 512 IR values, signals none
+TS2 v04: group 3, 1 IR values, signals IE
+TS2 v05: group 0, 1 IR values, signals none
+TS2 v06: group 0, 1 IR values, signals none
+TS2 v07: group 2, 1 IR values, signals /INT_REQ
+TS2 v08: group 0, 1 IR values, signals none
+TS2 v09: group 0, 1 IR values, signals none
+TS2 v10: group 0, 38 IR values, signals none
+TS2 v11: group 0, 440 IR values, signals IO_CLEAR_AC_REQ, IO_READ_REQ, IO_WRITE_REQ
+TS2 v12: group 0, 8 IR values, signals none
+TS2 v13: group 0, 8 IR values, signals none
+TS2 v14: group 0, 8 IR values, signals none
+TS2 v15: group 0, 1 IR values, signals none
+TS2 v16: group 0, 1 IR values, signals none
+TS2 v17: group 0, 1 IR values, signals none
+TS2 v18: group 0, 1 IR values, signals none
+TS3 v00: group 0, 512 IR values, signals none
+TS3 v01: group 0, 512 IR values, signals none
+TS3 v02: group 0, 512 IR values, signals none
+TS3 v03: group 0, 256 IR values, signals none
+TS3 v04: group 0, 256 IR values, signals none
+TS3 v05: group 0, 512 IR values, signals none
+TS3 v06: group 0, 72 IR values, signals none
+TS3 v07: group 0, 440 IR values, signals IOT_READ_PENDING, IOT_WRITE_PENDING, IO_CLEAR_AC_REQ, IO_READ_REQ, IO_WRITE_REQ
+TS4 v00: group 0, 1095 IR values, signals none
+TS4 v01: group 3, 256 IR values, signals ISZ_SKIP_REQ
+TS4 v02: group 3, 256 IR values, signals ISZ_SKIP_REQ
+TS4 v03: group 0, 512 IR values, signals none
+TS4 v04: group 0, 512 IR values, signals none
+TS4 v05: group 0, 1 IR values, signals none
+TS4 v06: group 2, 440 IR values, signals IOT_READ_PENDING, IOT_WRITE_PENDING, IO_CLEAR_AC_REQ, IO_SKIP_REQ
+
+Datapath layout
+---------------
+bits 0..2: AC_SRC, DF_SRC, MA_SRC
+bits 3..5: DIF_SRC, ALU_A_SRC, EA_ADDR_SRC
+bits 6..8: IDB_SRC, IOT_TRANSFER_VAL
+bits 9..10: ALU_OP, IF_SRC
+bits 11..12: L_OP, MB_SRC, PC_SRC
+bits 13..14: MDB_SRC
+bits 15..15: /RD
+bits 16..16: /WR
+bits 17..17: AB_SRC, IE_VAL
+bits 18..18: AC_LOAD
+bits 19..19: ALU_B_SRC, CIFP_VAL
+bits 20..20: CIFP_LOAD
+bits 21..21: DF_LOAD
+bits 22..22: DIF_LOAD
+bits 23..23: EA_ADDR_LOAD
+bits 24..24: IB_LOAD
+bits 25..25: IDB_DRIVE
+bits 26..26: IE_LOAD
+bits 27..27: IF_LOAD
+bits 28..28: II_LOAD
+bits 29..29: II_VAL
+bits 30..30: IOT_TRANSFER_LOAD
+bits 31..31: IR_LOAD
+bits 32..32: L_LOAD
+bits 33..33: MA_LOAD
+bits 34..34: MB_LOAD
+bits 35..35: MFB_SRC
+bits 36..36: MQ_LOAD
+bits 37..37: MQ_SRC
+bits 38..38: PC_INC
+bits 39..39: PC_LOAD
+
+IR_SEQ decodes needed
+---------------------
+NON_EXECUTE:TS1: none
+NON_EXECUTE:TS2: none
+NON_EXECUTE:TS3: none
+NON_EXECUTE:TS4: IR_INDIRECT
+EXECUTE:TS1: none
+EXECUTE:TS2: none
+EXECUTE:TS3: none
+EXECUTE:TS4: IR_IS_CAF

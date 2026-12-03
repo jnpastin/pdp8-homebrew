@@ -1,0 +1,28 @@
+Timing ROM Generation Report
+============================
+
+Status: SUCCEEDED
+Errors: 0
+
+Entries (TS length / TP width -> byte)
+--------------------------------------
+mode 0 DEFER     AUTO_INDEX_REQUIRED = 0: 5/1 -> 04, 8/1 -> 07, 6/1 -> 05, 5/1 -> 04
+mode 0 DEFER     AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/1 -> 06, 7/2 -> 0D
+mode 0 DMA       AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/2 -> 0E, 7/1 -> 06, 7/1 -> 06
+mode 0 DMA       AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/2 -> 0E, 7/1 -> 06, 7/1 -> 06
+mode 0 EXECUTE   AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/2 -> 0D
+mode 0 EXECUTE   AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/2 -> 0D
+mode 0 FETCH     AUTO_INDEX_REQUIRED = 0: 5/1 -> 04, 8/1 -> 07, 6/1 -> 05, 5/1 -> 04
+mode 0 FETCH     AUTO_INDEX_REQUIRED = 1: 5/1 -> 04, 8/1 -> 07, 6/1 -> 05, 5/1 -> 04
+mode 0 INTERRUPT AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/1 -> 06
+mode 0 INTERRUPT AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/1 -> 06
+mode 1 DEFER     AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/1 -> 06, 7/1 -> 06
+mode 1 DEFER     AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/1 -> 06, 7/2 -> 0D
+mode 1 DMA       AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/2 -> 0E, 7/1 -> 06, 7/1 -> 06
+mode 1 DMA       AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/2 -> 0E, 7/1 -> 06, 7/1 -> 06
+mode 1 EXECUTE   AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/2 -> 0D
+mode 1 EXECUTE   AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/2 -> 0D
+mode 1 FETCH     AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/1 -> 06, 7/1 -> 06
+mode 1 FETCH     AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/1 -> 06, 7/1 -> 06
+mode 1 INTERRUPT AUTO_INDEX_REQUIRED = 0: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/1 -> 06
+mode 1 INTERRUPT AUTO_INDEX_REQUIRED = 1: 6/1 -> 05, 8/1 -> 07, 7/2 -> 0D, 7/1 -> 06

@@ -1,0 +1,14 @@
+Execution-Definition Extraction Report
+======================================
+
+Cases extracted: 83
+Information diagnostics: 3
+Warnings: 0
+Errors: 0
+Fatal errors: 0
+
+Diagnostics
+-----------
+INFO OPR_PASS_GROUP docs/03-microarchitecture/07-opr/01-group1-execution.md:46: The group is performed in one pass of the OPR pass unit, selected in FETCH and DEFER Execution; it has no EXECUTE cases.
+INFO OPR_PASS_GROUP docs/03-microarchitecture/07-opr/02-group2-execution.md:50: The group is performed in one pass of the OPR pass unit, selected in FETCH and DEFER Execution; it has no EXECUTE cases.
+INFO OPR_PASS_GROUP docs/03-microarchitecture/07-opr/03-group3-execution.md:46: The group is performed in one pass of the OPR pass unit, selected in FETCH and DEFER Execution; it has no EXECUTE cases.

@@ -1,0 +1,13 @@
+Symbolic Control-Word Generation Report
+=======================================
+
+Cases generated: 83
+Candidate written: yes
+Information diagnostics: 0
+Warnings: 0
+Errors: 0
+Fatal errors: 0
+
+Diagnostics
+-----------
+No diagnostics.
