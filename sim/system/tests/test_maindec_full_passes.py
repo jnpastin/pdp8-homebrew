@@ -14,17 +14,20 @@ one process, and about 12,000 per process with every core busy:
 
 - `short`: D0CC to D0JC (0.7 to 4.6 million instructions each), D1EC (10.3 million), and D2AB
   PRG2 routine 5, the reader timing test (5.4 million), and D2AB PRG6 routine 1, the echo test
-  typed from a script (4.6 million). About 15 minutes, bounded by D1EC.
+  typed from a script (4.6 million), and D2AB PRG4 routine 4, a line of ABC checked against
+  the write-up (5.1 million). About 15 minutes, bounded by D1EC.
 - `long`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
   million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
   the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
   with the loop-back jumper, at 1200 baud (12.1 million) and 110 baud (145.2 million), and D2AB
   PRG2 with the Teletype reader (75.3 million), and D2AB PRG10 reading 768 characters with
   random stalls (42.3 million) and at full speed (30.7 million), judged by its error count
-  halt, and D2AB PRG6 (11.0 million) and PRG11 (14.3 million) typed from a script and judged
-  by their printout. About 3 to 4 hours, bounded by D2AB PRG1 at 110 baud.
-- `all`: also D2AB PRG3 with the Teletype reader (487.6 million). About 11 hours, bounded by
-  PRG3.
+  halt, D2AB PRG6 (11.0 million) and PRG11 (14.3 million) typed from a script and judged by
+  their printout, D2AB PRG4 routines 43 (11.1 million) and 44 (69.4 million), and D2AB PRG5
+  (168.6 million) and PRG7 routine 0 (47.8 million) with the punch-to-reader loop. About 4
+  hours, bounded by D2AB PRG5.
+- `all`: also D2AB PRG3 with the Teletype reader (487.6 million), all of D2AB PRG4 (411.2
+  million), and all of D2AB PRG7 (1,225.6 million). About a day, bounded by PRG7.
 
 Not run: D2CA, which needs a PC8-E reader/punch model and has no write-up
 (sim/test_programs/README.md).
@@ -131,6 +134,7 @@ SHORT = (
     ("d1ec", 13_500_000, "marker"),         # first "EC" after 10,335,681 instructions
     ("d2ab-prg2-r5", 7_100_000, "end halt"),  # 5,429,450 instructions: the reader timing test
     ("d2ab-prg6-r1", 6_000_000, "end halt"),  # 4,627,274 instructions: the keyboard echo test
+    ("d2ab-prg4-r4", 6_700_000, "end halt"),  # 5,096,638 instructions: CHARACTER TESTS, ABC
 )
 LONG = (
     ("d1ha", 120_000_000, "marker"),        # first bell after 92,510,728 instructions
@@ -145,9 +149,15 @@ LONG = (
     ("d2ab-prg10-fast", 40_000_000, "end halt"),  # 30,715,778 instructions: at full speed
     ("d2ab-prg6", 14_300_000, "end halt"),  # 10,958,026 instructions, typed from a script
     ("d2ab-prg11", 18_600_000, "end halt"),  # 14,300,133 instructions, to its last expected line
+    ("d2ab-prg4-r43", 14_400_000, "end halt"),  # 11,052,772 instructions: all characters
+    ("d2ab-prg4-r44", 90_000_000, "end halt"),  # 69,361,891 instructions: the worst-case pattern
+    ("d2ab-prg5", 220_000_000, "end halt"),  # 168,618,961 instructions: two blocks punched and read
+    ("d2ab-prg7-r0", 62_000_000, "end halt"),  # 47,760,029 instructions, with the punch-to-reader loop
 )
 ALL = (
     ("d2ab-prg3", 640_000_000, "end halt"),  # 487,614,565 instructions, with the Teletype reader
+    ("d2ab-prg4", 535_000_000, "end halt"),  # 411,181,048 instructions, every printer pattern
+    ("d2ab-prg7", 1_600_000_000, "end halt"),  # 1,225,641,808 instructions, 25 routines
 )
 
 

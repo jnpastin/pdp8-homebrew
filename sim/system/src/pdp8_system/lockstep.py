@@ -80,7 +80,8 @@ def _reference_device(device, by_identity):
         return ReferenceKL8E.from_state(device.state())
     if type(device).__name__ == "DmaTestMaster":       # test equipment: the same model in both
         return copy.deepcopy(device)
-    if type(device).__name__ in ("Keyboard", "LoopbackJumper", "PaperTapeReader"):  # test equipment,
+    if type(device).__name__ in ("Keyboard", "LoopbackJumper", "PaperTapeReader",  # test equipment,
+                                 "PunchedTapeLoop"):
         if id(device.kl8e) not in by_identity:        # wired to the reference KL8E
             raise Divergence(f"a {type(device).__name__} must follow its KL8E in the device list")
         return copy.deepcopy(device, {id(device.kl8e): by_identity[id(device.kl8e)]})

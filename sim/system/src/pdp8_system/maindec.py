@@ -16,7 +16,8 @@ from pathlib import Path
 
 
 from .lockstep import Lockstep, disassemble
-from .machine import BINARY_COUNT_PATTERN, KL8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader, load_store
+from .machine import (BINARY_COUNT_PATTERN, KL8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader,
+                      PunchedTapeLoop, load_store)
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -37,9 +38,22 @@ def teletype(text: str) -> bytes:
     return bytes(0o200 | ord(c) for c in text)
 
 
-def d2ab_line(characters: str) -> str:
-    """A line of D2AB PRG11's printout: 24 groups of the three characters typed (observed)."""
-    return characters * 24 + "\r\n"
+def d2ab_line(pattern: str) -> str:
+    """A line of D2AB PRG4's or PRG11's printout: the pattern repeated across the ASR33's 72
+    columns, then CR LF (observed)."""
+    return (pattern * 72)[:72] + "\r\n"
+
+
+# D2AB §8.5: PRG4 routines 4 to 30 each type a line of three characters at full speed, in this
+# order; routine 43 types two lines of all characters (observed: the ASR33's printing characters
+# from A, repeated to 72); routine 44 types 12 lines of the ASR33's worst-case pattern, "'<W/W<"
+# with < the left arrow, which an ASR33 prints for 137 (_ in ASCII).
+D2AB_PRG4_GROUPS = ("ABC", "DEF", "GHI", "JKL", "MNO", "PQR", "STU", "VWX", "YZ0", "123", "456",
+                    "789", '!"#', "$%&", "'()", "*+,", "-./", ":;<", "=>?", "@[\\", "]^_")
+D2AB_ALL_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_"
+D2AB_ASR33_WORST_CASE = "'_W/W_"
+D2AB_PRG4_R43 = (d2ab_line(D2AB_ALL_CHARACTERS),) * 2
+D2AB_PRG4_R44 = ("WORST CASE PATTERN TEST",) + (d2ab_line(D2AB_ASR33_WORST_CASE),) * 12
 
 
 @dataclass(frozen=True)
@@ -58,6 +72,10 @@ class Diagnostic:
     kl8e_baud: int | None = None       # model the Teletype line at this baud rate (KL8E timing)
     loopback: bool = False             # the KL8E's output is jumpered to its input (LoopbackJumper)
     reader_tape: bytes | None = None   # a tape loop in the Teletype reader (PaperTapeReader)
+    punch_loop: int | None = None      # the punched tape fed into the reader after this many
+                                       # blank characters (PunchedTapeLoop)
+    pass_punched: int | None = None    # the run passes once this many characters have been
+                                       # punched, for a program that runs until stopped
     running_switches: int | None = None  # SR set once the program is running (the reader has
                                        # started its first character), for options read at any time
     stop_reads: int | None = None      # after the reader has started this many characters, SR0 = 1
@@ -190,6 +208,42 @@ DIAGNOSTICS = {
                              expected=("PRINTER EXERCISER", d2ab_line("ABC"), "TYPE IN DATA :",
                                        d2ab_line("XYZ")),
                              expected_ends=True, printout_halts=True),
+    # §4.6: PRG4 types the printer's test patterns (§8.5), which the user checks by eye; here each
+    # is checked for what §8.5 documents. Routines 31 to 42 and 45 to 50 are for the KSR35 and
+    # KSR37, and do nothing on the ASR33 selected (§4.1). 411.2 million instructions.
+    "d2ab-prg4": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG4 (printer)",
+                            switches=0o0004, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0000,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=110,
+                            expected=("CR TEST", "RIGHT MARGIN TEST", "----I" * 0o16, "SPACE TEST",
+                                      "LF TEST", "CHARACTER TESTS",
+                                      *(d2ab_line(group) for group in D2AB_PRG4_GROUPS),
+                                      *D2AB_PRG4_R43, *D2AB_PRG4_R44),
+                            printout_halts=True),
+    # §4.7: PRG5 punches a 512-character data block of the binary count pattern, each character
+    # followed by its complement, at full speed, reads it back through the punch-to-reader loop,
+    # and checks it; then again with stalls between characters, and so on until stopped (§8.6).
+    # SR5 = 1, set once it runs, halts on a read error (1452, the bad character in AC); SR5 = 0
+    # halts at the end of the block if there were errors (1465, the count in AC). Neither halt is
+    # in §6.1; both are read from the code. A block is 653 characters punched with its leader and
+    # trailer, so the run passes when the third starts: both blocks punched, read, and checked.
+    # 168.6 million instructions.
+    "d2ab-prg5": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG5 (punch)",
+                            switches=0o0005, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)), kl8e_baud=110,
+                            punch_loop=60, running_switches=0o0100, pass_punched=2 * 653 + 1,
+                            printout_halts=True),
+    # §4.9: PRG7 fills core with data, punches it, and reads and checks it through the punch-to-
+    # reader loop, with and without random delays, in 25 routines (§8.8); the data printed is
+    # also punched. SR5 = 1 at the 0236 halt halts on a read error (1452, the bad character in
+    # AC). §4.9 gives "normal run is with SR=0200, to halt on error", but its option list has
+    # SR5 = 1, and observed, SR = 0200 does not halt on a wrong character (it halts at 1465 at
+    # the block's end, with the error count in AC, as SR = 0000 does), so 0200 is read as a
+    # misprint for 0100. 1,225.6 million instructions, 47.7 to 50.4 million per routine.
+    "d2ab-prg7": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG7 (reader, printer, punch)",
+                            switches=0o0007, deposits=((0o0020, 0o0000), (0o0021, 0o0304), (0o0022, 0o0110)),
+                            continue_halts=frozenset({0o0237}), continue_switches=0o0100,
+                            pass_halts=frozenset({0o0301}), kl8e_baud=110, punch_loop=60,
+                            printout_halts=True),
     # §4.12: PRG12 punches the binary count pattern test tape until stopped (§8.11). It has no
     # documented halt; test_d2ab_tapes.py checks what it punches against BINARY_COUNT_PATTERN.
     "d2ab-prg12": Diagnostic("maindec-8e-d2ab", "Teletype KL8 Data Control Test, PRG12 (tape generator)",
@@ -217,19 +271,28 @@ DIAGNOSTICS = {
 }
 
 
-def d2ab_routine(program: str, routine: int) -> Diagnostic:
+def d2ab_routine(program: str, routine: int, **changes) -> Diagnostic:
     """One routine of a D2AB program (§4.2-§4.5 SR options): at the 0236 halt, SR1 = 1 selects the
     routine in SR6-11 and SR0 = 1 halts at its end (0324, §5.1). Selected, the routine repeats and
-    the program never reaches its end halt, so the first routine-end halt is the pass."""
+    the program never reaches its end halt, so the first routine-end halt is the pass. The program's
+    own options are kept, and `changes` replace its other fields."""
     d = DIAGNOSTICS[program]
-    return replace(d, title=f"{d.title}, routine {routine:o}", continue_switches=0o6000 | routine,
-                   pass_halts=frozenset({0o0325}))
+    return replace(d, title=f"{d.title}, routine {routine:o}",
+                   continue_switches=(d.continue_switches or 0) | 0o6000 | routine,
+                   pass_halts=frozenset({0o0325}), **changes)
 
 
 # PRG2 routine 4: the reader's interrupt (§8.3), about 98,000 instructions. Routine 5: the timing
 # test, the flag set within 103 ms of KCC (§6.1, halt 3706), about 5.4 million.
 DIAGNOSTICS["d2ab-prg2-r4"] = d2ab_routine("d2ab-prg2", 4)
 DIAGNOSTICS["d2ab-prg2-r5"] = d2ab_routine("d2ab-prg2", 5)
+# PRG4 routine 4: CHARACTER TESTS and its first line, ABC (5.1 million instructions); routines 43
+# and 44: all characters (11.0 million) and the worst-case pattern (69.8 million).
+DIAGNOSTICS["d2ab-prg4-r4"] = d2ab_routine("d2ab-prg4", 4, expected=("CHARACTER TESTS", d2ab_line("ABC")))
+DIAGNOSTICS["d2ab-prg4-r43"] = d2ab_routine("d2ab-prg4", 0o43, expected=D2AB_PRG4_R43)
+DIAGNOSTICS["d2ab-prg4-r44"] = d2ab_routine("d2ab-prg4", 0o44, expected=D2AB_PRG4_R44)
+# PRG7 routine 0, its shortest (47.7 million instructions).
+DIAGNOSTICS["d2ab-prg7-r0"] = d2ab_routine("d2ab-prg7", 0)
 # PRG6 routine 1: the echo test alone, typed "PDP-8/E" and RUBOUT.
 DIAGNOSTICS["d2ab-prg6-r1"] = replace(
     d2ab_routine("d2ab-prg6", 1), keys=(("RUBOUT ENDS ROUTINE.", teletype("PDP-8/E") + bytes([RUBOUT])),),
@@ -291,6 +354,8 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
         devices.append(PaperTapeReader(kl, d.reader_tape))
     if d.keys:
         devices.append(Keyboard(kl, d.keys))
+    if d.punch_loop is not None:
+        devices.append(PunchedTapeLoop(kl, d.punch_loop))
     m = Machine(load_store(), devices=devices)
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
@@ -374,6 +439,9 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
                 m.cont()
                 continue
             outcome.halt = f"at {pc:04o} {disassemble(ir)}, AC = {m.state['AC']:04o}"
+            break
+        if d.pass_punched is not None and len(kl.printed) >= d.pass_punched:
+            outcome.completed = True
             break
         if outcome.error_text or (stop_after_markers and outcome.markers >= stop_after_markers):
             break

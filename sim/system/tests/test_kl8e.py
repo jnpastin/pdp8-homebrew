@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system.lockstep import Divergence, Lockstep
-from pdp8_system.machine import KL8E, LoopbackJumper, Machine, PaperTapeReader, load_store
+from pdp8_system.machine import KL8E, LoopbackJumper, Machine, PaperTapeReader, PunchedTapeLoop, load_store
 from pdp8_system.machine import Keyboard as TypedKeyboard   # the equipment; Keyboard names tests
 
 HLT, NOP = 0o7402, 0o7000
@@ -162,6 +162,24 @@ class ScriptedKeyboard(unittest.TestCase):
         m = Machine(load_store(), devices=[TypedKeyboard(kl), kl])
         with self.assertRaises(Divergence):
             Lockstep(m)
+
+
+class PunchToReader(unittest.TestCase):
+    """The punched tape fed back into the reader (PunchedTapeLoop), as D2AB PRG5 and PRG7 run."""
+
+    def test_a_printed_character_is_read_back(self):
+        # TAD "A"; TLS; TSF; JMP .-1; CLA; KCC; KSF; JMP .-1; KRB; DCA 220; KCC; KSF; JMP .-1; KRB;
+        # HLT. The first read is the leader's blank character, the second the "A" punched.
+        kl = KL8E(baud=1200)
+        m = Machine(load_store(), devices=[kl, PunchedTapeLoop(kl, leader=1)])
+        m.deposit_block(0o200, [0o1230, 0o6046, 0o6041, 0o5202, 0o7200, 0o6032, 0o6031, 0o5206,
+                                0o6036, 0o3220, 0o6032, 0o6031, 0o5213, 0o6036, HLT])
+        m.deposit_block(0o220, [0o7777])
+        m.deposit_block(0o230, [0o0301])
+        m.load_address(0o200)
+        m.start()
+        Lockstep(m).run(60_000)
+        self.assertEqual((m.memory.read(0, 0o220), m.state["AC"], m.state["PC"]), (0, 0o301, 0o217))
 
 
 class Loopback(unittest.TestCase):
