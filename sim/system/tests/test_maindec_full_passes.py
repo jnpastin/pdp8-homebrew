@@ -29,7 +29,7 @@ one process, and about 12,000 per process with every core busy:
 - `all`: also D2AB PRG3 with the Teletype reader (487.6 million), all of D2AB PRG4 (411.2
   million), and all of D2AB PRG7 (1,225.6 million). About a day, bounded by PRG7.
 
-Not run: D2CA, which needs a PC8-E reader/punch model and has no write-up
+Not run: DHPCA, the PC8-E reader/punch test, not yet run against the PC8E model
 (sim/test_programs/README.md).
 """
 
