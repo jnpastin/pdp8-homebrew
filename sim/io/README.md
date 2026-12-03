@@ -47,9 +47,28 @@ How output completes is outside the controller contract (§17.4). The model comp
 
 `pdp8_io.Keyboard(kl8e, script)` is test equipment, not a device model: the Teletype keyboard, typed by an operator who answers what the program prints, as MAINDEC-8E-D2AB PRG6 and PRG11 ask (write-up §4.8, §4.11). The script is a list of (prompt, keys) steps: a step's keys start once its prompt has printed after the previous step's last key, compared in 7 bits. Keys are sent as given; an ASR33 sends bit 8 set, so "A" is 301 (inferred: the write-up does not say, but D2AB's code tests for RUBOUT as 377). A key goes down the same line as the reader's characters, timed the same way, and its start clears reader run. The next key waits until the line is free and the program has read the last one, since a key arriving while the keyboard flag is set would be lost (KL8E §9.3). Typing at the first boundary at which a key may start is inferred; a real typist is slower. The keyboard follows its KL8E in the device list and has no IOTs or interrupt.
 
-## 8. Testing
+## 8. PC8E
+
+`pdp8_io.PC8E(tape, loop, timed)` implements [PC8E-Compatible Paper-Tape Controller](../../docs/07-io/10-controllers/02-pc8e-paper-tape.md): device 01 (RPE, RSF, RRB, RFC, RRB RFC) and device 02 (PCE, PSF, PCF, PPC, PLS), the shared interrupt enable (set at initialization, §8), and the request and commit point of each IOT. The reader reads `tape` in order, looping if `loop` is set; past the end of a tape that does not loop, a requested character never arrives (§3: no end-of-tape detection). Completed punch characters are appended to `punched`.
+
+How the reader acquires a character and when the punch completes one are outside the controller contract (§9.4, §16.4). Without `timed`, a requested character arrives, and an accepted punch character completes, after `reader_delay` and `punch_delay` instruction boundaries (default 3). With `timed`, they follow the PC8-E and its PC04 reader/punch in simulated time, from the PDP-8/E Maintenance Manual, volume 3, chapter 2, and the Small Computer Handbook (1973), p. 6-11:
+
+| | Timed behavior | Source |
+|---|---|---|
+| Reader from a stop | the character over the photoarray loads at once | vol. 3 §2.2, p. 2-5 |
+| Reader running | the next character loads two motor steps later, a step every 1.67 ms (300 characters a second), if requested before the next step | vol. 3 §2.3, p. 2-9; §2.7, p. 2-16; Handbook p. 6-11 |
+| Reader stopping | a later request finds the reader stopped at that step, and it cannot restart for 40 ms | vol. 3 §2.2, §2.4, pp. 2-5, 2-9 |
+| First step after a stop | 5 ms, then 1.67 ms (inferred: the manual gives the first clock period and an adjustable ramp; the ramp is not modelled) | vol. 3 §2.3, p. 2-9 |
+| Punch | a character waits for the next PUNCH SYNC, and the flag sets at the end of the 10-ms PUNCH DONE that follows | vol. 3 p. 2-4, §2.8 |
+| Punch cycle | a sync every 20 ms from time zero (inferred from 50 characters a second) | Handbook p. 6-11 |
+
+Reading one character at a time, each from a stop, takes 45 ms a character, about 22 a second; the Handbook gives "25 characters/second" for start-stop reading. The real reader loads two or three characters of 377 when the tape runs out (vol. 3 p. 2-16), which the contract does not include. Where the PC8-E's logic and the contract differ, the model follows the contract: the PC8-E loads its punch buffer at TP3 for PPC as for PLS, and whether or not the punch is busy (vol. 3 §2.9), where the contract loads it at TP4 for PPC and refuses a character while the punch is busy (§16.3, §21).
+
+## 9. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
+
+`tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, the busy and discard rules, the end of the tape, the interrupt contribution, initialization, selection, and the timed reader and punch. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
 
 `tests/test_keyboard.py` drives a KL8E and its keyboard with no CPU: no key before its prompt, a key's arrival and its clearing of reader run, the next key waiting for the keyboard flag and for the line, each step waiting for its own prompt, and a prompt printed in pieces.
 
