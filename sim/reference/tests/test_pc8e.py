@@ -68,16 +68,24 @@ class Punch(unittest.TestCase):
                                       0o252: 0o7775}))
         self.assertEqual(device.punched, [0o101, 0o002, 0o377])
 
-    def test_ppc_accepts_after_the_instruction(self):
-        # §21: PPC's character is taken at TP4, a late action; a busy punch refuses it.
+    def test_ppc_and_pls_load_the_buffer_at_once(self):
+        # §16.3, §21, §22: the buffer loads at TP3, so neither has a late action, and an operation
+        # in progress takes the new character without beginning another.
         r, device = Reference(), PC8E()
         r.ac = 0o7252
-        skip, late = device.iot(r, 0o02, 4)
-        self.assertEqual((skip, device.punch_buffer), (False, 0))
-        late()
-        self.assertEqual((device.punch_buffer, device.punch_flag), (0o252, 0))
-        self.assertEqual(device.iot(r, 0o02, 6), (False, None))   # busy: PLS refused
-        self.assertEqual(device.punch_buffer, 0o252)
+        self.assertEqual(device.iot(r, 0o02, 4), (False, None))   # PPC: an operation begins
+        self.assertEqual((device.punch_buffer, device.punch_flag, device.punch_countdown), (0o252, 0, 3))
+        device.punch_flag = 1
+        r.ac = 0o0125
+        self.assertEqual(device.iot(r, 0o02, 6), (False, None))   # PLS: replaces, clears the flag
+        self.assertEqual((device.punch_buffer, device.punch_flag, device.punch_countdown), (0o125, 0, 3))
+
+    def test_pls_pls_psf_punches_the_second_character_once(self):
+        # §16.3: CLA CMA; PLS; CLA; PLS; PSF; JMP .-1; HLT punches one 000 (DHPCA PRG1 does this).
+        program = [0o7340, 0o6026, 0o7200, 0o6026, 0o6021, 0o5204, HLT]
+        for device in (PC8E(), PC8E(timed=True)):
+            run(machine(program, device), max_steps=1_000_000)
+            self.assertEqual(device.punched, [0o000])
 
 
 class Interrupts(unittest.TestCase):

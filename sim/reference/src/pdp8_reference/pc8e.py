@@ -1,10 +1,9 @@
 """PC8E-compatible paper-tape reader and punch controller, at the instruction level, for the
 reference model.
 
-Source: docs/07-io/10-controllers/02-pc8e-paper-tape.md (PC8E) §5-§25. Each IOT's effects are
-applied in two parts, following the commit points the contract gives: effects at TP2 or TP3 are
-visible to the interrupt-recognition decision at that instruction's completion; effects at TP4
-(only PPC's character) are not, and are returned as a `late` action.
+Source: docs/07-io/10-controllers/02-pc8e-paper-tape.md (PC8E) §5-§25. Every effect the contract
+commits does so at TP2 or TP3, so each is applied at once and is visible to the
+interrupt-recognition decision at that instruction's completion; no IOT has a `late` action.
 
 Reader and punch completion follow the same rules as the timing-state model (sim/io), which gives
 their sources: after `reader_delay` and `punch_delay` instruction boundaries or, when `timed`, at
@@ -57,6 +56,7 @@ class PC8E:
         self.reader_due_from_stop = None
         self.punch_countdown = None
         self.punch_due = None
+        self.punch_output = None
 
     def interrupt_request(self) -> bool:
         return bool(self.interrupt_enable and (self.reader_flag or self.punch_flag))
@@ -89,14 +89,18 @@ class PC8E:
             if not self.timed:
                 self.punch_countdown -= 1
                 done = self.punch_countdown <= 0
+                if done:
+                    self.punch_output = self.punch_buffer
             else:
                 if self.punch_due is None:
                     self.punch_due = -(-now_ns // PUNCH_CYCLE_NS) * PUNCH_CYCLE_NS + PUNCH_DONE_NS
+                if self.punch_output is None and now_ns >= self.punch_due - PUNCH_DONE_NS:
+                    self.punch_output = self.punch_buffer
                 done = now_ns >= self.punch_due
             if done:
                 self.punch_flag = 1
-                self.punched.append(self.punch_buffer)
-                self.punch_countdown = self.punch_due = None
+                self.punched.append(self.punch_output)
+                self.punch_countdown = self.punch_due = self.punch_output = None
 
     def selects(self, device: int) -> bool:
         return device in (READER, PUNCH)
@@ -129,16 +133,10 @@ class PC8E:
                 skip = bool(self.punch_flag)
             elif op == 2:                                  # PCF
                 self.punch_flag = 0
-            elif op in (4, 6) and self.punch_countdown is None:   # PPC, PLS (accepted only if idle)
-                char = ref.ac & 0o377
-
-                def accept(clear_flag=(op == 6)):
-                    self.punch_buffer = char
+            elif op in (4, 6):                             # PPC, PLS: the buffer at TP3
+                self.punch_buffer = ref.ac & 0o377
+                if self.punch_countdown is None:           # §16.3: begin an operation
                     self.punch_countdown = self.punch_delay if not self.timed else 0
-                    if clear_flag:
-                        self.punch_flag = 0
-                if op == 6:                                # PLS: at TP3
-                    accept()
-                else:                                      # PPC: at TP4
-                    late = accept
+                if op == 6:
+                    self.punch_flag = 0
         return skip, late

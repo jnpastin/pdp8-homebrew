@@ -12,12 +12,12 @@ Simulates the machine from its generated control-store images, to validate the d
 |---|---|
 | [`cpu`](./cpu/README.md) | the CPU, one timing state at a time, from the packed control-store and timing ROM images |
 | [`memory`](./memory/README.md) | main memory (32K words, undefined until written) |
-| [`io`](./io/README.md) | I/O controller models (KL8E) and the DMA arbiter |
+| [`io`](./io/README.md) | I/O controller models (KL8E, PC8E) and the DMA arbiter |
 | [`reference`](./reference/README.md) | an instruction-level reference model written from `docs/02-isa`, independent of the control store |
 | [`system`](./system/README.md) | the assembled machine: console helpers, paper-tape loading, lock-step comparison, MAINDEC runs |
-| [`test_programs`](./test_programs/README.md) | DEC MAINDEC-8E diagnostics, with their provenance |
+| [`test_programs`](./test_programs/README.md) | DEC MAINDEC diagnostics, with their provenance |
 
-The CPU and the reference model are compared in lock-step at every instruction boundary, interrupt entry, and DMA cycle: registers, fields, and memory writes must agree. The PC8E and RK8E controllers are not yet modelled.
+The CPU and the reference model are compared in lock-step at every instruction boundary, interrupt entry, and DMA cycle: registers, fields, and memory writes must agree. The KL8E and PC8E controllers are modelled; the RK8E is not yet.
 
 [`cpu/src/pdp8_cpu/design.py`](./cpu/src/pdp8_cpu/design.py) gives the paths of the control-store images and the time base.
 

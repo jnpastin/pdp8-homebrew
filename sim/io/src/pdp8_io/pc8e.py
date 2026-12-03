@@ -21,11 +21,16 @@ volume 3, chapter 2 describes them:
   first step after a stop as 5 ms and every later one as 1.67 ms, which is inferred. Reading one
   character at a time, each from a stop, then takes 45 ms a character, about 22 a second, where
   the Handbook gives "25 characters/second" for start-stop reading (p. 6-11).
-- The punch. "The punch motor operates continuously"; an accepted character waits for the PUNCH
-  SYNC at the start of the next mechanical cycle, is punched during a 10-ms PUNCH DONE, and "at the
-  end of the PUNCH DONE signal, the PUNCH FLAG flip-flop is set" (p. 2-2, p. 2-4). This model puts
-  a sync every 20 ms from time zero, a cycle per character at the Handbook's 50 characters a second
+- The punch. "The punch motor operates continuously"; a punch operation waits for the PUNCH SYNC
+  at the start of the next mechanical cycle, punches during a 10-ms PUNCH DONE, and "at the end of
+  the PUNCH DONE signal, the PUNCH FLAG flip-flop is set" (p. 2-2, p. 2-4). This model puts a sync
+  every 20 ms from time zero, a cycle per character at the Handbook's 50 characters a second
   (p. 6-11); the cycle's length and phase are inferred.
+
+PPC and PLS always load the punch buffer, and begin a punch operation if none is in progress
+(PC8E §16.3). The operation outputs the buffer as it is when output begins: when timed, at the
+operation's PUNCH SYNC (inferred), taken at the first boundary at or after it; otherwise as the
+operation completes, `punch_delay` boundaries after it began.
 
 The reader reads `tape` in order, looping if `loop` is set; at the end of a tape that does not
 loop, a requested character never arrives (PC8E §3: no end-of-tape detection; the real reader
@@ -34,7 +39,7 @@ appended to `punched`.
 
 `at_boundary(now_ns)` is called after each TP4 that completes an instruction and after INTERRUPT
 TP4, so the instruction-level reference model completes a character at the same instruction. A
-request or an accepted character is scheduled at the first boundary after it, as the KL8E's
+request or a punch operation is scheduled at the first boundary after it, as the KL8E's
 teleprinter output is.
 """
 
@@ -79,8 +84,9 @@ class PC8E:
                                           # (0 while pending, when timed)
         self.reader_due = None            # timed: when it loads
         self.reader_due_from_stop = None  # ... and whether the motor starts from a stop for it
-        self.punch_countdown = None       # an accepted punch character, as reader_countdown
+        self.punch_countdown = None       # a punch operation in progress, as reader_countdown
         self.punch_due = None
+        self.punch_output = None          # the character it outputs, once output begins
         self._transfer = None             # "read" or "write" accepted for the TS after TP2/TP3
         self._asserted = Response()
 
@@ -88,6 +94,7 @@ class PC8E:
         return {k: getattr(self, k) for k in (
             "reader_buffer", "reader_flag", "punch_buffer", "punch_flag", "interrupt_enable",
             "reader_countdown", "reader_due", "reader_due_from_stop", "punch_countdown", "punch_due",
+            "punch_output",
             "position", "motor_strobe", "motor_from_stop", "tape", "loop", "timed", "reader_delay",
             "punch_delay")}
 
@@ -124,15 +131,19 @@ class PC8E:
             if not self.timed:
                 self.punch_countdown -= 1
                 done = self.punch_countdown <= 0
+                if done:                                         # output begins as it completes
+                    self.punch_output = self.punch_buffer
             else:
                 if self.punch_due is None:
                     sync = -(-now_ns // PUNCH_CYCLE_NS) * PUNCH_CYCLE_NS
                     self.punch_due = sync + PUNCH_DONE_NS
+                if self.punch_output is None and now_ns >= self.punch_due - PUNCH_DONE_NS:
+                    self.punch_output = self.punch_buffer        # the PUNCH SYNC: output begins
                 done = now_ns >= self.punch_due
             if done:
                 self.punch_flag = 1
-                self.punched.append(self.punch_buffer)
-                self.punch_countdown = self.punch_due = None
+                self.punched.append(self.punch_output)
+                self.punch_countdown = self.punch_due = self.punch_output = None
 
     # -- interface -------------------------------------------------------------------------------
 
@@ -156,8 +167,8 @@ class PC8E:
             else:
                 if op == 1 and ts == 4:                          # PSF
                     r.io_skip_req = self.punch_flag
-                elif self.punch_countdown is None and ((op == 4 and ts == 3) or (op == 6 and ts == 2)):
-                    r.io_write_req = 1                           # PPC: write in TS4; PLS: in TS3
+                elif op in (4, 6) and ts == 2:                   # PPC, PLS: write in TS3
+                    r.io_write_req = 1
             if self._transfer == ("read", ts):
                 r.db = self.reader_buffer
         self._asserted = r
@@ -189,9 +200,10 @@ class PC8E:
                 self.interrupt_enable = 0
             elif op == 2 and tp == 3:                            # PCF
                 self.punch_flag = 0
-            elif op in (4, 6) and done == "write":               # PPC at TP4, PLS at TP3
+            elif op in (4, 6) and done == "write":               # PPC, PLS, at TP3
                 self.punch_buffer = db_write & 0o377
-                self.punch_countdown = self.punch_delay if not self.timed else 0
+                if self.punch_countdown is None:                 # §16.3: begin an operation
+                    self.punch_countdown = self.punch_delay if not self.timed else 0
                 if op == 6:
                     self.punch_flag = 0
         # A request accepted at TP2 or TP3 transfers in the following TS (MST §5.2).

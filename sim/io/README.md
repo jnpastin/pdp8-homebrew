@@ -59,16 +59,18 @@ How the reader acquires a character and when the punch completes one are outside
 | Reader running | the next character loads two motor steps later, a step every 1.67 ms (300 characters a second), if requested before the next step | vol. 3 §2.3, p. 2-9; §2.7, p. 2-16; Handbook p. 6-11 |
 | Reader stopping | a later request finds the reader stopped at that step, and it cannot restart for 40 ms | vol. 3 §2.2, §2.4, pp. 2-5, 2-9 |
 | First step after a stop | 5 ms, then 1.67 ms (inferred: the manual gives the first clock period and an adjustable ramp; the ramp is not modelled) | vol. 3 §2.3, p. 2-9 |
-| Punch | a character waits for the next PUNCH SYNC, and the flag sets at the end of the 10-ms PUNCH DONE that follows | vol. 3 p. 2-4, §2.8 |
+| Punch | an operation waits for the next PUNCH SYNC, punches the buffer as it is at that sync (inferred), and the flag sets at the end of the 10-ms PUNCH DONE that follows | vol. 3 p. 2-4, §2.8 |
 | Punch cycle | a sync every 20 ms from time zero (inferred from 50 characters a second) | Handbook p. 6-11 |
 
-Reading one character at a time, each from a stop, takes 45 ms a character, about 22 a second; the Handbook gives "25 characters/second" for start-stop reading. The real reader loads two or three characters of 377 when the tape runs out (vol. 3 p. 2-16), which the contract does not include. Where the PC8-E's logic and the contract differ, the model follows the contract: the PC8-E loads its punch buffer at TP3 for PPC as for PLS, and whether or not the punch is busy (vol. 3 §2.9), where the contract loads it at TP4 for PPC and refuses a character while the punch is busy (§16.3, §21).
+Reading one character at a time, each from a stop, takes 45 ms a character, about 22 a second; the Handbook gives "25 characters/second" for start-stop reading. The real reader loads two or three characters of 377 when the tape runs out (vol. 3 p. 2-16), which the contract does not include.
+
+PPC and PLS always load the punch buffer at TP3, and begin a punch operation if none is in progress; an operation outputs the buffer as it is when output begins (§16.3). When timed, output begins at the operation's PUNCH SYNC (inferred: the manual does not say when the punch takes the HOLE lines), taken at the first instruction boundary at or after it; otherwise as the operation completes, `punch_delay` boundaries after it began.
 
 ## 9. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
 
-`tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, the busy and discard rules, the end of the tape, the interrupt contribution, initialization, selection, and the timed reader and punch. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
+`tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, a punch character replaced before and after output begins, the end of the tape, the interrupt contribution, initialization, selection, and the timed reader and punch. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
 
 `tests/test_keyboard.py` drives a KL8E and its keyboard with no CPU: no key before its prompt, a key's arrival and its clearing of reader run, the next key waiting for the keyboard flag and for the line, each step waiting for its own prompt, and a prompt printed in pieces.
 
