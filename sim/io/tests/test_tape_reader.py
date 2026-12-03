@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pdp8_io.kl8e import KEYBOARD, KL8E
-from pdp8_io.tape_reader import BINARY_COUNT_PATTERN, PaperTapeReader
+from pdp8_io.tape_reader import BINARY_COUNT_PATTERN, PaperTapeReader, PunchedTapeLoop
 from test_kl8e import iot
 
 KCF, KCC, KRB = 0, 2, 6
@@ -100,6 +100,35 @@ class Reading(unittest.TestCase):
         iot(kl, KEYBOARD, KCC)
         boundary(kl, r, FRAME)
         self.assertEqual((r.sent, r.at_end(), kl.reader_run), (1, True, 1))
+
+
+class PunchToReader(unittest.TestCase):
+    """PunchedTapeLoop: the reader reads its leader, then what the punch has punched."""
+
+    def read_one(self, kl, loop, now):
+        iot(kl, KEYBOARD, KCC)
+        boundary(kl, loop, now)
+        boundary(kl, loop, now + ARRIVAL)
+        return kl.keyboard_buffer
+
+    def test_the_leader_then_what_is_punched(self):
+        kl = KL8E(baud=110)
+        loop = PunchedTapeLoop(kl, leader=2)
+        kl.printed += [0o301, 0o302]                               # printed, so punched
+        self.assertEqual([self.read_one(kl, loop, i * FRAME) for i in range(4)], [0, 0, 0o301, 0o302])
+        self.assertEqual(loop.punched, 2)
+
+    def test_nothing_is_read_before_it_is_punched(self):
+        kl = KL8E(baud=110)
+        loop = PunchedTapeLoop(kl, leader=1)
+        self.read_one(kl, loop, 0)
+        iot(kl, KEYBOARD, KCC)
+        boundary(kl, loop, 2 * FRAME)
+        self.assertEqual((loop.sent, kl.reader_run), (1, 1))     # waiting at the punch
+        kl.printed.append(0o303)
+        boundary(kl, loop, 3 * FRAME)
+        boundary(kl, loop, 3 * FRAME + ARRIVAL)
+        self.assertEqual((loop.sent, kl.keyboard_buffer), (2, 0o303))
 
 
 class Tape(unittest.TestCase):

@@ -145,6 +145,20 @@ class PrintedInOrder(unittest.TestCase):
         self.assertIn("not printed '0270'", outcome.summary())
 
 
+class PrinterPatterns(unittest.TestCase):
+    """The D2AB PRG4 printout checked against write-up §8.5."""
+
+    def test_one_group_per_character_routine(self):
+        # Routines 4 to 30 (octal), each a line of three characters.
+        self.assertEqual(len(maindec.D2AB_PRG4_GROUPS), 0o30 - 0o4 + 1)
+        self.assertTrue(all(len(group) == 3 for group in maindec.D2AB_PRG4_GROUPS))
+
+    def test_lines_fill_72_columns(self):
+        self.assertEqual(maindec.d2ab_line("ABC"), "ABC" * 24 + "\r\n")
+        self.assertEqual(maindec.d2ab_line(maindec.D2AB_ASR33_WORST_CASE), "'_W/W_" * 12 + "\r\n")
+        self.assertEqual(len(maindec.d2ab_line(maindec.D2AB_ALL_CHARACTERS)), 74)
+
+
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
 

@@ -87,3 +87,32 @@ class PaperTapeReader:
 
     def selects(self, device: int) -> bool:
         return False
+
+
+class PunchedTapeLoop(PaperTapeReader):
+    """The ASR33's punched tape fed back into its own reader: test equipment, not a device model.
+
+    MAINDEC-8E-D2AB PRG5 and PRG7 punch a data block and read it back with the tape running from the
+    punch into the reader, after a section of blank leader "about 6 inches long", "leaving very
+    little slack between punch and reader" (write-up §4.7, §4.9). The punch punches every character
+    the teleprinter prints, and the reader reads the tape in order: first `leader` blank characters
+    (60, six inches at ten characters an inch), then what has been punched. It cannot read a
+    character not yet punched. The reader otherwise works as PaperTapeReader. The leader's length
+    and "the punch punches all that prints" are inferred; with much more leader (200 characters)
+    PRG5 does not find its sync character in time and halts at 1247.
+    """
+
+    def __init__(self, kl8e, leader: int = 60, receive_bits: float | None = None):
+        super().__init__(kl8e, bytes(1), loop=False, receive_bits=receive_bits)
+        self.tape = bytearray(leader)
+        self.punched = 0                  # printed characters punched onto the tape
+
+    def state(self) -> dict:
+        return {**super().state(), "tape": self.tape, "punched": self.punched}
+
+    def at_boundary(self, now_ns: int = 0):
+        printed = self.kl8e.printed
+        if len(printed) > self.punched:
+            self.tape += bytes(printed[self.punched:])
+            self.punched = len(printed)
+        super().at_boundary(now_ns)

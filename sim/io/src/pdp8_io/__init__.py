@@ -5,6 +5,6 @@ from .dma import DmaArbiter, DmaTestMaster
 from .kl8e import KL8E
 from .keyboard import Keyboard
 from .loopback import LoopbackJumper
-from .tape_reader import BINARY_COUNT_PATTERN, PaperTapeReader
+from .tape_reader import BINARY_COUNT_PATTERN, PaperTapeReader, PunchedTapeLoop
 
-__all__ = ["KL8E", "BusView", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "BINARY_COUNT_PATTERN", "Response"]
+__all__ = ["KL8E", "BusView", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "PunchedTapeLoop", "BINARY_COUNT_PATTERN", "Response"]
