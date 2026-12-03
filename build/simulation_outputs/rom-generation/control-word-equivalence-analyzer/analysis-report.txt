@@ -1,0 +1,121 @@
+Control-Word Equivalence Analysis Report
+========================================
+
+Analysis written: yes
+Information diagnostics: 3
+Warnings: 0
+Errors: 0
+Fatal errors: 0
+
+Summary
+-------
+Cases: 83 (83 reachable)
+Complete control words (sum over cases): 432
+Component classes: 169 (297 branches)
+Overlapping case pairs: 0
+Uncovered regions: 0
+Unreachable: case 0, assignment 0, region 38
+Aliases: cross_case 513, within_case 62, default_only 60, supplied_data 0
+
+Input significance
+------------------
+behavioral (46): CIFP, HLT_REQ, IE, IOT_READ_PENDING, IOT_WRITE_PENDING, RUN, SKIP, IR_IS_IOT, IR_IS_MRI, IR_MRI_OPCODE, IR_IS_CAF, IR_IS_GTF, IR_IS_RTF, IR_INDIRECT, IR_OPR_HLT, IR_READS_DF, IR_READS_IB, IR_READS_IF, IR_RESTORES_IB, IR_WRITES_DF, IR_WRITES_IF, IR_IS_EXTERNAL_IOT, IR_IS_MEMEXT_IOT, IR_IOA, IR_IOT_OP, IR_CLASS, AUTO_INDEX_REQUIRED, INTERRUPT_REQUEST_VALID, ISZ_SKIP_REQ, FP_START, FP_CLEAR, FP_CONTINUE, FP_STOP, FP_LOAD_ADDRESS, FP_EXAMINE, FP_DEPOSIT, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP, /INT_REQ, /DMA_REQ, IO_READ_REQ, IO_WRITE_REQ, IO_SKIP_REQ, IO_CLEAR_AC_REQ, MS, TS
+supplied_data (0): none
+no_effect (1): IR_NO_EXECUTE
+unreferenced (34): ACN, ACZ, EAI, II, LZ, MBZ, IR_IS_OPR, IR_IS_SRQ, IR_ZERO_PAGE, IR_OPR_GROUP1, IR_OPR_GROUP2, IR_OPR_GROUP3, IR_OPR_BSW, IR_OPR_CLA, IR_OPR_CLL, IR_OPR_CMA, IR_OPR_CML, IR_OPR_IAC, IR_OPR_OSR, IR_OPR_MQA, IR_OPR_MQL, IR_OPR_RAL, IR_OPR_RAR, IR_OPR_SKIP_MODE, IR_OPR_SMA, IR_OPR_SNL, IR_OPR_SZA, IR_ADDR, IR_DF, IR_IF, OPR_SKIP_REQ, FP_IF, FP_DF, FP_SR
+
+Cases by word count
+-------------------
+iot:external:ts4: 60 word(s); significant: IO_CLEAR_AC_REQ, IOT_READ_PENDING, IOT_WRITE_PENDING, IO_SKIP_REQ, INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+fetch-defer:4.5: 32 word(s); significant: IR_CLASS, CIFP, AUTO_INDEX_REQUIRED, INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP, FP_STOP
+fetch-defer:3.4: 26 word(s); significant: IR_CLASS, CIFP, SKIP, IR_INDIRECT, INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP, FP_STOP
+mri:3.3:ts4: 24 word(s); significant: ISZ_SKIP_REQ, IR_INDIRECT, INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:external:ts3: 22 word(s); significant: IO_CLEAR_AC_REQ, IOT_READ_PENDING, IO_READ_REQ, IO_WRITE_REQ, IOT_WRITE_PENDING, HLT_REQ, FP_STOP
+iot:10.1:ts2: 16 word(s); significant: IR_READS_DF, IR_READS_IF, IR_READS_IB, IR_WRITES_IF, IR_RESTORES_IB, IR_WRITES_DF, HLT_REQ, FP_STOP
+iot:external:ts2: 12 word(s); significant: IO_CLEAR_AC_REQ, IO_READ_REQ, IO_WRITE_REQ, HLT_REQ, FP_STOP
+fetch-defer:3.3: 10 word(s); significant: IR_CLASS, CIFP, HLT_REQ, IR_OPR_HLT, FP_STOP
+dma:3.4: 8 word(s); significant: /DMA_REQ, HLT_REQ, FP_SINGLE_STEP, FP_STOP
+fetch-defer:4.4: 8 word(s); significant: AUTO_INDEX_REQUIRED, IR_CLASS, CIFP, HLT_REQ, FP_STOP
+iot:10.1:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.1:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.2:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.3:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.4:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.5:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.6:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+iot:9.7:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+mri:3.1:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+mri:3.2:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+mri:3.4:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+mri:3.5:ts4: 6 word(s); significant: INTERRUPT_REQUEST_VALID, /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+fetch-defer:3.1: 4 word(s); significant: CIFP, HLT_REQ, FP_STOP
+interrupt:4.4: 4 word(s); significant: HLT_REQ, FP_SINGLE_STEP, FP_STOP
+iot:9.3:ts2: 4 word(s); significant: IE, HLT_REQ, FP_STOP
+iot:9.4:ts2: 4 word(s); significant: /INT_REQ, HLT_REQ, FP_STOP
+iot:9.8:ts4: 4 word(s); significant: /DMA_REQ, HLT_REQ, FP_SINGLE_INSTRUCTION, FP_SINGLE_STEP
+mri:3.1:ts2: 4 word(s); significant: IR_INDIRECT, HLT_REQ, FP_STOP
+mri:3.2:ts2: 4 word(s); significant: IR_INDIRECT, HLT_REQ, FP_STOP
+mri:3.3:ts2: 4 word(s); significant: IR_INDIRECT, HLT_REQ, FP_STOP
+mri:3.4:ts3: 4 word(s); significant: IR_INDIRECT, HLT_REQ, FP_STOP
+mri:3.5:ts1: 4 word(s); significant: CIFP, HLT_REQ, FP_STOP
+console:10: 2 word(s); significant: HLT_REQ
+console:11: 2 word(s); significant: HLT_REQ
+console:15: 2 word(s); significant: HLT_REQ
+console:6: 2 word(s); significant: HLT_REQ
+console:7: 2 word(s); significant: HLT_REQ
+console:8: 2 word(s); significant: HLT_REQ
+console:9: 2 word(s); significant: HLT_REQ
+dma:3.1: 2 word(s); significant: HLT_REQ, FP_STOP
+dma:3.2: 2 word(s); significant: HLT_REQ, FP_STOP
+dma:3.3: 2 word(s); significant: HLT_REQ, FP_STOP
+fetch-defer:3.2: 2 word(s); significant: HLT_REQ, FP_STOP
+fetch-defer:4.2: 2 word(s); significant: HLT_REQ, FP_STOP
+fetch-defer:4.3: 2 word(s); significant: HLT_REQ, FP_STOP
+interrupt:4.1: 2 word(s); significant: HLT_REQ, FP_STOP
+interrupt:4.2: 2 word(s); significant: HLT_REQ, FP_STOP
+interrupt:4.3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:10.1:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:10.1:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.1:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.1:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.1:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.2:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.2:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.2:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.3:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.3:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.4:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.4:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.5:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.5:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.5:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.6:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.6:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.6:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.7:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.7:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.7:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.8:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.8:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:9.8:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+iot:external:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.1:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.1:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.2:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.2:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.3:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.3:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.4:ts1: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.4:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.5:ts2: 2 word(s); significant: HLT_REQ, FP_STOP
+mri:3.5:ts3: 2 word(s); significant: HLT_REQ, FP_STOP
+
+Unreachable assignments
+-----------------------
+None.
+
+Diagnostics
+-----------
+INFO EXPECTED_UNREACHABLE: 38 unreachable assignment(s) or region(s) are excluded by documented constraints.
+INFO JOINT_SIGNIFICANCE [fetch-defer:4.4]: No single change of IR_CLASS is reachable, but the word is not determined without them.
+INFO JOINT_SIGNIFICANCE [fetch-defer:4.5]: No single change of IR_CLASS is reachable, but the word is not determined without them.

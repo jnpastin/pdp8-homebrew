@@ -1,0 +1,21 @@
+Control Output Extraction Report
+================================
+
+Stage: category validation
+Indexed signals: 57
+Matched definitions: 57
+Definitions with extracted attributes: 57
+Definitions with normalized bit widths: 57
+Definitions with extracted encodings: 47
+Encoding entries extracted: 139
+Definitions with extracted constraints: 54
+Constraint entries extracted: 149
+Missing definitions: 0
+Informational diagnostics: 0
+Warnings: 0
+Errors: 0
+Fatal errors: 0
+
+Diagnostics
+-----------
+None.

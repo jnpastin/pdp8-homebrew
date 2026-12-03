@@ -1,0 +1,13 @@
+Timing-Constraint Candidate Generation Report
+=============================================
+
+Constraints processed: 11
+Candidate written: yes
+Information diagnostics: 0
+Warnings: 0
+Errors: 0
+Fatal errors: 0
+
+Diagnostics
+-----------
+No diagnostics.

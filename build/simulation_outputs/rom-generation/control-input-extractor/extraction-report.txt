@@ -1,0 +1,40 @@
+Control-Input Extraction Report
+===============================
+
+Summary
+-------
+Indexed control inputs: 79
+Matched definitions: 79
+Definitions with extracted attributes: 79
+Normalized bit widths: 79
+Normalized polarities: 79
+Definitions with enumerated values: 71
+Definitions with value ranges: 8
+Enumerated values: 154
+Value ranges: 8
+Definitions with explicit dependencies: 4
+Dependencies: 15
+Definitions with logic sections: 50
+Logic sections: 50
+Definitions with constraints: 23
+Constraints: 89
+Global constraints: 4
+Definitions with consumers: 79
+Consumers: 160
+Linked consumers: 91
+Diagnostics: 0
+
+Inputs by Domain
+----------------
+Derived Flags: 4
+External Inputs: 18
+IR-Derived Signals: 44
+Primitive Flags: 13
+
+Diagnostics by Severity
+-----------------------
+None
+
+Diagnostic Details
+------------------
+No diagnostics.

@@ -1,0 +1,1160 @@
+{
+  "specification_type": "micro-operation-mapping",
+  "schema_version": 1,
+  "description": "Maps documented micro-operations to symbolic control-field assignments.",
+  "sources": {
+    "micro_operations": "build/simulation_outputs/rom-generation/micro-operation-extractor/micro-operations.json",
+    "control_word_schema": "rom/microcode/control-word-schema.json"
+  },
+  "mappings": [
+    {
+      "micro_operation": "AC_AND_MB",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_A_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_B_SRC",
+          "value": "1"
+        },
+        {
+          "field": "ALU_OP",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "5"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_AND_MB",
+        "line": 132
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "AC_CLEAR",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "5"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_CLEAR",
+        "line": 150
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "AC_TO_DF",
+      "assignments": [
+        {
+          "field": "DF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DF_SRC",
+          "value": "3"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_TO_DF",
+        "line": 169
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "AC_TO_DIF",
+      "assignments": [
+        {
+          "field": "DIF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DIF_SRC",
+          "value": "3"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_TO_DIF",
+        "line": 188
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "AC_TO_L",
+      "assignments": [
+        {
+          "field": "L_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "L_OP",
+          "value": "3"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_TO_L",
+        "line": 207
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "AC_TO_MB",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "MB_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "0"
+        },
+        {
+          "field": "MB_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "AC_TO_MB",
+        "line": 226
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "ADD_AC_MB",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "L_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_A_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_B_SRC",
+          "value": "1"
+        },
+        {
+          "field": "ALU_OP",
+          "value": "0"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "5"
+        },
+        {
+          "field": "L_OP",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "ADD_AC_MB",
+        "line": 245
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "CIFP_CLEAR",
+      "assignments": [
+        {
+          "field": "CIFP_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "CIFP_VAL",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "CIFP_CLEAR",
+        "line": 265
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "CIFP_SET",
+      "assignments": [
+        {
+          "field": "CIFP_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "CIFP_VAL",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "CIFP_SET",
+        "line": 284
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "DB_READ_TO_AC",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "DB_READ_TO_AC",
+        "line": 303
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "DF_CLEAR",
+      "assignments": [
+        {
+          "field": "DF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DF_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "DF_CLEAR",
+        "line": 331
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "DF_TO_AC",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "3"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "DF_TO_AC",
+        "line": 350
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "DIF_CLEAR",
+      "assignments": [
+        {
+          "field": "DIF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DIF_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "DIF_CLEAR",
+        "line": 370
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "DIF_TO_IF",
+      "assignments": [
+        {
+          "field": "IF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IF_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "DIF_TO_IF",
+        "line": 389
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "EA_ADDR_TO_MA",
+      "assignments": [
+        {
+          "field": "MA_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MA_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "EA_ADDR_TO_MA",
+        "line": 408
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "FP_DF_TO_DF",
+      "assignments": [
+        {
+          "field": "DF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DF_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "FP_DF_TO_DF",
+        "line": 427
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "FP_IF_TO_DIF",
+      "assignments": [
+        {
+          "field": "DIF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DIF_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "FP_IF_TO_DIF",
+        "line": 446
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "FP_IF_TO_IF",
+      "assignments": [
+        {
+          "field": "IF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IF_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "FP_IF_TO_IF",
+        "line": 465
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "FP_SR_TO_MB",
+      "assignments": [
+        {
+          "field": "MB_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MB_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "FP_SR_TO_MB",
+        "line": 484
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "FP_SR_TO_PC",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "PC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "3"
+        },
+        {
+          "field": "PC_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "FP_SR_TO_PC",
+        "line": 503
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "GTF_FLAGS_TO_AC",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "6"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "GTF_FLAGS_TO_AC",
+        "line": 522
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IB_TO_AC",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "4"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IB_TO_AC",
+        "line": 557
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IB_TO_DF",
+      "assignments": [
+        {
+          "field": "DF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DF_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IB_TO_DF",
+        "line": 578
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IB_TO_DIF",
+      "assignments": [
+        {
+          "field": "DIF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DIF_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IB_TO_DIF",
+        "line": 597
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IE_CLEAR",
+      "assignments": [
+        {
+          "field": "IE_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IE_VAL",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IE_CLEAR",
+        "line": 616
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IE_SET",
+      "assignments": [
+        {
+          "field": "IE_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IE_VAL",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IE_SET",
+        "line": 635
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IF_CLEAR",
+      "assignments": [
+        {
+          "field": "IF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IF_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IF_CLEAR",
+        "line": 654
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IF_DF_TO_IB",
+      "assignments": [
+        {
+          "field": "IB_LOAD",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IF_DF_TO_IB",
+        "line": 673
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IF_TO_AC",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IF_TO_AC",
+        "line": 696
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "II_CLEAR",
+      "assignments": [
+        {
+          "field": "II_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "II_VAL",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "II_CLEAR",
+        "line": 716
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "II_SET",
+      "assignments": [
+        {
+          "field": "II_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "II_VAL",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "II_SET",
+        "line": 735
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IR_ADDR_TO_EA_ADDR",
+      "assignments": [
+        {
+          "field": "EA_ADDR_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "EA_ADDR_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IR_ADDR_TO_EA_ADDR",
+        "line": 754
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IR_ADDR_TO_PC",
+      "assignments": [
+        {
+          "field": "PC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "PC_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IR_ADDR_TO_PC",
+        "line": 776
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "IR_DF_TO_DF",
+      "assignments": [
+        {
+          "field": "DF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DF_SRC",
+          "value": "4"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IR_DF_TO_DF",
+        "line": 798
+      },
+      "notes": [
+        "DF_VAL is supplied by the applicable control case."
+      ]
+    },
+    {
+      "micro_operation": "IR_IF_TO_DIF",
+      "assignments": [
+        {
+          "field": "DIF_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "DIF_SRC",
+          "value": "4"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "IR_IF_TO_DIF",
+        "line": 817
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "L_CLEAR",
+      "assignments": [
+        {
+          "field": "L_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "L_OP",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "L_CLEAR",
+        "line": 836
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MA_CLEAR",
+      "assignments": [
+        {
+          "field": "MA_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MA_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MA_CLEAR",
+        "line": 855
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MB_INC",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "MB_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "ALU_A_SRC",
+          "value": "1"
+        },
+        {
+          "field": "ALU_B_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_OP",
+          "value": "2"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "5"
+        },
+        {
+          "field": "MB_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MB_INC",
+        "line": 874
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MB_TO_EA_ADDR",
+      "assignments": [
+        {
+          "field": "EA_ADDR_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "EA_ADDR_SRC",
+          "value": "0"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MB_TO_EA_ADDR",
+        "line": 893
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MB_TO_PC",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "PC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "2"
+        },
+        {
+          "field": "PC_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MB_TO_PC",
+        "line": 912
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MDB_TO_IR",
+      "assignments": [
+        {
+          "field": "IR_LOAD",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MDB_TO_IR",
+        "line": 931
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "MEM_READ_TO_MB",
+      "assignments": [
+        {
+          "field": "MB_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MB_SRC",
+          "value": "1"
+        },
+        {
+          "field": "MDB_SRC",
+          "value": "0"
+        },
+        {
+          "field": "/RD",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MEM_READ_TO_MB",
+        "line": 955
+      },
+      "notes": [
+        "AB_SRC and MFB_SRC are supplied by the applicable control case."
+      ]
+    },
+    {
+      "micro_operation": "MEM_WRITE_FROM_FP_SR",
+      "assignments": [
+        {
+          "field": "MDB_SRC",
+          "value": "2"
+        },
+        {
+          "field": "/WR",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MEM_WRITE_FROM_FP_SR",
+        "line": 981
+      },
+      "notes": [
+        "AB_SRC and MFB_SRC are supplied by the applicable control case."
+      ]
+    },
+    {
+      "micro_operation": "MEM_WRITE_FROM_MB",
+      "assignments": [
+        {
+          "field": "MDB_SRC",
+          "value": "1"
+        },
+        {
+          "field": "/WR",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MEM_WRITE_FROM_MB",
+        "line": 1013
+      },
+      "notes": [
+        "AB_SRC and MFB_SRC are supplied by the applicable control case."
+      ]
+    },
+    {
+      "micro_operation": "MQ_CLEAR",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "MQ_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "ALU_A_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_B_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_OP",
+          "value": "3"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "5"
+        },
+        {
+          "field": "MQ_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "MQ_CLEAR",
+        "line": 1040
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "OPR_PASS",
+      "assignments": [
+        {
+          "field": "AC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "L_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "AC_SRC",
+          "value": "7"
+        },
+        {
+          "field": "L_OP",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "OPR_PASS",
+        "line": 1059
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "OPR_PASS_TO_MQ",
+      "assignments": [
+        {
+          "field": "MQ_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MQ_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "OPR_PASS_TO_MQ",
+        "line": 1078
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "PC_INC",
+      "assignments": [
+        {
+          "field": "PC_INC",
+          "value": "1"
+        },
+        {
+          "field": "ALU_A_SRC",
+          "value": "2"
+        },
+        {
+          "field": "ALU_B_SRC",
+          "value": "0"
+        },
+        {
+          "field": "ALU_OP",
+          "value": "2"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "PC_INC",
+        "line": 1097
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "PC_LOAD_EA_ADDR",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "PC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "4"
+        },
+        {
+          "field": "PC_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "PC_LOAD_EA_ADDR",
+        "line": 1116
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "PC_SET_1",
+      "assignments": [
+        {
+          "field": "PC_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "PC_SRC",
+          "value": "1"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "PC_SET_1",
+        "line": 1135
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "PC_TO_MA",
+      "assignments": [
+        {
+          "field": "MA_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "MA_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "PC_TO_MA",
+        "line": 1154
+      },
+      "notes": []
+    },
+    {
+      "micro_operation": "PC_TO_MB",
+      "assignments": [
+        {
+          "field": "IDB_DRIVE",
+          "value": "1"
+        },
+        {
+          "field": "MB_LOAD",
+          "value": "1"
+        },
+        {
+          "field": "IDB_SRC",
+          "value": "1"
+        },
+        {
+          "field": "MB_SRC",
+          "value": "0"
+        }
+      ],
+      "source": {
+        "document": "docs/03-microarchitecture/02-micro-operations.md",
+        "section": "PC_TO_MB",
+        "line": 1173
+      },
+      "notes": []
+    }
+  ],
+  "diagnostics": []
+}

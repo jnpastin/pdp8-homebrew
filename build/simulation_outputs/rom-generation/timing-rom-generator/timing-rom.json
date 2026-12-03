@@ -1,0 +1,809 @@
+{
+  "artifact": "timing-rom",
+  "sources": [
+    "docs/09-timing/02-timing-architecture.md",
+    "docs/04-control/08-control-store-organization.md"
+  ],
+  "entries": [
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "FETCH",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 5,
+      "tp_width": 1,
+      "setup_length": 4,
+      "byte": "04"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DEFER",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "EXECUTE",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 1,
+      "setup_length": 7,
+      "byte": "07"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 2,
+      "setup_length": 5,
+      "byte": "0D"
+    },
+    {
+      "major_state": "INTERRUPT",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 2,
+      "setup_length": 6,
+      "byte": "0E"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 2,
+      "setup_length": 6,
+      "byte": "0E"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 0,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 2,
+      "setup_length": 6,
+      "byte": "0E"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 0,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 1,
+      "ts_length": 6,
+      "tp_width": 1,
+      "setup_length": 5,
+      "byte": "05"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 2,
+      "ts_length": 8,
+      "tp_width": 2,
+      "setup_length": 6,
+      "byte": "0E"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 3,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    },
+    {
+      "major_state": "DMA",
+      "auto_index_required": 1,
+      "timing_mode": 1,
+      "ts": 4,
+      "ts_length": 7,
+      "tp_width": 1,
+      "setup_length": 6,
+      "byte": "06"
+    }
+  ]
+}
