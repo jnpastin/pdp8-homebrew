@@ -29,6 +29,8 @@ one process, and about 12,000 per process with every core busy:
 - `all`: also D2AB PRG3 with the Teletype reader (487.6 million), all of D2AB PRG4 (411.2
   million), and all of D2AB PRG7 (1,225.6 million). About a day, bounded by PRG7.
 
+Any other non-empty value fails the suite (FullPassesMode), rather than skipping every run.
+
 Not run: DHPCA, the PC8-E reader/punch test, not yet run against the PC8E model
 (sim/test_programs/README.md).
 """
@@ -48,7 +50,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system import maindec  # noqa: E402
 
-MODE = os.environ.get("PDP8_FULL_PASSES", "").lower()
+MODE = os.environ.get("PDP8_FULL_PASSES", "").strip().lower()
+MODES = ("short", "long", "all")
 # While programs run, a status every KEEPALIVE seconds names those still running, so a run of
 # hours is never silent (some hosts stop a background job that prints nothing). On a terminal it is
 # one line rewritten in place; otherwise (a pipe or a file) it is a new line each time.
@@ -223,6 +226,13 @@ class FullPasses(unittest.TestCase):
             with self.subTest(program=name):
                 self.assertTrue(passed(end, outcome), outcome.summary())
 
+
+
+class FullPassesMode(unittest.TestCase):
+    def test_mode_is_known(self):
+        # A misspelt mode would otherwise skip every full pass as if none were asked for.
+        self.assertIn(MODE, ("",) + MODES,
+                      f"PDP8_FULL_PASSES={MODE!r} is not a mode: use short, long, or all")
 
 
 class StayAwakeTests(unittest.TestCase):
