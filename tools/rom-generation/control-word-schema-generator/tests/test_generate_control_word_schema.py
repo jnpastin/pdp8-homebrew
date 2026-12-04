@@ -158,33 +158,33 @@ class ReadJsonTests(unittest.TestCase):
         return path
 
     def test_valid_object_is_loaded(self) -> None:
-        self.assertEqual(read_json(self.write('{"a": 1}'), "Input file"), {"a": 1})
+        self.assertEqual(read_json(self.write('{"a": 1}')), {"a": 1})
 
     def test_missing_required_input_fails(self) -> None:
-        with self.assertRaisesRegex(GenerationFailure, "Input file does not exist"):
-            read_json(self.root / "missing.json", "Input file")
+        with self.assertRaisesRegex(GenerationFailure, "Required input does not exist"):
+            read_json(self.root / "missing.json")
 
     def test_missing_optional_input_is_none(self) -> None:
-        self.assertIsNone(read_json(self.root / "missing.json", "X", optional=True))
+        self.assertIsNone(read_json(self.root / "missing.json", optional=True))
 
     def test_blank_optional_input_is_none(self) -> None:
-        self.assertIsNone(read_json(self.write("  \n"), "X", optional=True))
+        self.assertIsNone(read_json(self.write("  \n"), optional=True))
 
     def test_invalid_json_fails(self) -> None:
         with self.assertRaisesRegex(GenerationFailure, "not valid JSON: .*line 1"):
-            read_json(self.write("{"), "X")
+            read_json(self.write("{"))
 
     def test_invalid_utf8_fails(self) -> None:
         with self.assertRaisesRegex(GenerationFailure, "not valid UTF-8"):
-            read_json(self.write(b"\xff\xfe{}"), "X")
+            read_json(self.write(b"\xff\xfe{}"))
 
     def test_non_object_json_fails(self) -> None:
-        with self.assertRaisesRegex(GenerationFailure, "top-level JSON object"):
-            read_json(self.write("[]"), "X")
+        with self.assertRaisesRegex(GenerationFailure, "root must be a JSON object"):
+            read_json(self.write("[]"))
 
     def test_unreadable_path_fails(self) -> None:
-        with self.assertRaisesRegex(GenerationFailure, "Unable to read maintained"):
-            read_json(self.root, "Maintained schema", optional=True)
+        with self.assertRaisesRegex(GenerationFailure, "Unable to read input"):
+            read_json(self.root, optional=True)
 
 
 # ---------------------------------------------------------------------------
@@ -874,7 +874,7 @@ class MainTests(unittest.TestCase):
         self.assertFalse(self.candidate.exists())
         report = self.report.read_text(encoding="utf-8")
         self.assertIn("Fatal errors: 1", report)
-        self.assertIn("FATAL GENERATION_FAILURE [-]: Input file does not exist", report)
+        self.assertIn("FATAL GENERATION_FAILURE [-]: Required input does not exist", report)
         self.assertIn("Control outputs: 0", stdout)
 
     def test_report_sorts_diagnostics(self) -> None:

@@ -154,11 +154,11 @@ class ReadJsonTests(unittest.TestCase):
             read_json(self.write(b"\xff\xfe{}"))
 
     def test_non_object_json_fails(self) -> None:
-        with self.assertRaisesRegex(GenerationFailure, "top-level object"):
+        with self.assertRaisesRegex(GenerationFailure, "root must be a JSON object"):
             read_json(self.write("[]"))
 
     def test_unreadable_path_fails(self) -> None:
-        with self.assertRaisesRegex(GenerationFailure, "could not be read"):
+        with self.assertRaisesRegex(GenerationFailure, "Unable to read input"):
             read_json(self.root)
 
 

@@ -133,7 +133,7 @@ class ReadSourceTests(unittest.TestCase):
             read_source(path)
 
     def test_unreadable_source_fails(self) -> None:
-        with self.assertRaisesRegex(ExtractionFailure, "could not be read"):
+        with self.assertRaisesRegex(ExtractionFailure, "Unable to read source"):
             read_source(self.root)
 
 
@@ -771,7 +771,7 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("JSON written: no", report)
         self.assertIn(
             f"FATAL EXTRACTION_FAILURE [-] {SOURCE_PATH.as_posix()}: "
-            "Source file does not exist",
+            "Required source does not exist",
             report,
         )
         self.assertIn("Micro-operations: 0", stdout)

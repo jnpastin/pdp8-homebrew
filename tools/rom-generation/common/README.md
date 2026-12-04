@@ -14,6 +14,21 @@ Classifies how a candidate artifact differs from the maintained one, entry by en
 
 Current users: the execution-definition, timing-constraint, symbolic control-word, and direct-control generators, and the pipeline.
 
+## `artifact_files.py`
+
+How every tool reads its inputs and writes its outputs (shared README, section 15).
+
+| Function | Use |
+|---|---|
+| `read_json`, `read_text` | read a JSON object or a UTF-8 document, raising the calling tool's own failure exception (`failure=`); an optional JSON input that is missing or blank gives `None` |
+| `serialize_json`, `write_text` | write in the shared output format (section 15.1) |
+| `remove_previous_outputs` | delete a run's outputs before it reads anything, refusing an output that is also an input or is a directory (section 15.2) |
+| `resolve_from_repo` | resolve a path given relative to the repository root |
+
+A tool binds its failure exception once: `read_json = partial(artifact_files.read_json, failure=GenerationFailure)`.
+
+Current users: every extractor and generator, the control-word equivalence analyzer, and the control-store packer.
+
 ## `predicates.py`
 
 The control-predicate rules used by every tool that interprets a condition from the maintained specifications:
