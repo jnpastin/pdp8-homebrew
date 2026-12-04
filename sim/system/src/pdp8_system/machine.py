@@ -18,9 +18,14 @@ from pdp8_io import (BINARY_COUNT_PATTERN, KL8E, DmaArbiter, DmaTestMaster, Keyb
                      blank_rk05_image, read_rk05_image, write_rk05_image)
 from pdp8_memory import Memory
 
-__all__ = ["KL8E", "PC8E", "PC8EPunchLoop", "RK05", "RK8E", "blank_rk05_image", "read_rk05_image", "write_rk05_image", "BINARY_COUNT_PATTERN", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "PunchedTapeLoop", "Machine", "SimError", "TraceRecord", "load_store"]
+__all__ = ["KL8E", "PC8E", "PC8EPunchLoop", "RK05", "RK8E", "blank_rk05_image", "read_rk05_image", "write_rk05_image", "BINARY_COUNT_PATTERN", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "PunchedTapeLoop", "Machine", "RK8E_BOOTSTRAP", "SimError", "TraceRecord", "load_store"]
 
 _STORE_CACHE: dict = {}
+
+# DEC's RK8E bootstrap, toggled in at 0023: CAF; DLCA; TAD UNIT; DLDC; DLAG; TAD UNIT; JMP .;
+# UNIT, 0000 for drive 0. These are the steps of PDP-8/E Maintenance Manual, volume 3, §11.12.3;
+# the addresses are those of the commonly used listing (SIMH pdp8_rk.c).
+RK8E_BOOTSTRAP = (0o6007, 0o6744, 0o1032, 0o6746, 0o6743, 0o1032, 0o5031, 0o0000)
 
 
 def load_store(image_dir=None, packing=None, schema=None) -> ControlStore:
@@ -102,6 +107,14 @@ class Machine:
 
     def clear(self) -> bool:
         return self.cpu.press("CLEAR")
+
+    def boot_rk8e(self) -> bool:
+        """Toggle in the RK8E bootstrap at 0023 and start it. It reads sector 0 of drive 0 into
+        0000-0377; the sector's word at 0031 replaces the bootstrap's JMP ., and the program it
+        brings in runs (RK8E contract §30)."""
+        self.deposit_block(0o23, RK8E_BOOTSTRAP)
+        self.load_address(0o23)
+        return self.start()
 
     # -- running ---------------------------------------------------------------------------
 
