@@ -186,6 +186,16 @@ class HighSpeedReaderPunch(unittest.TestCase):
         self.assertTrue(outcome.passed and outcome.steps == 150_000, outcome.summary())
 
 
+class DataReliability(unittest.TestCase):
+    """MAINDEC-08-DHRKC in accept mode on drive 0: the operator's answers, then a bounded lock-step run
+    of its first transfers through the RK8E and DMA."""
+
+    def test_accept_mode_transfers_with_no_error(self):
+        outcome = maindec.run("dhrkc", 200_000)
+        self.assertTrue(outcome.passed and outcome.steps == 200_000, outcome.summary())
+        self.assertGreaterEqual(outcome.sectors_written, 1)
+
+
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
 

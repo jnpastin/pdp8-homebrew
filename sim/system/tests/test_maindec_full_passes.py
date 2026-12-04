@@ -20,7 +20,8 @@ one process, and about 12,000 per process with every core busy:
   stopped for a set simulated time with no error: PRG2 reading the pattern loop at full speed
   (1.0 million) and with stalls (5.2 million), PRG3 punching the leader and first pattern block
   at full speed, checked (8.4 million), PRG4 reading PRG3's tape (2.6 million), PRG10 (2.6
-  million), PRG11 (1.1 million), and PRG15 (1.1 million). About 15 minutes, bounded by D1EC.
+  million), PRG11 (1.1 million), and PRG15 (1.1 million). MAINDEC-08-DHRKC in accept mode on drive
+  0 for 10 s with no error (4.4 million). About 15 minutes, bounded by D1EC.
 - `long`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
   million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
   the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
@@ -34,7 +35,8 @@ one process, and about 12,000 per process with every core busy:
   (21.0 million), PRG5 (8.4 million), PRG6 reading PRG5's tape (1.6 million), PRG7 through the
   punch-to-reader loop with stalls (17.9 million) and at full speed (24.9 million), PRG12 (5.3
   million), and the timing programs PRG13 (15.8 million) and PRG14 (31.6 million), which must
-  type 300 and 50 characters a second. About 4.5 hours, bounded by DHPCA PRG0.
+  type 300 and 50 characters a second. DHRKC for 120 s (52.9 million). About 4.5 hours, bounded by
+  DHPCA PRG0.
 - `all`: also D2AB PRG3 with the Teletype reader (487.6 million), all of D2AB PRG4 (411.2
   million), and all of D2AB PRG7 (1,225.6 million). About a day, bounded by PRG7.
 
@@ -152,6 +154,7 @@ SHORT = (
     ("dhpca-prg10", 3_400_000, "end halt"),  # 2,614,351 instructions: 5 s of the 1's and 0's loop
     ("dhpca-prg11", 1_400_000, "end halt"),  # 1,052,493 instructions: 011, then 252 at 1 s
     ("dhpca-prg15", 1_400_000, "end halt"),  # 1,052,114 instructions: 2 s, 10 characters a group
+    ("dhrkc", 5_800_000, "end halt"),  # 4,424,561 instructions: 10 s, 596 sectors on the reference model
 )
 LONG = (
     ("d1ha", 120_000_000, "marker"),        # first bell after 92,510,728 instructions
@@ -180,6 +183,7 @@ LONG = (
     ("dhpca-prg12", 6_900_000, "end halt"),  # 5,261,011 instructions: 10 s
     ("dhpca-prg13", 20_600_000, "end halt"),  # 15,793,444 instructions: 30 s, then the speed
     ("dhpca-prg14", 41_100_000, "end halt"),  # 31,586,003 instructions: 60 s, then the speed
+    ("dhrkc-long", 69_000_000, "end halt"),  # 52,876,804 instructions: 120 s, 7,670 sectors
 )
 ALL = (
     ("d2ab-prg3", 640_000_000, "end halt"),  # 487,614,565 instructions, with the Teletype reader
@@ -218,8 +222,10 @@ def passed(end, outcome) -> bool:
 
 
 def identifier(name: str) -> str:
-    """DEC's program code without its revision letter (d0eb -> D0E), and a DHPCA program's
-    number (dhpca-prg7-fast -> DHPCA PRG7)."""
+    """DEC's program code without its revision letter (d0eb -> D0E), a DHPCA program's number
+    (dhpca-prg7-fast -> DHPCA PRG7), and DHRKC."""
+    if name.startswith("dhrkc"):
+        return "DHRKC"
     if name.startswith("dhpca"):
         return "DHPCA " + name.split("-")[1].upper()
     return name[:3].upper()

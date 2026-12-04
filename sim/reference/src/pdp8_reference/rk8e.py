@@ -60,6 +60,7 @@ class RK8E:
         device.disk_address, device.status = state["disk_address"], state["status"]
         device.operation = None if state["operation_state"] is None else list(state["operation_state"])
         device.ack_pending = state["ack_pending"]
+        device.seek_done_ready = state["seek_done_ready"]
         return device
 
     def initialize(self):
@@ -67,6 +68,7 @@ class RK8E:
         self.command = self.current_address = self.disk_address = self.status = 0
         self.operation = None          # [kind, drive, block, words, moved, countdown, transferred]
         self.ack_pending = None
+        self.seek_done_ready = False
         for d in self.drives:
             d.seek_to = d.seek_countdown = None
 
@@ -120,10 +122,24 @@ class RK8E:
                 self.status |= BUSY_ERROR
             else:
                 self.command, self.status = ac, 0
+                self.seek_done_ready = False               # no drive selected while it loads
             ref.ac = 0
         elif op == 7:                                      # DMAN: clears AC (RK8E §23)
             ref.ac = 0
+        self._edge()
+        if late is not None:
+            action = late
+            late = lambda: (action(), self._edge())
         return skip, late
+
+    def _edge(self):
+        """RK8E §12: Done when idle, COMMAND[7], and the selected drive ready all become true."""
+        d = self._drive()
+        ready = (self.operation is None and bool(self.command & 0o200) and d.image is not None
+                 and d.seek_to is None)
+        if ready and not self.seek_done_ready:
+            self.status |= DONE
+        self.seek_done_ready = ready
 
     def _clear(self, function):
         self.status = 0                                    # every DCLR (§18.2)
@@ -156,7 +172,8 @@ class RK8E:
         self.disk_address = ac
         function = self.command >> 9
         d = self._drive()
-        if function > 5:                                   # §8.5: unused
+        if function > 5:                                   # unused: busy until Timeout Error
+            self.operation = ["none", (self.command >> 1) & 3, 0, 0, 0, None, False]
             return
         if d.image is None:                                # §19: not ready
             self.status |= DRIVE_STATUS
@@ -186,19 +203,26 @@ class RK8E:
         if self.ack_pending is not None:
             self.ack_pending = None
             self.status |= DONE
-        if self.operation is not None and self.operation[5]:
-            self.operation[5] -= 1
+        op = self.operation
+        if op is not None and op[0] == "none":
+            if op[5] is None:
+                op[5] = now_ns + 280_000_000
+            elif now_ns >= op[5]:
+                self.operation = None
+                self.status |= 0o0040 | DONE
+        elif op is not None and op[5]:
+            op[5] -= 1
         for d in self.drives:
             if d.seek_countdown is not None:
                 d.seek_countdown -= 1
                 if d.seek_countdown <= 0:
                     d.cylinder, d.seek_to, d.seek_countdown = d.seek_to, None, None
-                    if d is self._drive() and self.command & 0o200 and self.operation is None:
-                        self.status |= DONE
+        self._edge()
 
     def dma_request(self) -> bool:
         op = self.operation
-        return op is not None and not op[5] and op[3] - op[4] - (1 if op[6] else 0) > 0
+        return (op is not None and op[0] != "none" and not op[5]
+                and op[3] - op[4] - (1 if op[6] else 0) > 0)
 
     def dma_operation(self):
         kind, drive, block, words, moved = self.operation[:5]
@@ -228,3 +252,4 @@ class RK8E:
                 d.sectors_written += 1
             self.operation = None
             self.status |= DONE
+        self._edge()

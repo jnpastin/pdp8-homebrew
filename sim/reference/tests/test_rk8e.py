@@ -61,6 +61,14 @@ class Transfers(unittest.TestCase):
         self.assertEqual((r.ac, drive.sectors_written), (0o4000, 1))
 
 
+class SeekDone(unittest.TestCase):
+    def test_dldc_0200_sets_done_each_time(self):
+        # RK8E §12: DLDC 0200; DRST; DCA; DCLR; DLDC 0200; DRST; HLT.
+        program = [0o1250, 0o6746, 0o6745, 0o3252, 0o6742, 0o1250, 0o6746, 0o6745, HLT]
+        r = run(machine(program, RK8E([RK05(pack())]), data={0o250: 0o0200}))
+        self.assertEqual((r.memory[0][0o252], r.ac), (0o4000, 0o4000))
+
+
 class Status(unittest.TestCase):
     def test_absent_drive_reads_2200_and_dlag_adds_drive_status_error(self):
         # RK8E §5, §19: DLDC 0006 (drive 3); DRST; DCA; DLAG; DRST; HLT.
