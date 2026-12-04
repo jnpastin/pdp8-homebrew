@@ -2,7 +2,8 @@
 
 - docs/09-timing/03-major-state-timing.md §5.2.5: a clear in TS3 is excluded only by a pending read
 - docs/07-io/02-external-iot-interface.md §6: the device captures the pre-TP AC and AC clears
-- docs/07-io/10-controllers/03-rk8e-storage.md §23.4: DMAN, whose responses do not depend on DB
+- docs/07-io/04-controller-contract.md §5: state registered at a TP is visible in later responses; DEC's
+  RK8-E DMAN answers this way when it reads Data Buffer 4 (PDP-8/E Maintenance Manual, volume 3, §11.11.2.8)
 
 The controllers here see only what the contract allows a response to use: selection, the TS, and
 state they registered at an earlier TP.
@@ -18,7 +19,7 @@ from pdp8_cpu.images import ControlStore
 from pdp8_memory import Memory
 
 DEVICE, IOT = 0o70, 0o6707
-READ_FUNCTION, BUFFER = 0o0020, 0o0055      # DMAN AC[4], and a lower-data-buffer value
+READ_FUNCTION, BUFFER = 0o0020, 0o0055      # DEC's DMAN read function (its AC bit 7), and a buffer value
 ONE_BIT_VALUES = [0, 0o7777, 0o1234] + [1 << bit for bit in range(12)]
 
 _STORE = None
@@ -33,7 +34,7 @@ def store():
 
 class Controller:
     """Requests a write in TS2 and an AC clear in TS3. With `read`, it also requests a read in TS3
-    and answers in TS4 from the function it registered at TP3, as DMAN does."""
+    and answers in TS4 from the function it registered at TP3, as DEC's DMAN does."""
 
     def __init__(self, read):
         self.read, self.function, self.captured = read, None, []

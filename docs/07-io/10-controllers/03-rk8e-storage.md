@@ -117,7 +117,7 @@ Drive numbering is:
 
 The mapping between an emulated drive number and physical storage is outside this contract.
 
-A drive without valid available media must report the corresponding RK8E-compatible not-ready or error state.
+A drive that is absent, has no media, or is otherwise not ready shows it in the Status Register while selected: `STATUS[7]` (File Not Ready) and `STATUS[10]` read 1 (section 11.1). DLAG to such a drive sets Drive Status Error and starts nothing (section 19).
 
 ---
 
@@ -141,7 +141,7 @@ The controller must interpret the RK8E disk address as the corresponding:
 - surface
 - sector
 
-The controller must reject or report an error for disk addresses outside the RK05-compatible geometry.
+The Disk Address Register layout is section 10's. A cylinder above 202 sets Drive Status Error and Control Done: the drive reports that its capacity is exceeded (PDP-8/E Maintenance Manual, volume 3, Table 11-12, bit 10, p. 11-38, and §11.15.4.10, p. 11-78).
 
 The physical storage organization does not alter the geometry visible to software.
 
@@ -164,7 +164,6 @@ The controller also presents the RK8E-defined:
 - interrupt-enable state
 - selected-drive state
 - 128-word or 256-word transfer selection
-- maintenance behavior
 
 The widths, bit assignments, and programmer-visible meanings of the Command Register and Status Register must match the DEC RK8E definitions exactly.
 
@@ -243,6 +242,8 @@ The selected memory field remains unchanged when the Current Address Register wr
 
 Unused function encodings do not initiate a disk operation.
 
+Set Write Protect write-protects the selected drive when DLAG is issued. A later Write Data or Write All on that drive sets Write Lockout Error and stops (PDP-8/E Maintenance Manual, volume 3, §11.11.1.5, p. 11-42). Only the operator clears the protection, with the drive's WT PROT switch on an RK05; DCLC and system initialization do not. The emulated drive's equivalent of the switch is outside this contract. Control Done is set when the drive is protected; DEC does not say, and this is inferred.
+
 ### 8.6 Interrupt Contribution
 
 When `COMMAND[8]` is set, the controller asserts its interrupt contribution when:
@@ -259,7 +260,7 @@ When `COMMAND[7]` is set, successful completion of a seek sets Control Done.
 
 `COMMAND[0]` combines with the cylinder-address bits supplied through the Disk Address Register to select one of the 203 valid RK05-compatible cylinders.
 
-The complete disk-address field mapping is defined by the DEC RK8E-compatible Disk Address Register contract.
+The complete disk-address field mapping is in section 10.
 
 ---
 
@@ -296,11 +297,15 @@ The Disk Address Register identifies the requested RK05-compatible disk location
 
 The Disk Address Register is loaded by `DLAG`.
 
-The Disk Address Register, together with the applicable Command Register field, selects:
+The Disk Address Register and `COMMAND[0]` select the cylinder, surface, and sector:
 
-- cylinder
-- surface
-- sector
+| Field | Meaning |
+|---|---|
+| `COMMAND[0]`, `DAR[11:5]` | Cylinder, `0` through `202`; `COMMAND[0]` is its most significant bit |
+| `DAR[4]` | Surface |
+| `DAR[3:0]` | Sector |
+
+This is DEC's layout (PDP-8/E Maintenance Manual, volume 3, Figure 11-5, p. 11-7, and §11.11.1.12, p. 11-42). DEC gives the largest valid address as `14537` octal, cylinder 202, with `COMMAND[0]` as its leading bit.
 
 `DLAG` also initiates the operation selected by the Command Register.
 
@@ -321,22 +326,26 @@ The Status Register is cleared by:
 - a successful `DLDC`
 - system initialization
 
+These clear the latched bits, `STATUS[6:0]` and `STATUS[11]`. `STATUS[7]`, `STATUS[8]`, and `STATUS[10]` show the selected drive's state, so they follow the drive and are not cleared (section 11.1).
+
 ### 11.1 Bit Assignments
 
 | Bit | Name | Meaning |
 |---:|---|---|
-| `0` | Cylinder Address Error | The cylinder address did not match the expected address |
-| `1` | Drive Status Error | The selected drive reported an invalid operating status |
-| `2` | Data Request Late | A required data transfer did not occur before the controller deadline |
-| `3` | CRC Error | The controller detected a CRC failure |
-| `4` | Write Lockout Error | A write was attempted while writing was prohibited |
-| `5` | Timeout Error | The active operation exceeded the permitted completion interval |
-| `6` | Control Busy Error | A prohibited controller operation was requested while the controller was busy |
-| `7` | File Not Ready | The selected drive or its media is not ready |
-| `8` | Seek Fail | The selected drive failed to reach the requested cylinder |
+| `0` | Cylinder Address Error | The header word read did not match the cylinder address. Control Done is set |
+| `1` | Drive Status Error | DLAG found the selected drive not ready or failed, or the drive reported a write check error or a seek failure (section 19) |
+| `2` | Data Request Late | A data break was granted too late and the data buffer overran. The operation stops and Control Done is set |
+| `3` | CRC Error | The CRC read from the disk did not match the data. The operation stops and Control Done is set |
+| `4` | Write Lockout Error | DLAG started a write on a write-protected drive. Nothing is written, and Control Done is set |
+| `5` | Timeout Error | The controller was busy for more than 280 ms. Control Done is set |
+| `6` | Control Busy Error | DLAG, DLCA, DLDC, DCLD, or DCLS with `AC[1:0]` = `00` was issued while the controller was busy (sections 15 and 18.2.1) |
+| `7` | File Not Ready | The selected drive is not ready. Follows the drive |
+| `8` | Seek Fail | The selected drive failed to reach a cylinder. Follows the drive; a recalibration clears it |
 | `9` | Not Used | Always reads as `0` |
-| `10` | Head In Motion | The selected drive is seeking: set when a seek-only operation or a recalibration starts, cleared when it completes |
+| `10` | Not Ready to Seek, Read, or Write | The selected drive is seeking or not ready. Follows the drive: set when a seek-only operation or a recalibration starts, cleared when the drive reaches the cylinder |
 | `11` | Control Done | The active operation completed or terminated with an error |
+
+Each bit is DEC's (volume 3, Table 11-12, pp. 11-36 to 11-38), whose bit 0 is `STATUS[11]` here. With no drive, the Status Register reads `2200` after a clear: `STATUS[10]` and `STATUS[7]` (MAINDEC-08-DHRKA-E, TST0 and TST4).
 
 ### 11.2 Error Condition
 
@@ -350,26 +359,26 @@ OR STATUS[3]
 OR STATUS[4]
 OR STATUS[5]
 OR STATUS[6]
-OR STATUS[7]
-OR STATUS[8]
 ```
 
-`STATUS[9]`, `STATUS[10]`, and `STATUS[11]` do not contribute to Error.
+`STATUS[7]` through `STATUS[11]` do not contribute to Error. This is DEC's error logic (RK8-E engineering drawings, October 1972, drawing D-CS-M7104-0-1, sheet 7, "Status Register Error Detect"). A not-ready drive or a failed seek raises Error only through Drive Status Error, when DLAG is issued (volume 3, Table 11-12, bits 3, 4, and 10). With no drive, DSKP does not skip after initialization, though `STATUS[7]` is set (MAINDEC-08-DHRKA-E, TST1).
 
 ### 11.3 Control Done
 
 `STATUS[11]` is set when required by RK8E-compatible behavior, including:
 
 - completion of a data transfer
-- the start of a seek-only operation or a recalibration (section 15.1)
+- the drive's acknowledgement of a seek-only operation or a recalibration (section 15.1)
 - completion of a seek-only operation or recalibration, when `COMMAND[7]` is set
 - an error that terminates an active operation
+
+Drive Status Error from a not-ready drive does not set Control Done (section 19).
 
 For a write operation, Control Done must not be set until all accepted write data has been committed to the emulated media.
 
 ### 11.4 DSKP Condition
 
-`STATUS[11]` is Control Done (§12) and `STATUS[8:0] != 0` is Error (§13).
+`STATUS[11]` is Control Done (§12) and `STATUS[6:0] != 0` is Error (§13).
 
 During TS4 of `DSKP`, the controller asserts `IO_SKIP_REQ` when:
 
@@ -402,9 +411,11 @@ The controller must not expose implementation-specific status through this bit.
 Control Done is set when required by RK8E-compatible behavior, including:
 
 - successful completion of a data transfer
-- the start of a seek-only operation or a recalibration (section 15.1)
+- the drive's acknowledgement of a seek-only operation or a recalibration (section 15.1)
 - completion of a seek-only operation or a recalibration, when `COMMAND[7]` is set
 - an error that terminates an active operation
+
+In DEC's logic, Control Done is set whenever the controller returns from busy to idle, except during a DCLR instruction (RK8-E drawings D-CS-M7104-0-1, sheet 7, and D-CS-M7106-0-1, sheet D10). An error that ends an operation returns the controller to idle, so it sets Control Done. DCLC's abort does not, nor does a recalibration of a not-ready drive (section 18.2.3).
 
 Control Done remains set until cleared by a defined controller operation.
 
@@ -429,6 +440,8 @@ The Error condition is used by:
 The controller must not expose implementation-specific storage errors directly.
 
 An implementation-specific failure must be translated into the closest applicable RK8E-visible status and error condition.
+
+When an emulated drive raises Data Request Late, CRC Error, Cylinder Address Error, or Timeout Error depends on its timing and media, which the controller design defines (section 2). Each error's effect is section 11.1's.
 
 ---
 
@@ -468,12 +481,14 @@ If one of those operations is attempted while the controller is busy:
 - the active operation continues
 - Control Done is set when the active operation later completes or terminates
 
+This is DEC's list (volume 3, §11.15.4.5, p. 11-78). DCLS while busy is not refused, but it also sets Control Busy Error (section 18.2.1).
+
 ### 15.1 Seeks Do Not Keep the Controller Busy
 
-A seek-only operation (Command Register function `011`) and a recalibration (DCLD) occupy the controller only at the TP that starts them. At that TP:
+A seek-only operation (Command Register function `011`) and a recalibration (DCLD) occupy the controller only until the drive acknowledges the disk address. An emulated drive acknowledges at the TP that starts a seek-only operation, and at the first TP after the DCLR instruction for a recalibration (section 18.2.3). DEC gives no time for the acknowledgement, and this is inferred. At the acknowledgement:
 
 - Control Done is set
-- `STATUS[10]` (Head In Motion) is set
+- `STATUS[10]` is set
 - the controller is not busy, so the program may start another operation, including a seek on another drive
 
 The drive then seeks on its own. When it reaches the cylinder:
@@ -481,7 +496,7 @@ The drive then seeks on its own. When it reaches the cylinder:
 - `STATUS[10]` clears
 - Control Done is set again if `COMMAND[7]` (Enable Done on Seek Done) is set
 
-This follows the RK8-E's seek-only programming sequence. After DLAG, the program waits for Transfer Done and clears it. It then either waits for Done again with Command Register bit 4 set, or polls status bit 1, "which is zero when the seek is complete". The sequence is in the PDP-8/E Small Computer Handbook (1973), RK8-E, "Seek Only" and "Overlapped Seeks", pp. 6-73 and 6-74. DEC's bit 4 and bit 1, numbered from the most significant bit, are `COMMAND[7]` and `STATUS[10]` here. For DCLD the handbook gives only "Recalibrate Selected Drive to track 000 and clear Status Register" (p. 6-72); treating it as a seek to cylinder `000` follows SIMH.
+This follows DEC's seek-only sequence: "TRANSFER DONE is set during a Seek Only when DISK ADDRESS ACKNOWLEDGE is received from the drive" (PDP-8/E Maintenance Manual, volume 3, §11.12.4, p. 11-45). The program then clears Done. It either waits for Done again with `COMMAND[7]` set, or polls `STATUS[10]`, which is 0 when the seek is complete. Recalibration, DCLR with AC = `0002`, follows the same sequence to cylinder `000` (volume 3, §11.12.6, p. 11-46; PDP-8/E Small Computer Handbook, 1973, pp. 6-73 and 6-74).
 
 `DCLC` may abort an active operation.
 
@@ -498,7 +513,7 @@ This follows the RK8-E's seek-only programming sequence. After DLAG, the program
 | `6744` | DLCA | Load Current Address Register and clear AC |
 | `6745` | DRST | Clear AC and read Status Register |
 | `6746` | DLDC | Load Command Register, clear AC, and clear Status Register |
-| `6747` | DMAN | Perform one selected maintenance operation and clear AC |
+| `6747` | DMAN | Clear AC (section 23) |
 
 ---
 
@@ -537,7 +552,7 @@ DSKP does not clear Control Done or Error.
 | `00` | DCLS | Clear Status Register |
 | `01` | DCLC | Clear RK8E controller logic and abort any active controller operation |
 | `10` | DCLD | Initiate recalibration of the selected drive to cylinder `000` |
-| `11` | DCLS | Clear Status Register |
+| `11` | DCLS | Clear Status Register, without the Control Busy Error of `00` (section 18.2.1) |
 
 ### 18.2 Controller Contract
 
@@ -560,7 +575,7 @@ At TP3:
 - the selected DCLR operation commits
 - AC clears
 
-The Status Register clear follows DEC, whose DCLS and DCLD both clear it (PDP-8/E Small Computer Handbook, 1973, p. 6-72), and SIMH, whose DCLR clears status before every function, including a refused one.
+The Status Register clear follows DEC: DCLS and DCLD clear it (PDP-8/E Small Computer Handbook, 1973, p. 6-72), and after DCLC "the Status Register contains all zeroes" (volume 3, Table 11-11, p. 11-34). Clearing it for a refused DCLD too is inferred.
 
 The selected operation uses the pre-TP3 DB value. The commit is at TP3, not TP4, so that the instruction-completion decision at TP4 sees the cleared Done and Error, and, after DCLC, the deasserted DMA request ([Controller Contract §9.1](../04-controller-contract.md#91-interrupt-contribution)).  
 No intermediate selector register is required.
@@ -575,7 +590,7 @@ CONTROL_DONE <- 0
 ERROR <- 0
 ```
 
-DCLS does not abort an active disk operation unless required by a specific RK8E status-clearing rule. If the controller is busy, Control Busy Error is set after the clear, as in SIMH.
+DCLS does not abort an active disk operation. With `AC[1:0]` = `00`, DCLS while the controller is busy then sets Control Busy Error, so Error stays set; with `11` it does not. In DEC's logic, Control Busy Error is set at the start of TP3 for DLAG, DLCA, DLDC, and DCLR with DEC's AC bit 11 clear, which is `AC[0]` here, while the controller is not idle (RK8-E drawing D-CS-M7104-0-1, sheet 7). DEC's text names DCLD (volume 3, §11.15.4.5, p. 11-78); DCLS follows from the same gate.
 
 #### 18.2.2 DCLC
 
@@ -609,8 +624,12 @@ DCLD is refused while the controller is busy (section 15). At TP3, after the Sta
 Otherwise, at TP3, after the Status Register clear:
 
 - recalibration of the selected drive to cylinder `000` starts, as a seek (section 15.1)
-- Control Done and `STATUS[10]` are set
+- `STATUS[10]` is set
 - the controller does not become busy
+
+The drive acknowledges at the first TP after the DCLR instruction, and Control Done is set then: DEC's logic does not set Control Done during a DCLR (section 12). The time of the acknowledgement is inferred.
+
+If the selected drive is not ready, no recalibration starts, and Drive Status Error is set instead of Control Done. With no drive, DHRKA reads status `2202` after DCLD (MAINDEC-08-DHRKA-E, TST55).
 
 Recalibration completes asynchronously relative to the initiating IOT.
 
@@ -648,6 +667,16 @@ AC <- 0
 ```
 
 The controller also initiates the operation selected by the Command Register.
+
+If the selected drive is not ready, or has failed a seek (`STATUS[7]` or `STATUS[8]` set):
+
+- Drive Status Error is set
+- no operation starts
+- Control Done is not set
+
+DEC: "The TRANSFER DONE flag is not set as a result of DRIVE NOT READY" (volume 3, Table 11-12, bit 10, p. 11-38). With no drive, DHRKA reads status `2202` after DLAG (MAINDEC-08-DHRKA-E, TST56).
+
+If the selected drive is still seeking (`STATUS[10]` set, `STATUS[7]` clear), DLAG loads the Disk Address Register but starts nothing, and sets neither an error nor Control Done. DEC's logic starts an operation only when the drive is ready to seek, read, or write (RK8-E drawing D-CS-M7106-0-1, sheet D10). A program waits for the seek to finish (section 15.1) before DLAG.
 
 If the controller is busy:
 
@@ -774,100 +803,11 @@ The pre-TP3 DB value is used. The commit is at TP3, not TP4, so that the instruc
 
 ## 23. DMAN
 
-### 23.1 Purpose
+`DMAN` clears AC and has no other effect.
 
-`DMAN` provides RK8E maintenance behavior.
- 
-Maintenance behavior is required only to the extent necessary to reproduce the RK8E-visible maintenance interface.
+During TS3, the controller asserts `IO_CLEAR_AC_REQ`. At TP3, AC clears.
 
-The controller implementation does not need to reproduce the physical RK8E register construction.
-
-### 23.2 Maintenance Function Selection
-
-`DMAN` uses the pre-clear AC value as a maintenance control word.
-
-Exactly one maintenance function-select bit may be asserted for one `DMAN` operation.
-
-Maintenance function-select bits must not be combined.
-
-A maintenance data bit may accompany a maintenance function when required by that function.
-
-The statement that maintenance functions cannot be microprogrammed is preserved as the following contract:
-
-```text
-One DMAN instruction selects one maintenance function.
-```
-### 23.3 Maintenance Controls
-
-The project AC-bit numbering is used below.
-
-| AC bit | Maintenance function |
-|---:|---|
-| `AC[11]` | Enter or enable maintenance mode |
-| `AC[10]` | Enable the defined lower-data-buffer shift path |
-| `AC[9]` | Shift maintenance data through the CRC path |
-| `AC[8]` | Shift Command Register data into the lower data-buffer path |
-| `AC[7]` | Shift Surface/Sector data into the lower data-buffer path |
-| `AC[6]` | Shift maintenance data into the upper data-buffer path and advance maintenance counters |
-| `AC[5]` | Initiate one maintenance DMA transfer |
-| `AC[4]` | Read the lower maintenance-visible data buffer into AC |
-| `AC[1]` | Maintenance data bit used by applicable shift functions |
-
-The maintenance controls and their programmer-visible effects are defined by this section.  
-Internal serial ordering, shift-path construction, buffer implementation, CRC implementation, and counter implementation are not architecturally defined, except where their effects are explicitly exposed through the documented DMAN behavior.
-
-### 23.4 Controller Contract
-
-During TS2:
-
-- the controller asserts `IO_WRITE_REQ`
-
-At TP2, CPU control accepts the write request.
-
-During TS3:
-
-- CPU control asserts `/DB_WRITE`
-- the CPU drives AC onto DB
-- the controller asserts `IO_CLEAR_AC_REQ`
-- the controller asserts `IO_READ_REQ` for every DMAN, independent of DB
-
-At TP3:
-
-- the controller registers the maintenance function from DB
-- the selected maintenance operation commits or is initiated
-- AC is cleared
-- CPU control accepts the read request
-
-During TS4:
-
-- CPU control asserts `/DB_READ`
-- the controller drives DB from the function registered at TP3: the lower data-buffer value for the read function, otherwise 0000
-
-At TP4:
-
-```text
-AC <- AC OR DB
-```
-
-Because AC was cleared at TP3, the resulting value is:
-
-```text
-AC <- DB
-```
-
-The controller must preserve the registered function through TP4 without exposing additional programmer-visible state. Its responses cannot depend on the function, because the function is on DB only during TS3 and a response must not depend on DB in the same TS ([Controller Contract](../04-controller-contract.md)).
-
-### 23.5 Unsupported DMAN Combinations
-
-A DMAN operation with:
-
-- no recognized function selected
-- more than one maintenance function selected
-- a reserved function combination
-
-is ignored except for the AC-clear behavior defined for DMAN.
-
-No maintenance operation is performed.
+DEC's maintenance functions are not implemented (PDP-8/E Maintenance Manual, volume 3, §11.11.2, pp. 11-43 and 11-44). They shift the RK8-E's internal CRC, Command, and Surface/Sector registers and its four-word data buffer through Data Buffer 4, which this controller does not reproduce. MAINDEC-08-DHRKA's maintenance tests are therefore out of scope.
 
 ---
 
@@ -899,6 +839,14 @@ The controller maintains the number of words remaining in the active RK8E operat
 The operation count persists across multiple DMA grants.
 
 The operation completes only after the required number of successful word transfers has occurred or an RK8E-defined terminating error occurs.
+
+With half-block set (section 8.4):
+
+- a read transfers the sector's first 128 words to memory, and not the other 128
+- a write takes 128 words from memory and writes zeros in the sector's last 128 words
+- Control Done is set at the end of the whole sector, after its CRC
+
+This is DEC's half-block transfer (volume 3, §11.11.1.9, p. 11-42).
 
 ---
 
@@ -1091,12 +1039,11 @@ System initialization clears:
 - Status Register
 - Control Done
 - Error
-- maintenance state
 - controller DMA request
 - active controller operation
 - pending controller completion
 
-System initialization also resets the emulated RK05 drive-control state.
+System initialization also resets the emulated RK05 drive-control state, except write protection (section 8.5).
 
 System initialization does not:
 
@@ -1140,7 +1087,7 @@ The mapping of drive `0` to physical storage is outside this contract.
 
 ### 30.2 Bootstrap Initial State
 
-After system initialization:
+After system initialization, with drive 0 ready:
 
 ```text
 COMMAND_REGISTER = 0000
