@@ -1,3 +1,5 @@
-# DEC listings and sources are kept byte for byte, as retrieved (sim/test_programs/README.md).
+# DEC's text files are kept byte for byte, as retrieved (sim/test_programs/README.md).
 sim/test_programs/**/*.lst -text
 sim/test_programs/**/*.pal -text
+sim/test_programs/**/*.od -text
+sim/test_programs/**/*.lbl -text

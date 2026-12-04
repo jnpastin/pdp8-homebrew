@@ -57,6 +57,19 @@ class TapeFormat(unittest.TestCase):
         self.assertEqual(len(listed), 1751)
         self.assertEqual({a: words.get(a) for a in listed}, listed)
 
+    def test_dhrka_decodes_as_its_listing(self):
+        # The MAINDEC-08-DHRKA-E listing shows every word on the tape. Its five-digit addresses
+        # give the field first; a TEXT string's later words are on lines with no line number.
+        d = PROGRAMS / "maindec-08-dhrka"
+        words = {(f, a): v for f, a, v in read_tape(d / "maindec-08-dhrka-e-pb").words}
+        listed = {}
+        for line in (d / "maindec-08-dhrka-e.lst").read_text(encoding="latin-1").splitlines():
+            m = re.match(r"\s*(?:\d+\s+)?([0-7])([0-7]{4})\s+([0-7]{4})\b", line)
+            if m:
+                listed[(int(m.group(1)), int(m.group(2), 8))] = int(m.group(3), 8)
+        self.assertEqual(len(listed), 4094)
+        self.assertEqual(listed, words)
+
     def test_format_rules(self):
         # leader, field 1, origin 0200, data 1234 5670, checksum, trailer; a rubout pair is skipped.
         frames = [0o200, 0o200, 0o310, 0o102, 0o000, 0o377, 0o055, 0o377, 0o012, 0o034, 0o056, 0o070]
