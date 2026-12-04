@@ -4,7 +4,7 @@
     python sim/run_all_tests.py                 # every suite
     python sim/run_all_tests.py --quick         # skip the system suite (about 6 minutes)
     python sim/run_all_tests.py --build         # first pack the control store (pipeline dry run)
-    PDP8_LONG_TESTS=1 python sim/run_all_tests.py   # also D2AB timing (use PyPy)
+    PDP8_LONG_TESTS=1 python sim/run_all_tests.py   # also D2AB timing and a DHRKC pass (use PyPy)
     PDP8_FULL_PASSES=short python sim/run_all_tests.py   # also MAINDEC full passes, about 15 min
                                                          # (long: about 4.5 hours; all: about a day; PyPy)
 

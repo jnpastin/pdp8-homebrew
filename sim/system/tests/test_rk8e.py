@@ -144,6 +144,23 @@ class Seeks(unittest.TestCase):
         self.assertEqual(drive.cylinder, 0)
 
 
+class SeekDone(unittest.TestCase):
+    def test_every_dldc_with_command_7_sets_done(self):
+        # RK8E §12, §22 (MAINDEC-08-DHRKB expects 4000 after DLDC 0200): DLDC 0200, DRST; DCLS;
+        # DLDC 0200, DRST; DLDC 0202 (drive 1 absent), DRST.
+        program = [CLA_CLL, 0o1250, DLDC, DRST, 0o3260, DCLR, 0o1250, DLDC, DRST, 0o3261,
+                   0o1251, DLDC, DRST, 0o3262, HLT]
+        m, _ = run([RK05(blank_rk05_image())], program, {0o250: [0o0200, 0o0202]})
+        self.assertEqual(words(m, 0, 0o260, 3), [0o4000, 0o4000, 0o2200])
+
+    def test_an_unused_function_ends_in_timeout_error(self):
+        # RK8E §8.5 (DHRKB expects 4040): DLDC 7000; DLAG; DSKP; JMP .-1; DRST; HLT.
+        program = [CLA_CLL, 0o1250, DLDC, DLAG, DSKP, 0o5204, DRST, HLT]
+        m, rk = run([RK05(blank_rk05_image())], program, {0o250: [0o7000]}, steps=400_000)
+        self.assertEqual(m.state["AC"], 0o4040)
+        self.assertGreaterEqual(m.cpu.elapsed_ns, 280_000_000)
+
+
 class BusyAndProtect(unittest.TestCase):
     def test_busy_errors_follow_decs_gate(self):
         # RK8E §15, §18.2.1: DLDC while busy is refused with Control Busy Error; DCLR AC = 3 only

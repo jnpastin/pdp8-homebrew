@@ -21,8 +21,8 @@ from pathlib import Path
 
 
 from .lockstep import Lockstep, disassemble, reference_from
-from .machine import (BINARY_COUNT_PATTERN, KL8E, PC8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader,
-                      PC8EPunchLoop, PunchedTapeLoop, load_store)
+from .machine import (BINARY_COUNT_PATTERN, KL8E, PC8E, RK05, RK8E, DmaArbiter, Keyboard, LoopbackJumper,
+                      Machine, PaperTapeReader, PC8EPunchLoop, PunchedTapeLoop, blank_rk05_image, load_store)
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -162,6 +162,7 @@ class Diagnostic:
     pass_seconds: float | None = None  # a program that runs until stopped passes after this much
                                        # simulated time with no error
     punched_check: Callable | None = None  # (PC8E punched tape, completed) -> what is wrong, or None
+    rk8e_drives: int = 0               # an RK8E (DMA priority 0) with this many drives, each a blank pack
 
 
 DIAGNOSTICS = {
@@ -430,6 +431,33 @@ DIAGNOSTICS.update({
 })
 
 
+# MAINDEC-08-DHRKC-H, the RK8E data reliability test, in its accept mode on drive 0 (write-up §4.1,
+# §4.4): started at 0200 with SR = 0000, it asks the memory to use, which of drives 0-7 to
+# exercise, the mode, and "ARE YOU SURE?", each answered with one key, then writes and reads the
+# pack with interrupts until stopped. The console runs at 9600 baud, "ASR-33 TELETYPE OR
+# EQUIVALENT" (§2.1). The program clears the keyboard flag before it waits for each answer, so a key
+# must arrive after its prompt (the keyboard's line timing gives that). Its prompts, the echoed
+# answers, and its end-of-pass report with no hard or soft errors are information lines; any other
+# text is an error printout. Drives are untimed, so a run passes on the simulated time it runs with
+# no error. Accept mode passes 3 x 10^9 bits per drive (§1), about 3.5 hours on a real RK05; on the
+# reference model a pass is about 3.4 billion steps, 7,637 s simulated (test_dhrkc_pass.py).
+DHRKC_KEYS = (("(0-7)?", teletype("7")), *((f"DISK{n}?", teletype("Y" if n == 0 else "N")) for n in range(8)),
+              ("ACCEPT MODE?", teletype("Y")), ("ARE YOU SURE?", teletype("Y")))
+DHRKC_LINES = (r"\x00?", r"\x00?RK8E/RK8L DATA RELIABILITY", r"\x00?EXTENDED R/W MEMORY\(0-7\)\?7",
+               r"\x00?EXERCISE DISK[0-7]\?[YN]", r"\x00?ACCEPT MODE\?Y", r"\x00?ARE YOU SURE\?Y",
+               r"\x00?DISK [0-7] PASS COMPLETE!", r"\x00?DSK HARD SOFT COMP", r"\x00? [0-7]  0000 0000 \d{4} ")
+
+
+def dhrkc(seconds: float) -> Diagnostic:
+    return Diagnostic("maindec-08-dhrkc", f"RK8E Data Reliability, accept mode on drive 0 ({seconds:g} s)",
+                      kl8e_baud=9600, rk8e_drives=1, keys=DHRKC_KEYS, ignored=NEWLINE, info_lines=DHRKC_LINES,
+                      expected=("RK8E/RK8L DATA RELIABILITY", "ARE YOU SURE?Y"), pass_seconds=seconds)
+
+
+DIAGNOSTICS["dhrkc"] = dhrkc(10)
+DIAGNOSTICS["dhrkc-long"] = dhrkc(120)
+
+
 def d2ab_routine(program: str, routine: int, **changes) -> Diagnostic:
     """One routine of a D2AB program (§4.2-§4.5 SR options): at the 0236 halt, SR1 = 1 selects the
     routine in SR6-11 and SR0 = 1 halts at its end (0324, §5.1). Selected, the routine repeats and
@@ -470,6 +498,7 @@ class Outcome:
     error_text: list = field(default_factory=list)
     missing: str | None = None         # the first expected text not printed
     tape_error: str | None = None      # what is wrong with the PC8E's punched tape
+    sectors_written: int = 0           # sectors the RK8E's drives have written
 
     @property
     def passed(self) -> bool:
@@ -522,7 +551,12 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
         devices.append(pc8e)
         if d.pc8e_punch_loop:
             devices.append(PC8EPunchLoop(pc8e))
-    m = Machine(load_store(), devices=devices)
+    dma = None
+    if d.rk8e_drives:
+        rk8e = RK8E([RK05(blank_rk05_image()) for _ in range(d.rk8e_drives)])
+        devices.append(rk8e)
+        dma = DmaArbiter([rk8e])
+    m = Machine(load_store(), devices=devices, dma=dma)
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
     for address, value in d.deposits:
@@ -628,6 +662,9 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
     outcome.printed = list(kl.printed)
     if pc8e is not None and d.punched_check is not None:
         outcome.tape_error = d.punched_check(bytes(pc8e.punched), outcome.completed)
+    rk8e = next((x for x in m.devices if isinstance(x, RK8E)), None)
+    if rk8e is not None:
+        outcome.sectors_written = sum(drive.sectors_written for drive in rk8e.drives)
     return outcome
 
 

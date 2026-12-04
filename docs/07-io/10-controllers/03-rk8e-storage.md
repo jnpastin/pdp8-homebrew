@@ -240,7 +240,7 @@ The selected memory field remains unchanged when the Current Address Register wr
 | `110` | Unused |
 | `111` | Unused |
 
-Unused function encodings do not initiate a disk operation.
+An unused function encoding initiates no disk operation. DLAG with one still makes the controller busy, and nothing ends that until Timeout Error sets Control Done, 280 ms later (PDP-8/E Maintenance Manual, volume 3, §11.15.4.6, p. 11-78). MAINDEC-08-DHRKB expects status `4040` after DLAG with function `111`.
 
 Set Write Protect write-protects the selected drive when DLAG is issued. A later Write Data or Write All on that drive sets Write Lockout Error and stops (PDP-8/E Maintenance Manual, volume 3, §11.11.1.5, p. 11-42). Only the operator clears the protection, with the drive's WT PROT switch on an RK05; DCLC and system initialization do not. The emulated drive's equivalent of the switch is outside this contract. Control Done is set when the drive is protected; DEC does not say, and this is inferred.
 
@@ -254,7 +254,7 @@ CONTROL_DONE OR ERROR
 
 ### 8.7 Seek Completion
 
-When `COMMAND[7]` is set, successful completion of a seek sets Control Done.
+When `COMMAND[7]` is set, Control Done is set whenever the selected drive becomes ready to seek, read, or write while the controller is idle, including when DLDC loads the Command Register (section 12).
 
 ### 8.8 Extended Cylinder Address
 
@@ -337,7 +337,7 @@ These clear the latched bits, `STATUS[6:0]` and `STATUS[11]`. `STATUS[7]`, `STAT
 | `2` | Data Request Late | A data break was granted too late and the data buffer overran. The operation stops and Control Done is set |
 | `3` | CRC Error | The CRC read from the disk did not match the data. The operation stops and Control Done is set |
 | `4` | Write Lockout Error | DLAG started a write on a write-protected drive. Nothing is written, and Control Done is set |
-| `5` | Timeout Error | The controller was busy for more than 280 ms. Control Done is set |
+| `5` | Timeout Error | The controller was busy for more than 280 ms, which happens only after DLAG with an unused function (section 8.5). Control Done is set |
 | `6` | Control Busy Error | DLAG, DLCA, DLDC, DCLD, or DCLS with `AC[1:0]` = `00` was issued while the controller was busy (sections 15 and 18.2.1) |
 | `7` | File Not Ready | The selected drive is not ready. Follows the drive |
 | `8` | Seek Fail | The selected drive failed to reach a cylinder. Follows the drive; a recalibration clears it |
@@ -369,7 +369,7 @@ OR STATUS[6]
 
 - completion of a data transfer
 - the drive's acknowledgement of a seek-only operation or a recalibration (section 15.1)
-- completion of a seek-only operation or recalibration, when `COMMAND[7]` is set
+- the selected drive becoming ready while the controller is idle, when `COMMAND[7]` is set (section 12)
 - an error that terminates an active operation
 
 Drive Status Error from a not-ready drive does not set Control Done (section 19).
@@ -412,10 +412,12 @@ Control Done is set when required by RK8E-compatible behavior, including:
 
 - successful completion of a data transfer
 - the drive's acknowledgement of a seek-only operation or a recalibration (section 15.1)
-- completion of a seek-only operation or a recalibration, when `COMMAND[7]` is set
+- the selected drive becoming ready while the controller is idle, when `COMMAND[7]` is set
 - an error that terminates an active operation
 
 In DEC's logic, Control Done is set whenever the controller returns from busy to idle, except during a DCLR instruction (RK8-E drawings D-CS-M7104-0-1, sheet 7, and D-CS-M7106-0-1, sheet D10). An error that ends an operation returns the controller to idle, so it sets Control Done. DCLC's abort does not, nor does a recalibration of a not-ready drive (section 18.2.3).
+
+DEC's logic also sets Control Done when three conditions become true together: the controller is idle, `COMMAND[7]` is set, and the selected drive is ready to seek, read, or write (RK8-E drawing D-CS-M7104-0-1, sheet 7). A seek or recalibration of the selected drive ends this way. So does a DLDC that leaves `COMMAND[7]` set with a ready drive selected: no drive is selected while the Command Register loads, so the selected drive becomes ready again as the load ends (drawing D-CS-M7105-0-1, sheet D05). MAINDEC-08-DHRKB expects status `4000` straight after DLDC `0200`. Selecting another drive with `COMMAND[7]` set can therefore set Control Done, the hazard DEC describes for overlapped seeks (volume 3, §11.12.5, p. 11-46).
 
 Control Done remains set until cleared by a defined controller operation.
 
@@ -441,7 +443,7 @@ The controller must not expose implementation-specific storage errors directly.
 
 An implementation-specific failure must be translated into the closest applicable RK8E-visible status and error condition.
 
-When an emulated drive raises Data Request Late, CRC Error, Cylinder Address Error, or Timeout Error depends on its timing and media, which the controller design defines (section 2). Each error's effect is section 11.1's.
+When an emulated drive raises Data Request Late, CRC Error, or Cylinder Address Error depends on its timing and media, which the controller design defines (section 2). Timeout Error follows DLAG with an unused function (section 8.5). Each error's effect is section 11.1's.
 
 ---
 
@@ -789,6 +791,8 @@ CONTROL_DONE <- 0
 ERROR <- 0
 AC <- 0
 ```
+
+Then, if `COMMAND[7]` is set and the selected drive is ready, Control Done is set (section 12).
 
 If the controller is busy:
 

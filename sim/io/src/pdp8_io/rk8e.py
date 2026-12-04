@@ -7,8 +7,9 @@ of pdp8_io.dma.
 How long a drive takes is outside the controller contract (RK8E §2). This model is untimed: a data
 transfer offers its first word `access_delay` instruction boundaries after DLAG, a seek or a
 recalibration reaches its cylinder `seek_delay` boundaries after it starts, and DMA words are
-offered as fast as the arbiter takes them, so Data Request Late, CRC Error, Cylinder Address Error,
-and Timeout Error never occur (RK8E §13).
+offered as fast as the arbiter takes them, so Data Request Late, CRC Error, and Cylinder Address
+Error never occur (RK8E §13). DLAG with an unused function keeps the controller busy until Timeout
+Error, 280 ms of simulated time (`now_ns`) later (RK8E §8.5).
 
 A drive holds an RK05 pack image in SIMH's format: 12-bit words in cylinder, surface, sector order,
 256 words a sector (`RK05_WORDS` in all; `read_rk05_image`, `write_rk05_image`). A drive with no
@@ -45,6 +46,7 @@ SEEK_FAIL = 0o0400
 NOT_READY_SRW = 0o2000
 CONTROL_DONE = 0o4000
 ERRORS = 0o0177                  # RK8E §11.2: Error is STATUS[6:0]
+TIMEOUT_NS = 280_000_000         # Timeout Error after 280 ms busy (vol. 3 §11.15.4.6)
 
 # Command Register functions (RK8E §8.5)
 READ_DATA, READ_ALL, SET_WRITE_PROTECT, SEEK_ONLY, WRITE_DATA, WRITE_ALL = range(6)
@@ -120,6 +122,7 @@ class RK8E:
         self.status = 0                # the latched bits: STATUS[6:0] and Control Done
         self.operation = None          # a data transfer: [function, drive, block, words, done, countdown, moved]
         self.ack_pending = None        # a recalibration's drive, acknowledging after its DCLR
+        self.seek_done_ready = False   # idle, COMMAND[7], and the selected drive ready (RK8E §12)
         for d in self.drives:
             d.seek_to = d.seek_countdown = None
         self._transfer = None          # "read" or "write" accepted for the TS after TP2/TP3
@@ -136,7 +139,7 @@ class RK8E:
     def state(self) -> dict:
         return {k: getattr(self, k) for k in (
             "command", "current_address", "disk_address", "status", "operation_state", "ack_pending",
-            "drive_state", "access_delay", "seek_delay", "dma_priority")}
+            "drive_state", "seek_done_ready", "access_delay", "seek_delay", "dma_priority")}
 
     def selected_drive(self) -> RK05:
         return self.drives[(self.command >> 1) & 0o3]
@@ -170,7 +173,8 @@ class RK8E:
     def _go(self):
         """RK8E §19: start the operation the Command Register selects, after DLAG at TP4."""
         function = (self.command >> 9) & 0o7
-        if function > WRITE_ALL:                             # RK8E §8.5: unused, no operation
+        if function > WRITE_ALL:                             # unused: busy until Timeout Error
+            self.operation = ["none", (self.command >> 1) & 0o3, 0, 0, 0, None, False]
             return
         d = self.selected_drive()
         if not d.ready:                                      # RK8E §19: not ready, no Done
@@ -218,21 +222,35 @@ class RK8E:
             self.ack_pending = None
             self.status |= CONTROL_DONE
         op = self.operation
-        if op is not None and op[5]:
+        if op is not None and op[0] == "none":               # vol. 3 §11.15.4.6: 280 ms busy
+            if op[5] is None:
+                op[5] = now_ns + TIMEOUT_NS
+            elif now_ns >= op[5]:
+                self.operation = None
+                self.status |= TIMEOUT_ERROR | CONTROL_DONE
+        elif op is not None and op[5]:
             op[5] -= 1
         for d in self.drives:
             if d.seek_countdown is not None:
                 d.seek_countdown -= 1
                 if d.seek_countdown <= 0:                    # RK8E §15.1: at the cylinder
                     d.cylinder, d.seek_to, d.seek_countdown = d.seek_to, None, None
-                    if d is self.selected_drive() and self.command & 0o200 and not self.busy:
-                        self.status |= CONTROL_DONE
+        self._seek_done_edge()
+
+    def _seek_done_edge(self):
+        """RK8E §12: Control Done sets when the controller is idle, COMMAND[7] is set, and the
+        selected drive is ready to seek, read, or write, at the moment all three become true."""
+        d = self.selected_drive()
+        ready = not self.busy and bool(self.command & 0o200) and d.ready and d.seek_to is None
+        if ready and not self.seek_done_ready:
+            self.status |= CONTROL_DONE
+        self.seek_done_ready = ready
 
     # -- DMA (RK8E §26) ------------------------------------------------------------------------
 
     def dma_request(self) -> bool:
         op = self.operation
-        if op is None or op[5]:
+        if op is None or op[0] == "none" or op[5]:
             return False
         return op[3] - op[4] - (1 if op[6] else 0) > 0
 
@@ -259,6 +277,7 @@ class RK8E:
         op[6] = False
         if op[4] == op[3]:
             self._finish()
+        self._seek_done_edge()
 
     # -- interface -------------------------------------------------------------------------------
 
@@ -306,30 +325,36 @@ class RK8E:
         asserted = self._asserted
         done = self._transfer[0] if self._transfer is not None and self._transfer[1] == tp else None
         if done == "write":
-            if op == 2:                                      # DCLR, at TP3
-                self._dclr(db_write)
-            elif op == 6:                                    # DLDC, at TP3
-                if self.busy:
-                    self.status |= CONTROL_BUSY_ERROR
-                else:
-                    self.command = db_write
-                    self.status = 0
-            elif op == 4:                                    # DLCA, at TP4
-                if self.busy:
-                    self.status |= CONTROL_BUSY_ERROR
-                else:
-                    self.current_address = db_write
-            elif op == 3:                                    # DLAG, at TP4
-                if self.busy:
-                    self.status |= CONTROL_BUSY_ERROR
-                else:
-                    self.disk_address = db_write
-                    self._go()
+            self._write(op, db_write)
+            self._seek_done_edge()
         # A request accepted at TP2 or TP3 transfers in the following TS (MST §5.2).
         if tp in (2, 3) and (asserted.io_read_req or asserted.io_write_req):
             self._transfer = ("read" if asserted.io_read_req else "write", tp + 1)
         elif done is not None or tp == 4:
             self._transfer = None
+
+    def _write(self, op, db_write):
+        """The IOT's register write, at its commit TP."""
+        if op == 2:                                      # DCLR, at TP3
+            self._dclr(db_write)
+        elif op == 6:                                    # DLDC, at TP3
+            if self.busy:
+                self.status |= CONTROL_BUSY_ERROR
+            else:
+                self.command = db_write
+                self.status = 0
+                self.seek_done_ready = False             # no drive selected while it loads
+        elif op == 4:                                    # DLCA, at TP4
+            if self.busy:
+                self.status |= CONTROL_BUSY_ERROR
+            else:
+                self.current_address = db_write
+        elif op == 3:                                    # DLAG, at TP4
+            if self.busy:
+                self.status |= CONTROL_BUSY_ERROR
+            else:
+                self.disk_address = db_write
+                self._go()
 
     def _dclr(self, db):
         """RK8E §18.2: the Status Register clears, then the AC-selected function acts."""

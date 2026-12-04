@@ -150,6 +150,32 @@ class Status(unittest.TestCase):
         self.assertTrue(rk.interrupt_request())
 
 
+class SeekDone(unittest.TestCase):
+    def test_dldc_with_command_7_sets_done_when_the_drive_is_ready(self):
+        # RK8E §12, §22: no drive is selected while DLDC loads, so with COMMAND[7] set and the
+        # selected drive ready, every DLDC sets Done, again after a DCLS; not for an absent drive.
+        rk = RK8E([ready()])
+        iot(rk, 6, 0o0200)
+        self.assertEqual(rk.status_register(), 0o4000)
+        iot(rk, 2, 0)                                        # DCLS
+        iot(rk, 6, 0o0200)
+        self.assertEqual(rk.status_register(), 0o4000)
+        iot(rk, 6, 0o0202)                                   # drive 1: absent
+        self.assertEqual(rk.status_register(), 0o2200)
+        iot(rk, 6, 0o0000)
+        self.assertEqual(rk.status_register(), 0)
+
+    def test_a_seek_ending_on_the_selected_drive_sets_done_only_with_command_7(self):
+        for command, expected in ((0o3000, 0), (0o3200, 0o4000)):
+            rk = RK8E([ready()], seek_delay=2)
+            iot(rk, 6, command)
+            iot(rk, 3, 0o6200)                               # seek to cylinder 100: Done at once
+            iot(rk, 2, 0)                                    # DCLS
+            boundaries(rk, 2)
+            with self.subTest(command=oct(command)):
+                self.assertEqual(rk.status_register(), expected)
+
+
 class Transfers(unittest.TestCase):
     def test_read_offers_words_after_the_access_delay(self):
         # RK8E §26: a read moves the sector to memory at the Current Address, then Done.
@@ -176,6 +202,20 @@ class Transfers(unittest.TestCase):
             with self.subTest(op=op, ac=ac):
                 self.assertEqual(rk.status_register(), 0o0100)
         self.assertEqual((rk.command, rk.current_address, rk.disk_address), (0, 0, 0))
+
+    def test_an_unused_function_times_out_after_280_ms(self):
+        # RK8E §8.5: DLAG with function 7 keeps the controller busy until Timeout Error and Done.
+        rk = RK8E([ready()])
+        iot(rk, 6, 0o7000)
+        iot(rk, 3, 0)
+        rk.at_boundary(1_000)                                # the deadline: 280 ms from here
+        rk.at_boundary(280_000_999)
+        self.assertTrue(rk.busy)
+        self.assertFalse(rk.dma_request())
+        iot(rk, 6, 0o0000)                                   # refused: busy
+        self.assertEqual(rk.status_register(), 0o0100)
+        rk.at_boundary(280_001_000)
+        self.assertEqual((rk.busy, rk.status_register()), (False, 0o4140))
 
     def test_dclc_aborts_and_clears_command_and_current_address(self):
         # RK8E §18.2.2: not the Disk Address Register (MAINDEC-08-DHRKA-E, TST21, TST83).
