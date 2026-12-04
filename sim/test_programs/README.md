@@ -8,14 +8,14 @@ The files are data: paper-tape images in DEC BIN format (`-pb`), octal dumps of 
 
 ## 2. Source
 
-All files come from the deramp.com DEC archive: DHPCA from its MAINDEC 08 collection, the others from its MAINDEC-8E collection:
+All files come from the deramp.com DEC archive: DHPCA and the RK8E diagnostics (DHRKA to DHRKD) from its MAINDEC 08 collection, the others from its MAINDEC-8E collection:
 
 ```text
 https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/01%20DEC%20PDP-8%20Family%20Software/03%20MAINDEC%20Maintenance%20progams/MAINDEC%208E/
 https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/01%20DEC%20PDP-8%20Family%20Software/03%20MAINDEC%20Maintenance%20progams/MAINDEC%2008/
 ```
 
-Each program came from the sub-folder named in section 3, retrieved on 2026-11-18 (DHPCA on 2026-12-03). Where a folder holds several revisions, the latest tape revision was taken.
+Each program came from the sub-folder named in section 3, retrieved on 2026-11-18 (DHPCA on 2026-12-03, the RK8E diagnostics on 2026-12-04). Where a folder holds several revisions, the latest tape revision was taken.
 
 ## 3. Programs
 
@@ -38,6 +38,10 @@ Each program came from the sub-folder named in section 3, retrieved on 2026-11-1
 | `maindec-8e-d1ha` | D1HA Memory Extension and Time Share Control Test | `MAINDEC-8E D1H Memory Extension and Timeshare Control Test` | 2 | the D1HB write-up is included, but the archive holds only the D1HA tape; time-share (user mode) is not implemented |
 | `maindec-8e-d2ab` | D2AB Teletype KL8 Data Control Test | `MAINDEC-8E D2A PDP8E Teletype-KL8 Data Control Test` | 3 | its binary count pattern test tape (MAINDEC-00-D2G3-PT) is not in the archive; the simulator generates it as PRG12 punches it (`BINARY_COUNT_PATTERN`) |
 | `maindec-08-dhpca` | DHPCA High-Speed Reader/Punch Tests | `MAINDEC-08 DHPCA PC8-E High Speed Reader Punch Test` | 3 | replaces MAINDEC-8E-D2CA, from which its memory image differs in 92 words at 2203-2235 and 3201-3302, around PRG0's and PRG1's interrupt-enable tests; the tape, listing, and source are revision B, whose memory image is identical to revision A's, and the write-up is A's (the listing holds it too); its test tapes MAINDEC-00-D2G1, D2G2, and D2G4 are not in the archive, and `pdp8_system.maindec` makes them as its own programs punch them |
+| `maindec-08-dhrka` | DHRKA RK8E Diskless Control Test | `MAINDEC-08 DHRKA RK8E Diskless Contol Test` | 4 | the tape, write-up, listing, and source are revision E; the listing shows every word on the tape; not yet run |
+| `maindec-08-dhrkb` | DHRKB RK8E Drive Control Test | `MAINDEC-08 DHRKB RK8E Drive Control Test` | 4 | the tape and write-up are revision G; not yet run |
+| `maindec-08-dhrkc` | DHRKC RK8E Reliability Test | `MAINDEC-08 DHRKC RK8E Reliability Test` | 4 | the tape and write-up are revision H; the label reads "MAINDEC-08-DHKRC-H-PB", "RK8E/RK8L DATA RELIABILITY PROGRAM", and the archive's `MAINDEC-08 DHKRC RK8E 8L Data Reliability` folder holds the same tape; not yet run |
+| `maindec-08-dhrkd` | DHRKD RK8E Formatter | `MAINDEC-08 DHRKD RK8E Formatter` | 4 | the tape and write-up are revision D; not yet run |
 
 ## 4. Integrity
 
@@ -109,3 +113,18 @@ SHA-256 of every file, as retrieved.
 | `maindec-08-dhpca/maindec-08-dhpca-b-pb.od` | 18200 | `edd78f125b3c615de9935078474f66e00006f11484483379fa7846cf49edd3c8` |
 | `maindec-08-dhpca/maindec-08-dhpca-b.lst` | 121105 | `400ce8f17de852908ad88958fcd69cf60ff96ce0729c2b1a37ae9453dd5db04d` |
 | `maindec-08-dhpca/maindec-08-dhpca-b.pal` | 56718 | `09e6dd02e8f0fe841ce64379e7884ee2cd6ef29a1c3cee567afa4db0fccbb9e7` |
+| `maindec-08-dhrka/maindec-08-dhrka-e-d.pdf` | 3282744 | `7dc131760117a1b185942a4488a1eea77d2d777af184c585c0366e3ab470a7f5` |
+| `maindec-08-dhrka/maindec-08-dhrka-e-pb` | 8774 | `b3d447faa3cc74d2dd96b185f403ae8333f82195c956dfa322b1d6b4db472c13` |
+| `maindec-08-dhrka/maindec-08-dhrka-e-pb.od` | 43870 | `d17e88d63114671a802111e25ded62f37c2c9880f1d366f8be56ec025caa9b22` |
+| `maindec-08-dhrka/maindec-08-dhrka-e.lst` | 264446 | `b5bc72cfc1e54e653f116c8d49a070fabb9e0a1a7345ee3bf1814160c93f9340` |
+| `maindec-08-dhrka/maindec-08-dhrka-e.pal` | 119936 | `86dc804ecdca6285ef1e96bbae1e91f8ca1a5c781c966cb23810899567597725` |
+| `maindec-08-dhrkb/maindec-08-dhrkb-g-d.pdf` | 1706740 | `c30322e5f2e8c71c0dd84237da8018be9d677938080dd2b5d00c5904188cb891` |
+| `maindec-08-dhrkb/maindec-08-dhrkb-g-pb` | 9096 | `36ac68cd3f187a97c50079f4bfea7c46cff4b0ef5c4a373b0f7d682b18b3ebd8` |
+| `maindec-08-dhrkb/maindec-08-dhrkb-g-pb.od` | 45480 | `64df16ed3e34b9c272ca80b97c8668ba4ecb21f781f55a5146d19da66a115a80` |
+| `maindec-08-dhrkc/maindec-08-dhrkc-h-d.pdf` | 2096285 | `d94b733028936cafa1ba6c1590e7de418a2f5cf3094e6184f324a0aee0679f3f` |
+| `maindec-08-dhrkc/maindec-08-dhrkc-h-pb` | 5626 | `c535dcf4654d897f60bb70699c02714e6cb9770b3cbd3a1c139548dd26119150` |
+| `maindec-08-dhrkc/maindec-08-dhrkc-h-pb.lbl` | 68 | `e078844cbac2c5a9c6ac8db2e73e7c4f2fe2b3da467943b3f8bfe8ca2ad6430d` |
+| `maindec-08-dhrkc/maindec-08-dhrkc-h-pb.od` | 28130 | `f9aa1121ca336970d9aaf6162ad334101afe507114955b6cda92109ffecf7961` |
+| `maindec-08-dhrkd/maindec-08-dhrkd-d-d.pdf` | 1155944 | `27607ed36bf2fbeb89e8788ca74e69b0e45e89103975556a5b7532c71e627536` |
+| `maindec-08-dhrkd/maindec-08-dhrkd-d-pb` | 3719 | `b2b5a5a4adc41e3ba4a7a4c766026cd3c713eb1050116398bd65ed6996f872e7` |
+| `maindec-08-dhrkd/maindec-08-dhrkd-d-pb.od` | 18595 | `14233ccbc73d3434adfa1ada66948ef85bd3368fd384711ed2f1626b781e3b4b` |

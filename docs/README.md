@@ -77,6 +77,6 @@ The design follows the PDP-8/E. A statement about DEC behavior cites the DEC doc
 | PDP-8/E Maintenance Manual, volume 3 | Volume 3: External Bus Options (July 1973, DEC-8E-HMM3A-C-D) | external-bus I/O |
 | PDP-8/E Small Computer Handbook, 1973 | PDP-8/e, 8/m, 8/f Small Computer Handbook (1973) | instruction behavior and programming conventions |
 | KL10 Technical Reference, EK-OKL10-TM | KL10 Technical Reference | precedent for a control store loaded into RAM at startup |
-| MAINDEC-8E-D1HA, -D2AB, and the other diagnostics | DEC MAINDEC-8E diagnostic programs | behavior the diagnostics check; their provenance is in [`sim/test_programs`](../sim/test_programs/README.md) |
+| MAINDEC-8E-D1HA, -D2AB, and the other diagnostics | DEC MAINDEC diagnostic programs | behavior the diagnostics check; their provenance is in [`sim/test_programs`](../sim/test_programs/README.md) |
 
 KK8-E names the PDP-8/E's processor board set and M8330 its timing generator module; volume 1 describes both, and citations name the board where it helps.

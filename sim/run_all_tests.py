@@ -6,7 +6,7 @@
     python sim/run_all_tests.py --build         # first pack the control store (pipeline dry run)
     PDP8_LONG_TESTS=1 python sim/run_all_tests.py   # also D2AB timing (use PyPy)
     PDP8_FULL_PASSES=short python sim/run_all_tests.py   # also MAINDEC full passes, about 15 min
-                                                         # (all: 2 to 3 hours; PyPy)
+                                                         # (long: about 4.5 hours; all: about a day; PyPy)
 
 The tool tests, the documentation link check, and the simulator suites run in turn. Exit status 0
 when every suite passes.
