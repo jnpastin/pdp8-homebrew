@@ -14,10 +14,10 @@ from pdp8_cpu.errors import ImageError, SimError
 from pdp8_cpu.design import DESIGN
 from pdp8_cpu.images import ControlStore
 from pdp8_io import (BINARY_COUNT_PATTERN, KL8E, DmaArbiter, DmaTestMaster, Keyboard, LoopbackJumper,
-                     PC8E, PaperTapeReader, PunchedTapeLoop)
+                     PC8E, PC8EPunchLoop, PaperTapeReader, PunchedTapeLoop)
 from pdp8_memory import Memory
 
-__all__ = ["KL8E", "PC8E", "BINARY_COUNT_PATTERN", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "PunchedTapeLoop", "Machine", "SimError", "TraceRecord", "load_store"]
+__all__ = ["KL8E", "PC8E", "PC8EPunchLoop", "BINARY_COUNT_PATTERN", "DmaArbiter", "DmaTestMaster", "Keyboard", "LoopbackJumper", "PaperTapeReader", "PunchedTapeLoop", "Machine", "SimError", "TraceRecord", "load_store"]
 
 _STORE_CACHE: dict = {}
 

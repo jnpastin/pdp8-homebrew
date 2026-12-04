@@ -1,23 +1,28 @@
-"""DEC MAINDEC-8E diagnostics: how each is operated, and how its result is judged.
+"""DEC MAINDEC diagnostics: how each is operated, and how its result is judged.
 
 Every entry follows the program's write-up (sim/test_programs/<directory>/…-d.pdf, sections 4 to
-8). A run loads the tape through the console, operates the switches as the write-up directs,
-and runs, normally in lock-step with the reference model. The result is judged as the operator
-would: any halt is an error halt (the write-ups list them), and any Teletype output other than
-the program's documented markers and start-up characters is an error printout. A marker ends a
-pass in every program except D1FB, whose "5" marks elapsed run time (its write-up §7).
+8; for MAINDEC-08-DHPCA, the write-up at the head of its listing, …-b.lst). A run loads the tape
+through the console, operates the switches as the write-up directs, and runs, normally in
+lock-step with the reference model. The result is judged as the operator would: any halt is an
+error halt (the write-ups list them), and any Teletype output other than the program's documented
+markers and start-up characters is an error printout. A marker ends a pass in every program
+except D1FB, whose "5" marks elapsed run time (its write-up §7). A program that runs until stopped
+passes after a set time with no error, and what a program punches on the PC8E is checked where
+its write-up says what the tape holds.
 """
 
 from __future__ import annotations
 
+import itertools
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 
-from .lockstep import Lockstep, disassemble
-from .machine import (BINARY_COUNT_PATTERN, KL8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader,
-                      PunchedTapeLoop, load_store)
+from .lockstep import Lockstep, disassemble, reference_from
+from .machine import (BINARY_COUNT_PATTERN, KL8E, PC8E, Keyboard, LoopbackJumper, Machine, PaperTapeReader,
+                      PC8EPunchLoop, PunchedTapeLoop, load_store)
 from .papertape import load_tape, read_tape
 
 PROGRAMS = Path(__file__).resolve().parents[3] / "test_programs"
@@ -58,6 +63,64 @@ D2AB_PRG4_R43 = (d2ab_line(D2AB_ALL_CHARACTERS),) * 2
 D2AB_PRG4_R44 = ("WORST CASE PATTERN TEST",) + (d2ab_line(D2AB_ASR33_WORST_CASE),) * 12
 
 
+# MAINDEC-08-DHPCA's test tapes (§8.2), not in the archive, as its own programs punch them
+# (observed on the reference model). PRG3 punches 100 blank characters, "UP" in holes
+# (DHPCA_UP_MARKER, the "UP" marker of §4.5 and §4.7), 100 more, and then the special binary count
+# pattern, MAINDEC-00-D2G4, in blocks of 512: each character n from 001 to 377 and then 000,
+# followed by its complement. A block ends RUBOUT, 0, 0, RUBOUT, "the end of a pattern" (§8.2), so
+# one block spliced into a loop matches at the splice point. PRG5 punches the same leader and
+# marker before its random characters. A reader loaded "with blank leader under read station,
+# with UP marker to the left" (§4.5) starts after the marker; inferred: from the marker, PRG4 and
+# PRG6 report an error at their first character. PRG12 punches the 1's and 0's tape, 377 and 000
+# alternately with no leader; §4.1 and §4.9 name an all-0's and a 1's and 0's tape, MAINDEC-00-D2G1
+# and D2G2, without saying which is which.
+DHPCA_UP_MARKER = bytes((0o037, 0o040, 0o040, 0o037, 0o000, 0o077, 0o011, 0o011, 0o006))
+DHPCA_LEADER = bytes(100) + DHPCA_UP_MARKER + bytes(100)
+DHPCA_PATTERN = bytes(c for n in (*range(1, 256), 0) for c in (n, 255 - n))
+DHPCA_D2G4 = bytes(100) + DHPCA_PATTERN * 2          # PRG3's tape, from the leader after the marker
+DHPCA_ALL_ZEROS = bytes(256)
+DHPCA_ONES_AND_ZEROS = bytes((0o377, 0o000)) * 128
+
+
+def after_up_marker(tape: bytes) -> bytes:
+    """A punched DHPCA tape as the reader is loaded with it: from the leader after the marker."""
+    return tape[tape.index(DHPCA_UP_MARKER) + len(DHPCA_UP_MARKER):]
+
+
+def punched_as(expected: bytes, then_any: bool = False) -> Callable:
+    """A punched-tape check: what is punched is the start of `expected`, or, with `then_any`,
+    starts with `expected` and may go on with anything."""
+    def check(punched: bytes, completed: bool):
+        for i, (got, wanted) in enumerate(zip(punched, expected)):
+            if got != wanted:
+                return f"character {i} punched {got:03o}, expected {wanted:03o}"
+        if len(punched) > len(expected) and not then_any:
+            return f"{len(punched)} characters punched, more than the {len(expected)} expected"
+        return None
+    return check
+
+
+def dhpca_prg1_tape(punched: bytes, completed: bool):
+    """§4.2: "EXCEPT FOR TWO 500 CHARACTER BLOCKS CONTAINING PUNCHES IN ALTERNATE CHANNELS, THE
+    REMAINDER OF THE TAPE SHOULD BE BLANK"; RTN6 punches 125 and RTN7 252, 500 times each (§9.2).
+    Judged at the end halt."""
+    if not completed:
+        return None
+    blocks = [(c, len(list(run))) for c, run in itertools.groupby(punched) if c]
+    if blocks != [(0o125, 500), (0o252, 500)]:
+        return f"punched blocks {[(f'{c:03o}', n) for c, n in blocks]}, expected 500 of 125 then 500 of 252"
+    return None
+
+
+def dhpca_prg11_tape(punched: bytes, completed: bool):
+    """§4.10: PRG11 punches "the code set in switches 4 to 11"; the run sets 252 after starting it
+    with SR = 0011, so it punches 011 and then 252."""
+    codes = [c for c, _ in itertools.groupby(punched)]
+    if codes != [0o011, 0o252][:len(codes)] or (completed and len(codes) != 2):
+        return f"punched {[f'{c:03o}' for c in codes]} in turn, expected 011 then 252"
+    return None
+
+
 @dataclass(frozen=True)
 class Diagnostic:
     directory: str
@@ -91,6 +154,14 @@ class Diagnostic:
     jump_to_self_errors: bool = False  # a JMP to its own address that keeps looping is an error (§6)
     printout_halts: bool = False       # every error printout is followed by a halt (§6), so the
                                        # halt alone is the error; other text is not judged
+    pc8e_tape: bytes | Callable | None = None  # a timed PC8E, with this reader tape (b"" for none)
+                                       # or a function giving it, made when the run starts
+    pc8e_loop: bool = False            # the PC8E's reader tape is spliced into a loop
+    pc8e_punch_loop: bool = False      # the PC8E's punched tape fed into its reader (PC8EPunchLoop)
+    sr_at: tuple = ()                  # (simulated seconds from the start, SR): SR set then, in order
+    pass_seconds: float | None = None  # a program that runs until stopped passes after this much
+                                       # simulated time with no error
+    punched_check: Callable | None = None  # (PC8E punched tape, completed) -> what is wrong, or None
 
 
 DIAGNOSTICS = {
@@ -282,6 +353,83 @@ DIAGNOSTICS = {
 }
 
 
+def dhpca(program: int, what: str, **fields) -> Diagnostic:
+    """A MAINDEC-08-DHPCA program (§4): loaded at 0200 and started with SR = its number, with a
+    timed PC8E and the console's KL8E. Errors print a line starting "*" (§6.1), after a CR LF."""
+    fields.setdefault("switches", program)
+    fields.setdefault("pc8e_tape", b"")
+    return Diagnostic("maindec-08-dhpca", f"High Speed Reader Punch Test, PRG{program:o} ({what})",
+                      ignored=NEWLINE, **fields)
+
+
+DIAGNOSTICS.update({
+    # §4.1: PRG0, the reader logic, with the all-0's tape in a loop; it halts at 0242 for its
+    # options (SR = 0000, none) and ends at the program end halt at 0305 (§5.1.1). The PC after
+    # each halt is given: §5.1.1's 0242 is the PC after the HLT at 0241, and its 0305 the HLT's own
+    # address (PC 0306), as are 4230, 4255, and 4332 (read from the listing). 182 million
+    # instructions and 346 s simulated, where §8.1 gives "1 MINUTE 50 SECONDS"; observed, RTN3's own
+    # delays take about 182 s and RTN11's 106 s.
+    "dhpca-prg0": dhpca(0, "reader logic", pc8e_tape=DHPCA_ALL_ZEROS, pc8e_loop=True,
+                        continue_halts=frozenset({0o0242}), continue_switches=0o0000,
+                        pass_halts=frozenset({0o0306})),
+    # §4.2: PRG1, the punch logic, as PRG0; the tape is checked as its note directs. 157 million
+    # instructions, 298 s simulated (§8.1: 45 seconds).
+    "dhpca-prg1": dhpca(1, "punch logic", continue_halts=frozenset({0o0242}), continue_switches=0o0000,
+                        pass_halts=frozenset({0o0306}), punched_check=dhpca_prg1_tape),
+    # §4.3: PRG2 reads the special binary count pattern loop until stopped: SR6 = 0 with random
+    # stalls, SR6 = 1 at full speed. The fast run reads the loop about once a second.
+    "dhpca-prg2": dhpca(2, "reader, random stalls", pc8e_tape=DHPCA_PATTERN, pc8e_loop=True, pass_seconds=10),
+    "dhpca-prg2-fast": dhpca(2, "reader, full speed", switches=0o0042, pc8e_tape=DHPCA_PATTERN,
+                             pc8e_loop=True, pass_seconds=2),
+    # §4.4: PRG3 punches the pattern until stopped; it is checked against DHPCA_D2G4's source. The
+    # fast run passes once the leader, marker, and first block are punched (721 characters).
+    "dhpca-prg3": dhpca(3, "punch, random stalls", pass_seconds=40,
+                        punched_check=punched_as(DHPCA_LEADER + DHPCA_PATTERN * 8)),
+    "dhpca-prg3-fast": dhpca(3, "punch, full speed", switches=0o0043, pass_seconds=16,
+                             punched_check=punched_as(DHPCA_LEADER + DHPCA_PATTERN * 8)),
+    # §4.5: PRG4 reads and checks PRG3's tape until the reader runs out (3.7 s at 300 characters a
+    # second); "DISREGARD ERRORS THAT OCCUR WHEN THE END OF SPECIAL BINARY COUNT PATTERN IS
+    # REACHED": here the tape ends after a whole block, and the reader waits.
+    "dhpca-prg4": dhpca(4, "punch verify, pattern", pc8e_tape=DHPCA_D2G4, pass_seconds=5),
+    # §4.6: PRG5 punches random characters until stopped, after the leader and marker.
+    "dhpca-prg5": dhpca(5, "punch, random characters", switches=0o0045, pass_seconds=16,
+                        punched_check=punched_as(DHPCA_LEADER, then_any=True)),
+    # §4.7: PRG6 reads and checks the tape PRG5 punches (here in its first 10 s on the reference
+    # model, about 390 characters after the marker) until the reader runs out.
+    "dhpca-prg6": dhpca(6, "punch verify, random characters",
+                        pc8e_tape=lambda: after_up_marker(punched_by("dhpca-prg5", 10)), pass_seconds=3),
+    # §4.8: PRG7 punches the pattern and reads it back through the punch-to-reader loop, after
+    # "about 20 inches (maximum) of blank leader" (200 characters at ten an inch), until an error.
+    "dhpca-prg7": dhpca(7, "punch and read, random stalls", pc8e_tape=bytes(200), pc8e_punch_loop=True,
+                        pass_seconds=30),
+    "dhpca-prg7-fast": dhpca(7, "punch and read, full speed", switches=0o0047, pc8e_tape=bytes(200),
+                             pc8e_punch_loop=True, pass_seconds=30),
+    # §4.9: PRG10 reads the 1's and 0's tape loop until stopped, for adjusting the read amplifiers.
+    "dhpca-prg10": dhpca(0o10, "reader amplifiers", pc8e_tape=DHPCA_ONES_AND_ZEROS, pc8e_loop=True,
+                         pass_seconds=5),
+    # §4.10: PRG11 punches the code in SR4-11 until stopped, "THE SWITCHES MAY BE CHANGED AT ANY TIME".
+    "dhpca-prg11": dhpca(0o11, "punch, switch code", sr_at=((1, 0o0252),), pass_seconds=2,
+                         punched_check=dhpca_prg11_tape),
+    # §4.11: PRG12 punches the 1's and 0's tape until stopped, at full speed (SR6 = 1).
+    "dhpca-prg12": dhpca(0o12, "punch, 1's and 0's", switches=0o0052, pass_seconds=10,
+                         punched_check=punched_as(DHPCA_ONES_AND_ZEROS * 16)),
+    # §4.12: PRG13 times the reader, 30-second timing (SR1 = 0): after 30 s, SR0 on and off; it
+    # types the speed and halts at 4230. The PC04 reads 300 characters a second (sim/io README §8).
+    "dhpca-prg13": dhpca(0o13, "reader timing", pc8e_tape=DHPCA_ALL_ZEROS, pc8e_loop=True,
+                         sr_at=((30, 0o4013), (30.2, 0o0013)), pass_halts=frozenset({0o4231}),
+                         info_lines=(r" RDR SPEED \d{4} CPS",), expected=("RDR SPEED 0300 CPS",)),
+    # §4.13: PRG14 times the punch over 60 s, as PRG13; it halts at 4255. 50 characters a second.
+    "dhpca-prg14": dhpca(0o14, "punch timing", sr_at=((60, 0o4014), (60.2, 0o0014)),
+                         pass_halts=frozenset({0o4256}), info_lines=(r" PCH SPEED \d{4} CPS",),
+                         expected=("PCH SPEED 0050 CPS",)),
+    # §4.14: PRG15 halts at 4332 for the characters to read (SR0-4) and the stall in ms (SR5-11),
+    # here 10 characters and 5 ms, and then reads until stopped.
+    "dhpca-prg15": dhpca(0o15, "reader adjustment", pc8e_tape=DHPCA_ALL_ZEROS, pc8e_loop=True,
+                         continue_halts=frozenset({0o4333}), continue_switches=(10 << 7) | 5,
+                         pass_seconds=2),
+})
+
+
 def d2ab_routine(program: str, routine: int, **changes) -> Diagnostic:
     """One routine of a D2AB program (§4.2-§4.5 SR options): at the 0236 halt, SR1 = 1 selects the
     routine in SR6-11 and SR0 = 1 halts at its end (0324, §5.1). Selected, the routine repeats and
@@ -321,16 +469,18 @@ class Outcome:
     completed: bool = False            # stopped at a documented end-of-program halt
     error_text: list = field(default_factory=list)
     missing: str | None = None         # the first expected text not printed
+    tape_error: str | None = None      # what is wrong with the PC8E's punched tape
 
     @property
     def passed(self) -> bool:
-        return self.halt is None and not self.error_text and self.missing is None
+        return self.halt is None and not self.error_text and self.missing is None and self.tape_error is None
 
     def summary(self) -> str:
         status = "PASS" if self.passed else "FAIL"
         detail = (f"halt {self.halt}" if self.halt else
                   f"error printout {text(self.error_text)!r}" if self.error_text else
-                  f"not printed {self.missing!r}" if self.missing is not None else "")
+                  f"not printed {self.missing!r}" if self.missing is not None else
+                  f"punched tape: {self.tape_error}" if self.tape_error else "")
         return (f"{self.name}: {status} after {self.steps} instructions, {self.markers} pass markers"
                 + (f"; {detail}" if detail else "") + f"; printed {text(self.printed)[:120]!r}")
 
@@ -367,6 +517,11 @@ def prepare(name: str, seed: int = 1) -> tuple[Machine, KL8E]:
         devices.append(Keyboard(kl, d.keys))
     if d.punch_loop is not None:
         devices.append(PunchedTapeLoop(kl, d.punch_loop))
+    if d.pc8e_tape is not None:
+        pc8e = PC8E(d.pc8e_tape() if callable(d.pc8e_tape) else d.pc8e_tape, loop=d.pc8e_loop, timed=True)
+        devices.append(pc8e)
+        if d.pc8e_punch_loop:
+            devices.append(PC8EPunchLoop(pc8e))
     m = Machine(load_store(), devices=devices)
     m.core_residue(seed)
     load_tape(m, read_tape(next((PROGRAMS / d.directory).glob("*-pb"))))
@@ -386,6 +541,9 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
     d = DIAGNOSTICS[name]
     m, kl = prepare(name, seed)
     reader = next((x for x in m.devices if isinstance(x, PaperTapeReader)), None)
+    pc8e = next((x for x in m.devices if isinstance(x, PC8E)), None)
+    start_ns = m.cpu.elapsed_ns
+    sr_at = list(d.sr_at)
     running = stopping = False                 # running_switches set; SR0 set for stop_reads
     expected = InOrder(d.expected)
     switching = InOrder(tuple(prompt for prompt, _ in d.sr_steps))
@@ -429,6 +587,8 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
                 m.panel.sr, stopping = m.panel.sr | 0o4000, True
         for i in switching.feed(kl.printed):
             m.panel.sr = d.sr_steps[i][1]
+        while sr_at and m.cpu.elapsed_ns - start_ns >= sr_at[0][0] * 1_000_000_000:
+            m.panel.sr = sr_at.pop(0)[1]
         expected.feed(kl.printed)
         if d.expected_ends and expected.done():
             outcome.completed = True
@@ -454,6 +614,9 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
         if d.pass_punched is not None and len(kl.printed) >= d.pass_punched:
             outcome.completed = True
             break
+        if d.pass_seconds is not None and m.cpu.elapsed_ns - start_ns >= d.pass_seconds * 1_000_000_000:
+            outcome.completed = True
+            break
         if outcome.error_text or (stop_after_markers and outcome.markers >= stop_after_markers):
             break
         if progress and outcome.steps % 100_000 == 0:
@@ -463,7 +626,21 @@ def run(name: str, max_steps: int, seed: int = 1, lockstep: bool = True, stop_af
     expected.feed(kl.printed)
     outcome.missing = expected.missing()
     outcome.printed = list(kl.printed)
+    if pc8e is not None and d.punched_check is not None:
+        outcome.tape_error = d.punched_check(bytes(pc8e.punched), outcome.completed)
     return outcome
+
+
+def punched_by(name: str, seconds: float, seed: int = 1) -> bytes:
+    """What a program punches on the PC8E in its first `seconds` of simulated time, run on the
+    reference model alone: a tape for another program to read, as an operator would make it."""
+    m, _ = prepare(name, seed)
+    ref = reference_from(m)
+    pc8e = next(x for x in ref.devices if type(x).__name__ == "PC8E")
+    while ref.elapsed_ns - m.cpu.elapsed_ns < seconds * 1_000_000_000:
+        if ref.step().halted:
+            raise RuntimeError(f"{name} halted at {ref.pc:04o} while punching a tape")
+    return bytes(pc8e.punched)
 
 
 class InOrder:

@@ -88,6 +88,10 @@ def _reference_device(device, by_identity):
         if id(device.kl8e) not in by_identity:        # wired to the reference KL8E
             raise Divergence(f"a {type(device).__name__} must follow its KL8E in the device list")
         return copy.deepcopy(device, {id(device.kl8e): by_identity[id(device.kl8e)]})
+    if type(device).__name__ == "PC8EPunchLoop":           # test equipment, wired to the reference PC8E
+        if id(device.pc8e) not in by_identity:
+            raise Divergence("a PC8EPunchLoop must follow its PC8E in the device list")
+        return copy.deepcopy(device, {id(device.pc8e): by_identity[id(device.pc8e)]})
     raise Divergence(f"no reference model for controller {type(device).__name__}")
 
 

@@ -211,3 +211,48 @@ class PC8E:
             self._transfer = ("read" if asserted.io_read_req else "write", tp + 1)
         elif done is not None or tp == 4:
             self._transfer = None
+
+
+class PC8EPunchLoop:
+    """The PC8E's punched tape fed into its own reader: test equipment, not a device model.
+
+    MAINDEC-08-DHPCA PRG7 punches the special binary count pattern and reads it back with the tape
+    running from the punch into the reader: "punch about 20 inches (maximum) of blank leader, and
+    load reader with the blank leader. The punch to reader slack should not be excessive" (§4.8).
+    The PC8E's reader tape is that leader (`PC8E(bytes(leader))`, not looped); at each instruction
+    boundary every character punched since the last is added to its end, so the reader reads what
+    has been punched, in order, and cannot read a character not yet punched. It must follow its
+    PC8E in the device list. It has no IOTs and no interrupt.
+    """
+
+    def __init__(self, pc8e):
+        if pc8e.loop:
+            raise ValueError("the punch-to-reader loop needs a reader tape that does not loop")
+        self.pc8e = pc8e
+        self.fed = 0                      # punched characters added to the reader's tape
+
+    def state(self) -> dict:
+        return {"fed": self.fed}
+
+    def at_boundary(self, now_ns: int = 0):
+        punched = self.pc8e.punched
+        if len(punched) > self.fed:
+            self.pc8e.tape += bytes(punched[self.fed:])
+            self.fed = len(punched)
+
+    # -- the rest of the controller interface (no IOTs, no interrupt) ---------------------------
+
+    def initialize(self):
+        pass
+
+    def present(self, bus):
+        return Response()
+
+    def commit(self, bus, tp, db_write, initialize: bool):
+        pass
+
+    def interrupt_request(self) -> bool:
+        return False
+
+    def selects(self, device: int) -> bool:
+        return False

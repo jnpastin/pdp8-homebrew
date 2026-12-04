@@ -6,7 +6,7 @@ Simulates the CPU from its packed control-store images, one timing state (TS) at
 
 The simulator reads the images; it never regenerates control words from the symbolic artifacts. Every behavior it models cites the document that defines it. Where the documents are silent or inconsistent, it raises `SpecGap` instead of choosing a behavior.
 
-Status: the CPU runs every MAINDEC diagnostic in [test_programs](../test_programs/README.md) except DHPCA in lock-step with the [reference model](../reference/README.md), with DMA major states and the KL8E attached. The PC8E is modelled and runs in lock-step; DHPCA, its DEC test, is not yet run. The RK8E is not yet modelled.
+Status: the CPU runs every MAINDEC diagnostic in [test_programs](../test_programs/README.md) in lock-step with the [reference model](../reference/README.md), with DMA major states and the KL8E and PC8E attached. The RK8E is not yet modelled.
 
 ## 2. Inputs
 
