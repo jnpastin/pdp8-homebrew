@@ -40,6 +40,7 @@ tools/
 │   ├── common/
 │   └── ...
 ├── timing-budget/       worst-case timing of every timing state
+├── os8-pack/            cleaning an OS/8 RK05 pack for the repository
 └── doc-checks/          the link check and the JSON artifact comparison
 ```
 
