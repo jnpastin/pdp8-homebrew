@@ -28,6 +28,7 @@ from typing import Iterable, Iterator, Sequence
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+from artifact_files import remove_previous_outputs, serialize_json, write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 
 # ---------------------------------------------------------------------------
@@ -2221,12 +2222,6 @@ def build_json_result(result: ExtractionResult) -> dict[str, object]:
     }
 
 
-def serialize_json(data: dict[str, object]) -> str:
-    """Serialize JSON in construction order, with a trailing newline."""
-
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
 # ---------------------------------------------------------------------------
 # Text report
 # ---------------------------------------------------------------------------
@@ -2337,33 +2332,6 @@ def build_extraction_report(result: ExtractionResult) -> str:
 # ---------------------------------------------------------------------------
 # Command line
 # ---------------------------------------------------------------------------
-
-
-def write_text(path: Path, text: str) -> None:
-    """Write UTF-8 text with LF line endings, creating parent directories."""
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
-def remove_previous_outputs(
-    outputs: Sequence[Path],
-    inputs: Sequence[Path],
-) -> None:
-    """Delete earlier output files, so no output outlives the run.
-
-    Raises ``ValueError``, deleting nothing, if an output path is also an
-    input or is a directory.
-    """
-
-    for path in outputs:
-        if path in inputs:
-            raise ValueError(f"Output path is also an input: {path}")
-        if path.is_dir():
-            raise ValueError(f"Output path is a directory: {path}")
-
-    for path in outputs:
-        path.unlink(missing_ok=True)
 
 
 def print_summary(result: ExtractionResult, paths: ToolPaths) -> None:

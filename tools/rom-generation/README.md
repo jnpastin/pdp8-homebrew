@@ -337,7 +337,7 @@ Every ROM-generation tool writes its JSON and text outputs the same way:
 - non-ASCII characters such as `μ` and `→` written directly, not as `\u` escapes
 - JSON object keys in the order the tool constructs them, not sorted, so related properties such as `name` stay first and promoted maintained files keep a readable order
 
-In Python this means:
+`common/artifact_files.py` implements these rules (`serialize_json`, `write_text`). In Python they are:
 
 ```python
 path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -350,7 +350,7 @@ Because keys are not sorted, a tool must build its output objects in a fixed ord
 
 Every run starts by deleting the output files it is about to produce, before reading any input. Any output present after a run was therefore written by that run. A failed run never leaves an older candidate or report behind to be mistaken for the current one.
 
-A tool deletes only its own output files, never directories. Before deleting anything, it refuses to run, exiting with status `1`, if an output path is also one of its inputs or is a directory. This stops a mistyped option from deleting a maintained or source file.
+A tool deletes only its own output files, never directories. Before deleting anything, it refuses to run, exiting with status `1`, if an output path is also one of its inputs or is a directory. This stops a mistyped option from deleting a maintained or source file. `common/artifact_files.py` implements this (`remove_previous_outputs`).
 
 ## 16. Change Process
 

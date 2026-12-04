@@ -23,11 +23,14 @@ import json
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+import artifact_files  # noqa: E402  (common/artifact_files.py)
+from artifact_files import remove_previous_outputs, resolve_from_repo, serialize_json, write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 
 # ---------------------------------------------------------------------------
@@ -104,6 +107,9 @@ class GenerationFailure(Exception):
     """An input could not be read; generation cannot proceed."""
 
 
+read_json = partial(artifact_files.read_json, failure=GenerationFailure)
+
+
 def make_diagnostic(
     severity: str,
     code: str,
@@ -174,59 +180,6 @@ def is_positive_integer(value: Any) -> bool:
     """Return whether ``value`` is an integer (not a bool) of at least 1."""
 
     return isinstance(value, int) and not isinstance(value, bool) and value >= 1
-
-
-# ---------------------------------------------------------------------------
-# Reading inputs
-# ---------------------------------------------------------------------------
-
-
-def resolve_from_repo(root: Path, path: Path) -> Path:
-    """Resolve a relative path from the repository root."""
-
-    return path.resolve() if path.is_absolute() else (root / path).resolve()
-
-
-def read_json(
-    path: Path,
-    label: str,
-    optional: bool = False,
-) -> dict[str, Any] | None:
-    """Read a JSON object from ``path``; ``label`` names it in messages.
-
-    An optional file that is missing or blank yields None.  Every other
-    problem raises ``GenerationFailure``.
-    """
-
-    if optional and not path.exists():
-        return None
-
-    try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError as error:
-        raise GenerationFailure(f"{label} does not exist: {path}") from error
-    except UnicodeDecodeError as error:
-        raise GenerationFailure(f"{label} is not valid UTF-8: {path}") from error
-    except OSError as error:
-        raise GenerationFailure(
-            f"Unable to read {label.lower()} {path}: {error}"
-        ) from error
-
-    if optional and not text.strip():
-        return None
-
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as error:
-        raise GenerationFailure(
-            f"{label} is not valid JSON: {path}: "
-            f"line {error.lineno}, column {error.colno}: {error.msg}"
-        ) from error
-
-    if not isinstance(data, dict):
-        raise GenerationFailure(f"{label} must contain a top-level JSON object.")
-
-    return data
 
 
 # ---------------------------------------------------------------------------
@@ -831,39 +784,6 @@ def build_candidate(
 # ---------------------------------------------------------------------------
 
 
-def serialize_json(data: dict[str, Any]) -> str:
-    """Serialize JSON preserving key order, with a trailing newline."""
-
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
-def write_text(path: Path, text: str) -> None:
-    """Write UTF-8 text with LF line endings, creating parent directories."""
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
-def remove_previous_outputs(
-    outputs: Sequence[Path],
-    inputs: Sequence[Path],
-) -> None:
-    """Delete earlier output files, so no output outlives the run.
-
-    Raises ``ValueError``, deleting nothing, if an output path is also an
-    input or is a directory.
-    """
-
-    for path in outputs:
-        if path in inputs:
-            raise ValueError(f"Output path is also an input: {path}")
-        if path.is_dir():
-            raise ValueError(f"Output path is a directory: {path}")
-
-    for path in outputs:
-        path.unlink(missing_ok=True)
-
-
 def write_json(data: dict[str, Any], path: Path) -> None:
     """Write deterministic JSON."""
 
@@ -999,8 +919,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
     candidate_written = False
 
     try:
-        extracted = read_json(input_path, "Input file")
-        maintained = read_json(maintained_path, "Maintained schema", optional=True)
+        extracted = read_json(input_path)
+        maintained = read_json(maintained_path, optional=True)
         signals = extracted.get("signals")
         field_count = len(signals) if isinstance(signals, list) else 0
         candidate, diagnostics = build_candidate(extracted, maintained)

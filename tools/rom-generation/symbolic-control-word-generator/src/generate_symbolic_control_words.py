@@ -30,10 +30,13 @@ import re
 import sys
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+import artifact_files  # noqa: E402  (common/artifact_files.py)
+from artifact_files import remove_previous_outputs, resolve_from_repo, serialize_json, write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 from artifact_changes import (  # noqa: E402  (common/artifact_changes.py)
     ADDED, MATERIAL, MOVED, REMOVED, RENAMED, compare_entries, strip_locations)
@@ -199,6 +202,9 @@ class GenerationFailure(Exception):
     """An input could not be read; generation cannot proceed."""
 
 
+read_json = partial(artifact_files.read_json, failure=GenerationFailure)
+
+
 def make_error(
     code: str,
     message: str,
@@ -285,57 +291,6 @@ def conjuncts(expression: Expression | None) -> list[Expression]:
     if expression[0] == "and":
         return conjuncts(expression[1]) + conjuncts(expression[2])
     return [expression]
-
-
-# ---------------------------------------------------------------------------
-# Reading inputs
-# ---------------------------------------------------------------------------
-
-
-def resolve_from_repo(root: Path, path: Path) -> Path:
-    """Resolve a relative path from the repository root."""
-
-    return path.resolve() if path.is_absolute() else (root / path).resolve()
-
-
-def read_json(path: Path, optional: bool = False) -> dict[str, Any] | None:
-    """Read a JSON object from ``path``.
-
-    An optional file that is missing or blank yields None. Every other
-    problem raises ``GenerationFailure``.
-    """
-
-    if optional and not path.exists():
-        return None
-
-    try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError as error:
-        raise GenerationFailure(
-            f"Required input does not exist: {path}"
-        ) from error
-    except UnicodeDecodeError as error:
-        raise GenerationFailure(f"Input is not valid UTF-8: {path}") from error
-    except OSError as error:
-        raise GenerationFailure(
-            f"Unable to read input {path}: {error}"
-        ) from error
-
-    if optional and not text.strip():
-        return None
-
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as error:
-        raise GenerationFailure(
-            f"Input is not valid JSON: {path}: line {error.lineno}, "
-            f"column {error.colno}: {error.msg}"
-        ) from error
-
-    if not isinstance(data, dict):
-        raise GenerationFailure(f"Input root must be a JSON object: {path}")
-
-    return data
 
 
 # ---------------------------------------------------------------------------
@@ -1210,39 +1165,6 @@ def build_candidate(
 # ---------------------------------------------------------------------------
 # Output
 # ---------------------------------------------------------------------------
-
-
-def serialize_json(data: dict[str, Any]) -> str:
-    """Serialize JSON preserving key order, with a trailing newline."""
-
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
-def write_text(path: Path, text: str) -> None:
-    """Write UTF-8 text with LF line endings, creating parent directories."""
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
-def remove_previous_outputs(
-    outputs: Sequence[Path],
-    inputs: Sequence[Path],
-) -> None:
-    """Delete earlier output files, so no output outlives the run.
-
-    Raises ``ValueError``, deleting nothing, if an output path is also an
-    input or is a directory.
-    """
-
-    for path in outputs:
-        if path in inputs:
-            raise ValueError(f"Output path is also an input: {path}")
-        if path.is_dir():
-            raise ValueError(f"Output path is a directory: {path}")
-
-    for path in outputs:
-        path.unlink(missing_ok=True)
 
 
 def format_heading(diagnostic: Diagnostic) -> str:

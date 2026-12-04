@@ -25,11 +25,14 @@ import json
 import re
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+import artifact_files  # noqa: E402  (common/artifact_files.py)
+from artifact_files import remove_previous_outputs, resolve_from_repo, serialize_json, write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 
 # ---------------------------------------------------------------------------
@@ -121,6 +124,9 @@ class Section:
 
 class ExtractionFailure(Exception):
     """The source document could not be read."""
+
+
+read_source = partial(artifact_files.read_text, what="source", failure=ExtractionFailure)
 
 
 def diagnostic_sort_key(diagnostic: Diagnostic) -> tuple:
@@ -380,12 +386,6 @@ def build_json_result(
     }
 
 
-def serialize_json(data: dict[str, Any]) -> str:
-    """Serialize JSON preserving key order, with a trailing newline."""
-
-    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
 def format_location(diagnostic: Diagnostic) -> str:
     if diagnostic.line is None:
         return diagnostic.source_path
@@ -461,58 +461,6 @@ def parse_arguments(
         help="Extraction report output path.",
     )
     return parser.parse_args(arguments)
-
-
-def resolve_from_repo(root: Path, path: Path) -> Path:
-    """Resolve a relative path from the repository root."""
-
-    return path.resolve() if path.is_absolute() else (root / path).resolve()
-
-
-def read_source(path: Path) -> str:
-    """Read the source document, raising ``ExtractionFailure`` on failure."""
-
-    try:
-        return path.read_text(encoding="utf-8")
-    except FileNotFoundError as error:
-        raise ExtractionFailure(
-            f"Required source does not exist: {path}"
-        ) from error
-    except UnicodeDecodeError as error:
-        raise ExtractionFailure(
-            f"Source is not valid UTF-8: {path}"
-        ) from error
-    except OSError as error:
-        raise ExtractionFailure(
-            f"Unable to read source {path}: {error}"
-        ) from error
-
-
-def write_text(path: Path, text: str) -> None:
-    """Write UTF-8 text with LF line endings, creating parent directories."""
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
-def remove_previous_outputs(
-    outputs: Sequence[Path],
-    inputs: Sequence[Path],
-) -> None:
-    """Delete earlier output files, so no output outlives the run.
-
-    Raises ``ValueError``, deleting nothing, if an output path is also an
-    input or is a directory.
-    """
-
-    for path in outputs:
-        if path in inputs:
-            raise ValueError(f"Output path is also an input: {path}")
-        if path.is_dir():
-            raise ValueError(f"Output path is a directory: {path}")
-
-    for path in outputs:
-        path.unlink(missing_ok=True)
 
 
 def main(arguments: Sequence[str] | None = None) -> int:

@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+from artifact_files import write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 
 TIMING_ARCHITECTURE = Path("docs/09-timing/02-timing-architecture.md")
@@ -266,11 +267,6 @@ def report(entries, diagnostics) -> str:
             lines.append(f"{d.severity} {d.code}" + (f" [{d.entry}]" if d.entry else "") + f": {d.message}")
         lines.append("")
     return "\n".join(lines)
-
-
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespace:

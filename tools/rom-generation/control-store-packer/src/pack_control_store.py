@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+from artifact_files import write_text  # noqa: E402
 from design import DESIGN  # noqa: E402  (control-design selection: common/design.py)
 
 from predicates import (  # noqa: E402  (shared ROM-generation module)
@@ -1435,11 +1436,6 @@ def build_report(packing: Packing | None, diagnostics: Sequence[Diagnostic]) -> 
                          + f": {d.message}")
         lines.append("")
     return "\n".join(lines)
-
-
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def write_images(packing: Packing, directory: Path) -> None:
