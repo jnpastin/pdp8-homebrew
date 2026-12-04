@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_io.bus import BusView
-from pdp8_io.pc8e import PC8E, PUNCH, READER
+from pdp8_io.pc8e import PC8E, PUNCH, READER, PC8EPunchLoop
 
 MS = 1_000_000
 
@@ -358,6 +358,30 @@ class TimedPunch(unittest.TestCase):
             now = pc.punch_due
             pc.at_boundary(now)
         self.assertEqual((len(pc.punched), now), (50, 50 * 20 * MS - 10 * MS))
+
+
+class PunchLoop(unittest.TestCase):
+    """PC8EPunchLoop: the punched tape fed into the reader after its leader (test equipment)."""
+
+    def test_the_reader_reads_the_leader_then_what_is_punched(self):
+        pc = PC8E(bytes(1))
+        loop = PC8EPunchLoop(pc)
+        read_one(pc)
+        self.assertEqual((pc.reader_buffer, pc.reader_flag), (0, 1))
+        iot(pc, READER, 4)                                       # RFC: past the leader, waits
+        boundaries(pc, 10)
+        self.assertEqual(pc.reader_flag, 0)
+        iot(pc, PUNCH, 6, ac=0o123)                              # PLS 123
+        for _ in range(pc.punch_delay + 1):
+            pc.at_boundary()
+            loop.at_boundary()
+        self.assertEqual((pc.tape, loop.state()), (bytes([0, 0o123]), {"fed": 1}))
+        boundaries(pc, pc.reader_delay)
+        self.assertEqual((pc.reader_buffer, pc.reader_flag), (0o123, 1))
+
+    def test_a_looped_tape_is_refused(self):
+        with self.assertRaises(ValueError):
+            PC8EPunchLoop(PC8E(bytes(1), loop=True))
 
 
 if __name__ == "__main__":

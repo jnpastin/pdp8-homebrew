@@ -66,11 +66,13 @@ Reading one character at a time, each from a stop, takes 45 ms a character, abou
 
 PPC and PLS always load the punch buffer at TP3, and begin a punch operation if none is in progress; an operation outputs the buffer as it is when output begins (§16.3). When timed, output begins at the operation's PUNCH SYNC (inferred: the manual does not say when the punch takes the HOLE lines), taken at the first instruction boundary at or after it; otherwise as the operation completes, `punch_delay` boundaries after it began.
 
+`pdp8_io.PC8EPunchLoop(pc8e)` is test equipment, not a device model: the PC8E's punched tape fed back into its own reader, as MAINDEC-08-DHPCA PRG7 runs (§4.8: "punch about 20 inches (maximum) of blank leader, and load reader with the blank leader"). The PC8E's reader tape is the leader, not looped; at each instruction boundary every newly punched character is added to its end, so the reader reads what has been punched, in order, and waits for a character not yet punched. It follows its PC8E in the device list.
+
 ## 9. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
 
-`tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, a punch character replaced before and after output begins, the end of the tape, the interrupt contribution, initialization, selection, and the timed reader and punch. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
+`tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, a punch character replaced before and after output begins, the end of the tape, the interrupt contribution, initialization, selection, the timed reader and punch, and the punch-to-reader loop. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
 
 `tests/test_keyboard.py` drives a KL8E and its keyboard with no CPU: no key before its prompt, a key's arrival and its clearing of reader run, the next key waiting for the keyboard flag and for the line, each step waiting for its own prompt, and a prompt printed in pieces.
 

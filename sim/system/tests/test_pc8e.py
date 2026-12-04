@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pdp8_system.lockstep import Lockstep
-from pdp8_system.machine import PC8E, Machine, load_store
+from pdp8_system.machine import PC8E, Machine, PC8EPunchLoop, load_store
 
 HLT = 0o7402
 TAPE = b"\101\302\003\377"
@@ -72,6 +72,28 @@ class Replacement(unittest.TestCase):
         for pc8e, steps in ((PC8E(), 2000), (PC8E(timed=True), 200_000)):
             m = run(program, {}, pc8e, steps)
             self.assertEqual((pc8e.punched, m.state["PC"]), ([0o000, 0o252], 0o214))
+
+
+class PunchToReader(unittest.TestCase):
+    def test_punched_characters_are_read_back(self):
+        # PC8EPunchLoop through the CPU: TAD (char); PLS; PSF; JMP .-1; RFC; RSF; JMP .-1; CLA;
+        # RRB; DCA I 10; ISZ count; JMP 200 (through the leader, the first read is 000). Reads
+        # trail the punch by one character: 000, then 101, 302.
+        program = [0o1411, 0o6026, 0o6021, 0o5202, 0o6014, 0o6011, 0o5205, 0o7200, 0o6012, 0o3410,
+                   0o2252, 0o5200, HLT]
+        data = {0o10: [0o277], 0o11: [0o377], 0o252: [-3 & 0o7777], 0o400: [0o101, 0o302, 0o003]}
+        for timed, steps in ((False, 2000), (True, 400_000)):
+            pc8e = PC8E(bytes(1), timed=timed)
+            m = Machine(load_store(), devices=[pc8e, PC8EPunchLoop(pc8e)])
+            m.deposit_block(0o200, program)
+            for address, words in data.items():
+                m.deposit_block(address, words)
+            m.load_address(0o200)
+            m.start()
+            Lockstep(m).run(steps)
+            self.assertEqual(pc8e.punched, [0o101, 0o302, 0o003])
+            self.assertEqual([m.memory.read(0, 0o300 + k) for k in range(3)], [0o000, 0o101, 0o302])
+            self.assertEqual(m.state["PC"], 0o215)
 
 
 class Interrupts(unittest.TestCase):

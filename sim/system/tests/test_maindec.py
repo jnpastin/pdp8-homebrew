@@ -159,6 +159,33 @@ class PrinterPatterns(unittest.TestCase):
         self.assertEqual(len(maindec.d2ab_line(maindec.D2AB_ALL_CHARACTERS)), 74)
 
 
+class HighSpeedReaderPunch(unittest.TestCase):
+    """MAINDEC-08-DHPCA: its test tapes as its programs punch them, the punched-tape checks, and a
+    bounded lock-step run of PRG2 reading the pattern loop at full speed (about 100 characters)."""
+
+    def test_pattern_blocks(self):
+        # §8.2: a block ends RUBOUT, 0, 0, RUBOUT; each character is followed by its complement.
+        p = maindec.DHPCA_PATTERN
+        self.assertEqual((len(p), p[:4], p[-4:]), (512, bytes((1, 0o376, 2, 0o375)), bytes((0o377, 0, 0, 0o377))))
+        self.assertTrue(all(a ^ b == 0o377 for a, b in zip(p[::2], p[1::2])))
+        self.assertEqual(maindec.after_up_marker(maindec.DHPCA_LEADER + p), bytes(100) + p)
+
+    def test_punched_tape_checks(self):
+        check = maindec.punched_as(maindec.DHPCA_LEADER)
+        self.assertIsNone(check(bytes(100), False))
+        self.assertEqual(check(bytes(3) + bytes([5]), False), "character 3 punched 005, expected 000")
+        blocks = bytes(10) + bytes([0o125]) * 500 + bytes(5) + bytes([0o252]) * 500
+        self.assertIsNone(maindec.dhpca_prg1_tape(blocks, True))
+        self.assertIsNotNone(maindec.dhpca_prg1_tape(blocks + bytes([0o377]), True))
+        self.assertIsNone(maindec.dhpca_prg11_tape(bytes([0o011, 0o011]), False))
+        self.assertIsNotNone(maindec.dhpca_prg11_tape(bytes([0o011, 0o011]), True))
+        self.assertIsNone(maindec.dhpca_prg11_tape(bytes([0o011, 0o252]), True))
+
+    def test_prg2_at_full_speed(self):
+        outcome = maindec.run("dhpca-prg2-fast", 150_000)
+        self.assertTrue(outcome.passed and outcome.steps == 150_000, outcome.summary())
+
+
 class PassCriteria(unittest.TestCase):
     """maindec.classify: the end-of-pass text observed from each program, and error text."""
 

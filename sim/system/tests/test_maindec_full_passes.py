@@ -1,9 +1,10 @@
-"""DEC MAINDEC-8E diagnostics run in lock-step to a complete pass, in parallel.
+"""DEC MAINDEC diagnostics run in lock-step to a complete pass, in parallel.
 
 The regression suite (test_maindec.py) bounds each program at 25,000 instructions. These runs go
 on to each program's first pass marker, end typeout, or end-of-program halt, so every test the
 program makes is made once, on the simulated control design, and checked against the reference
-model on every instruction. Each program runs in its own process, one per core.
+model on every instruction. Each program runs in its own process, one per core, longest first
+(by its instruction limit), so the longest starts at once and bounds the run.
 
 Opt-in, by PDP8_FULL_PASSES (PyPy recommended). Each program prints one line as it finishes: its
 identifier, title, and PASS or FAIL. Between those, a status every minute names the programs
@@ -15,7 +16,11 @@ one process, and about 12,000 per process with every core busy:
 - `short`: D0CC to D0JC (0.7 to 4.6 million instructions each), D1EC (10.3 million), and D2AB
   PRG2 routine 5, the reader timing test (5.4 million), and D2AB PRG6 routine 1, the echo test
   typed from a script (4.6 million), and D2AB PRG4 routine 4, a line of ABC checked against
-  the write-up (5.1 million). About 15 minutes, bounded by D1EC.
+  the write-up (5.1 million). MAINDEC-08-DHPCA with the PC8E, each program that runs until
+  stopped for a set simulated time with no error: PRG2 reading the pattern loop at full speed
+  (1.0 million) and with stalls (5.2 million), PRG3 punching the leader and first pattern block
+  at full speed, checked (8.4 million), PRG4 reading PRG3's tape (2.6 million), PRG10 (2.6
+  million), PRG11 (1.1 million), and PRG15 (1.1 million). About 15 minutes, bounded by D1EC.
 - `long`: also D1HA (92.5 million), D1FB to its first time tick (109.3 million), D1BC (125
   million), D1AA (127 million), D2AB PRG0 (about 32 million), whose timing routines then run on
   the microcoded CPU rather than only on the reference model (test_d2ab_timing.py), and D2AB PRG1
@@ -24,15 +29,16 @@ one process, and about 12,000 per process with every core busy:
   random stalls (42.3 million) and at full speed (30.7 million), judged by its error count
   halt, D2AB PRG6 (11.0 million) and PRG11 (14.3 million) typed from a script and judged by
   their printout, D2AB PRG4 routines 43 (11.1 million) and 44 (69.4 million), and D2AB PRG5
-  (168.6 million) and PRG7 routine 0 (47.8 million) with the punch-to-reader loop. About 4
-  hours, bounded by D2AB PRG5.
+  (168.6 million) and PRG7 routine 0 (47.8 million) with the punch-to-reader loop. DHPCA PRG0
+  (182 million) and PRG1 (157 million, its tape checked) to their end halts, PRG3 with stalls
+  (21.0 million), PRG5 (8.4 million), PRG6 reading PRG5's tape (1.6 million), PRG7 through the
+  punch-to-reader loop with stalls (17.9 million) and at full speed (24.9 million), PRG12 (5.3
+  million), and the timing programs PRG13 (15.8 million) and PRG14 (31.6 million), which must
+  type 300 and 50 characters a second. About 4.5 hours, bounded by DHPCA PRG0.
 - `all`: also D2AB PRG3 with the Teletype reader (487.6 million), all of D2AB PRG4 (411.2
   million), and all of D2AB PRG7 (1,225.6 million). About a day, bounded by PRG7.
 
 Any other non-empty value fails the suite (FullPassesMode), rather than skipping every run.
-
-Not run: DHPCA, the PC8-E reader/punch test, not yet run against the PC8E model
-(sim/test_programs/README.md).
 """
 
 import contextlib
@@ -138,6 +144,14 @@ SHORT = (
     ("d2ab-prg2-r5", 7_100_000, "end halt"),  # 5,429,450 instructions: the reader timing test
     ("d2ab-prg6-r1", 6_000_000, "end halt"),  # 4,627,274 instructions: the keyboard echo test
     ("d2ab-prg4-r4", 6_700_000, "end halt"),  # 5,096,638 instructions: CHARACTER TESTS, ABC
+    # MAINDEC-08-DHPCA: "end halt" is also a program that runs until stopped, at its set time.
+    ("dhpca-prg2-fast", 1_400_000, "end halt"),  # 1,045,552 instructions: 2 s, the pattern loop
+    ("dhpca-prg2", 6_800_000, "end halt"),  # 5,245,839 instructions: 10 s with random stalls
+    ("dhpca-prg3-fast", 11_000_000, "end halt"),  # 8,416,782 instructions: 16 s, leader and a block
+    ("dhpca-prg4", 3_400_000, "end halt"),  # 2,621,122 instructions: PRG3's tape read through
+    ("dhpca-prg10", 3_400_000, "end halt"),  # 2,614,351 instructions: 5 s of the 1's and 0's loop
+    ("dhpca-prg11", 1_400_000, "end halt"),  # 1,052,493 instructions: 011, then 252 at 1 s
+    ("dhpca-prg15", 1_400_000, "end halt"),  # 1,052,114 instructions: 2 s, 10 characters a group
 )
 LONG = (
     ("d1ha", 120_000_000, "marker"),        # first bell after 92,510,728 instructions
@@ -156,6 +170,16 @@ LONG = (
     ("d2ab-prg4-r44", 90_000_000, "end halt"),  # 69,361,891 instructions: the worst-case pattern
     ("d2ab-prg5", 220_000_000, "end halt"),  # 168,618,961 instructions: two blocks punched and read
     ("d2ab-prg7-r0", 62_000_000, "end halt"),  # 47,760,029 instructions, with the punch-to-reader loop
+    ("dhpca-prg0", 237_000_000, "end halt"),  # 182,082,419 instructions, 346 s simulated
+    ("dhpca-prg1", 204_000_000, "end halt"),  # 156,657,577 instructions, 298 s simulated
+    ("dhpca-prg3", 27_400_000, "end halt"),  # 21,016,340 instructions: 40 s with random stalls
+    ("dhpca-prg5", 11_000_000, "end halt"),  # 8,416,781 instructions: 16 s
+    ("dhpca-prg6", 2_100_000, "end halt"),  # 1,575,830 instructions: PRG5's tape read through
+    ("dhpca-prg7", 23_300_000, "end halt"),  # 17,867,883 instructions: 30 s with random stalls
+    ("dhpca-prg7-fast", 32_400_000, "end halt"),  # 24,859,179 instructions: 30 s at full speed
+    ("dhpca-prg12", 6_900_000, "end halt"),  # 5,261,011 instructions: 10 s
+    ("dhpca-prg13", 20_600_000, "end halt"),  # 15,793,444 instructions: 30 s, then the speed
+    ("dhpca-prg14", 41_100_000, "end halt"),  # 31,586,003 instructions: 60 s, then the speed
 )
 ALL = (
     ("d2ab-prg3", 640_000_000, "end halt"),  # 487,614,565 instructions, with the Teletype reader
@@ -194,14 +218,17 @@ def passed(end, outcome) -> bool:
 
 
 def identifier(name: str) -> str:
-    """DEC's program code without its revision letter: d0eb -> D0E."""
+    """DEC's program code without its revision letter (d0eb -> D0E), and a DHPCA program's
+    number (dhpca-prg7-fast -> DHPCA PRG7)."""
+    if name.startswith("dhpca"):
+        return "DHPCA " + name.split("-")[1].upper()
     return name[:3].upper()
 
 
 @unittest.skipUnless(selected(), "set PDP8_FULL_PASSES=short, long, or all to run (PyPy recommended)")
 class FullPasses(unittest.TestCase):
     def test_programs(self):
-        jobs = selected()
+        jobs = sorted(selected(), key=lambda job: -job[1])     # longest first
         results, start, out = {}, time.time(), Status()
         out.line("")
         with stay_awake(out), ProcessPoolExecutor(max_workers=min(len(jobs), os.cpu_count() or 1)) as pool:
