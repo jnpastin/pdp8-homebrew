@@ -68,11 +68,23 @@ PPC and PLS always load the punch buffer at TP3, and begin a punch operation if 
 
 `pdp8_io.PC8EPunchLoop(pc8e)` is test equipment, not a device model: the PC8E's punched tape fed back into its own reader, as MAINDEC-08-DHPCA PRG7 runs (§4.8: "punch about 20 inches (maximum) of blank leader, and load reader with the blank leader"). The PC8E's reader tape is the leader, not looped; at each instruction boundary every newly punched character is added to its end, so the reader reads what has been punched, in order, and waits for a character not yet punched. It follows its PC8E in the device list.
 
-## 9. Testing
+## 9. RK8E
+
+`pdp8_io.RK8E(drives, dma_priority, access_delay, seek_delay)` implements [RK8E-Compatible Storage Controller](../../docs/07-io/10-controllers/03-rk8e-storage.md): device 74 (DSKP, DCLR, DLAG, DLCA, DRST, DLDC, DMAN), the request and commit point of each IOT, and DMA through the controller interface of section 4. `drives` lists up to four `pdp8_io.RK05(image, write_protect)` drives, drive 0 first. A drive with no image is not ready. `write_protect` is the drive's WT PROT state: Set Write Protect also sets it, and DCLC and /INITIALIZE keep it (RK8E §8.5).
+
+An image is an RK05 pack in SIMH's format: one little-endian 16-bit word per 12-bit word, in cylinder, surface, sector order, 256 words a sector, 3,325,952 bytes in all. `read_rk05_image(path)` reads one, padding a short file with zeros as SIMH does; `write_rk05_image(image, path)` writes one; `blank_rk05_image()` gives an empty pack. A sector written by DMA goes into the image word by word.
+
+How long a drive takes is outside the controller contract (RK8E §2). This model is untimed. A transfer offers its first word `access_delay` instruction boundaries after DLAG (default 3), and a seek or recalibration reaches its cylinder `seek_delay` boundaries after it starts (default 3). DMA words are offered as fast as the arbiter takes them, so Data Request Late, CRC Error, Cylinder Address Error, and Timeout Error never occur. A seek-only operation is acknowledged at its DLAG, and a recalibration at the boundary that ends its DCLR (RK8E §15.1).
+
+`state()` holds the registers, the active operation, and each drive's heads, write protection, and count of sectors written. The packs are not in it: lock-step compares the counts, and tests compare the packs.
+
+## 10. Testing
 
 `tests/test_kl8e.py` drives the controller on its own at the external-IOT interface, with no CPU, checking each rule of the KL8E document: every IOT's requests and commits, the busy and discard rules, the interrupt contribution, initialization, and selection. The controller is also tested through the CPU, in lock-step with the reference model's KL8E: `sim/system/tests/test_kl8e.py`, and MAINDEC-8E-D0BB in `sim/system/tests/test_maindec.py`.
 
 `tests/test_pc8e.py` drives the PC8E on its own the same way: every IOT's requests and commits, RRB RFC's old character in TS4, a punch character replaced before and after output begins, the end of the tape, the interrupt contribution, initialization, selection, the timed reader and punch, and the punch-to-reader loop. It is also tested through the CPU, in lock-step with the reference model's PC8E: `sim/system/tests/test_pc8e.py`.
+
+`tests/test_rk8e.py` drives the RK8E on its own the same way: every IOT's requests and commits, the status bits that follow the drive, the interrupt contribution, a read through the DMA interface, the busy refusals, DCLC, initialization, and the image format. It is also tested through the CPU, in lock-step with the reference model's RK8E: `sim/system/tests/test_rk8e.py`.
 
 `tests/test_keyboard.py` drives a KL8E and its keyboard with no CPU: no key before its prompt, a key's arrival and its clearing of reader run, the next key waiting for the keyboard flag and for the line, each step waiting for its own prompt, and a prompt printed in pieces.
 

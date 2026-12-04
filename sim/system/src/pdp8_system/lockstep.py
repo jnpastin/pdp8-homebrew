@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pdp8_cpu import encodings as E
 from pdp8_reference import KL8E as ReferenceKL8E
 from pdp8_reference import PC8E as ReferencePC8E
+from pdp8_reference import RK8E as ReferenceRK8E
 from pdp8_reference import Reference, ReferenceError, disassemble
 
 from .machine import Machine
@@ -81,6 +82,8 @@ def _reference_device(device, by_identity):
         return ReferenceKL8E.from_state(device.state())
     if type(device).__name__ == "PC8E":
         return ReferencePC8E.from_state(device.state(), device.punched)
+    if type(device).__name__ == "RK8E":              # its own copy of every pack
+        return ReferenceRK8E.from_drives(device.state(), device.drives)
     if type(device).__name__ == "DmaTestMaster":       # test equipment: the same model in both
         return copy.deepcopy(device)
     if type(device).__name__ in ("Keyboard", "LoopbackJumper", "PaperTapeReader",  # test equipment,

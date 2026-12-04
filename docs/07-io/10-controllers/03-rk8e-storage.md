@@ -600,6 +600,7 @@ At TP3:
 - RK8E controller logic is cleared
 - Command Register is cleared
 - Status Register is cleared
+- Current Address Register is cleared; the Disk Address Register is not (MAINDEC-08-DHRKA-E, TST83 and TST21)
 - controller DMA request is deasserted
 - controller DMA ownership is released at the next permitted ownership boundary
 - pending controller completion is canceled, including one that would commit at this TP
