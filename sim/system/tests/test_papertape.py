@@ -21,7 +21,9 @@ PROGRAMS = Path(__file__).resolve().parents[2] / "test_programs"
 
 def tapes():
     for d in sorted(p for p in PROGRAMS.iterdir() if p.is_dir()):
-        yield d.name, next(d.glob("*-pb"))
+        tape = next(d.glob("*-pb"), None)              # the OS/8 pack's directory holds no tape
+        if tape is not None:
+            yield d.name, tape
 
 
 class TapeFormat(unittest.TestCase):

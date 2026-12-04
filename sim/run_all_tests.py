@@ -56,7 +56,7 @@ def main(argv=None) -> int:
     if not args.no_tools:
         print("Tools")
         tools = [*sorted((REPO / "tools" / "rom-generation").iterdir()),
-                 REPO / "tools" / "doc-checks", REPO / "tools" / "timing-budget"]
+                 REPO / "tools" / "doc-checks", REPO / "tools" / "timing-budget", REPO / "tools" / "os8-pack"]
         for tool in tools:
             if (tool / "tests").is_dir():
                 ok &= run(tool.name, [python, "-m", "unittest", "discover", "-s", str(tool / "tests"),

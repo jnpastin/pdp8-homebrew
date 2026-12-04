@@ -15,7 +15,7 @@ Simulates the machine from its generated control-store images, to validate the d
 | [`io`](./io/README.md) | I/O controller models (KL8E, PC8E, RK8E) and the DMA arbiter |
 | [`reference`](./reference/README.md) | an instruction-level reference model written from `docs/02-isa`, independent of the control store |
 | [`system`](./system/README.md) | the assembled machine: console helpers, paper-tape loading, lock-step comparison, MAINDEC runs |
-| [`test_programs`](./test_programs/README.md) | DEC MAINDEC diagnostics, with their provenance |
+| [`test_programs`](./test_programs/README.md) | DEC MAINDEC diagnostics and an OS/8 pack, with their provenance |
 
 The CPU and the reference model are compared in lock-step at every instruction boundary, interrupt entry, and DMA cycle: registers, fields, and memory writes must agree. The KL8E, PC8E, and RK8E controllers are modelled.
 

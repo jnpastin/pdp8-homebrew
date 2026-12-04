@@ -3,3 +3,4 @@ sim/test_programs/**/*.lst -text
 sim/test_programs/**/*.pal -text
 sim/test_programs/**/*.od -text
 sim/test_programs/**/*.lbl -text
+sim/test_programs/**/*.rk05 binary

@@ -4,11 +4,11 @@
 
 DEC MAINDEC diagnostic programs used to validate the simulator, with their provenance. Each program is loaded into the simulator through console DEPOSIT, so the console microcode runs too.
 
-The files are data: paper-tape images in DEC BIN format (`-pb`), octal dumps of those tapes (`.od`), label text or photographs (`.lbl`, `.lbl.jpg`), program write-ups (`-d.pdf`), and assembly listings and sources (`.lst`, `.pal`). Nothing here is executed on the host.
+The files are data: paper-tape images in DEC BIN format (`-pb`), octal dumps of those tapes (`.od`), label text or photographs (`.lbl`, `.lbl.jpg`), program write-ups (`-d.pdf`), assembly listings and sources (`.lst`, `.pal`), and an OS/8 system pack (`os8/os8.rk05`, in SIMH's RK05 format). Nothing here is executed on the host.
 
 ## 2. Source
 
-All files come from the deramp.com DEC archive: DHPCA and the RK8E diagnostics (DHRKA to DHRKD) from its MAINDEC 08 collection, the others from its MAINDEC-8E collection:
+The OS/8 pack's source is section 5. All other files come from the deramp.com DEC archive: DHPCA and the RK8E diagnostics (DHRKA to DHRKD) from its MAINDEC 08 collection, the others from its MAINDEC-8E collection:
 
 ```text
 https://deramp.com/downloads/mfe_archive/011-Digital%20Equipment%20Corporation/01%20DEC%20PDP-8%20Family%20Software/03%20MAINDEC%20Maintenance%20progams/MAINDEC%208E/
@@ -128,3 +128,10 @@ SHA-256 of every file, as retrieved.
 | `maindec-08-dhrkd/maindec-08-dhrkd-d-d.pdf` | 1155944 | `27607ed36bf2fbeb89e8788ca74e69b0e45e89103975556a5b7532c71e627536` |
 | `maindec-08-dhrkd/maindec-08-dhrkd-d-pb` | 3719 | `b2b5a5a4adc41e3ba4a7a4c766026cd3c713eb1050116398bd65ed6996f872e7` |
 | `maindec-08-dhrkd/maindec-08-dhrkd-d-pb.od` | 18595 | `14233ccbc73d3434adfa1ada66948ef85bd3368fd384711ed2f1626b781e3b4b` |
+| `os8/os8.rk05` | 2568192 | `af2a89620f6971b9acba768a4060c7b3a63ae667d63e5580aef89bb27a1de4f4` |
+
+## 5. OS/8 Pack
+
+`os8/os8.rk05` is an OS/8 V3D Combined Kit system pack (Keyboard Monitor V3T, CCL V3A) as the PiDP-8/I software builds it, copied from a PiDP-8/I on 2026-12-04. Its first device, RKA0 (SYS:), holds the system and its programs; its second, RKB0, holds BASIC games, Adventure, and other files. `sim/system/tests/test_os8.py` boots it in lock-step.
+
+Before it was added, it was cleaned with [`tools/os8-pack`](../../tools/os8-pack/README.md): the free space and directory slack of both devices were zeroed, and in `SYS:DCP24.SV` the user and host name the build recorded (block 1135, memory captured when the program was saved) were replaced with `user@host`. OS/8 boots the cleaned pack and lists both devices exactly as the copy.
