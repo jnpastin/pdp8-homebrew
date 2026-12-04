@@ -240,11 +240,11 @@ class PassCriteria(unittest.TestCase):
         d, out = maindec.DIAGNOSTICS["d1fb"], maindec.Outcome("d1fb")
         nl = [maindec.CR, maindec.LF]
         for line in ("8 STACKS IN THIS SYSTEM", "STACKS SEL'D ARE 7 6 5 4 3 2 1 0 ", "PROG WILL RELOCATE"):
-            maindec._judge_line(d, self.chars(line) + nl, out)
+            maindec.judge_line(d, self.chars(line) + nl, out)
         self.assertEqual((out.markers, out.error_text), (0, []))
-        maindec._judge_line(d, nl + self.chars("5"), out)
+        maindec.judge_line(d, nl + self.chars("5"), out)
         self.assertEqual((out.markers, out.error_text), (1, []))
-        maindec._judge_line(d, self.chars("RELOCATION ERROR AT LOCATION 12345") + nl, out)
+        maindec.judge_line(d, self.chars("RELOCATION ERROR AT LOCATION 12345") + nl, out)
         self.assertTrue(out.error_text)
 
     def test_unfinished_lines_judged_early(self):
