@@ -12,6 +12,8 @@ It does not check the ISA documentation against DEC. That is the role of the occ
 
 `step()` executes one instruction, or one interrupt entry, and returns a `StepResult`: the instruction's address and field, the instruction word, the memory words written, whether it halted, and whether an interrupt is recognized at its completion.
 
+`elapsed_ns` advances by the duration of each major state the step runs, from Timing Architecture §5.1, mode 0 (`timing`): 1.2 µs for FETCH and a DEFER without auto-indexing, 1.4 µs for every other state. The major states an instruction runs are the model's own, and lock-step keeps its table, so comparing elapsed time checks the simulator's timing ROM image.
+
 | Behavior | Source |
 |---|---|
 | Memory-reference instructions, effective address, autoindex | Encoding Model §4, Addressing Model §7–§13, EA Generation §6–§8 |

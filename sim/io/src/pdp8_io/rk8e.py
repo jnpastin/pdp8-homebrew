@@ -23,6 +23,7 @@ the instruction-level reference model sees each delay end at the same instructio
 from __future__ import annotations
 
 import sys
+import zlib
 from array import array
 from pathlib import Path
 
@@ -109,6 +110,7 @@ class RK8E:
         self.dma_priority = dma_priority
         self.access_delay = access_delay
         self.seek_delay = seek_delay
+        self.written_digest = (0, 0)
         self.initialize()
 
     # -- state ---------------------------------------------------------------------------------
@@ -139,7 +141,7 @@ class RK8E:
     def state(self) -> dict:
         return {k: getattr(self, k) for k in (
             "command", "current_address", "disk_address", "status", "operation_state", "ack_pending",
-            "drive_state", "seek_done_ready", "access_delay", "seek_delay", "dma_priority")}
+            "drive_state", "seek_done_ready", "written_digest", "access_delay", "seek_delay", "dma_priority")}
 
     def selected_drive(self) -> RK05:
         return self.drives[(self.command >> 1) & 0o3]
@@ -212,7 +214,7 @@ class RK8E:
         if kind == "write":
             base = block * SECTOR_WORDS
             for i in range(words, SECTOR_WORDS):
-                d.image[base + i] = 0
+                self._write_word(drive, base + i, 0)
             d.sectors_written += 1
         self.operation = None
         self.status |= CONTROL_DONE
@@ -265,8 +267,16 @@ class RK8E:
     def dma_transferred(self, value):
         op = self.operation
         if op[0] == "write":
-            self.drives[op[1]].image[op[2] * SECTOR_WORDS + op[4]] = value & 0o7777
+            self._write_word(op[1], op[2] * SECTOR_WORDS + op[4], value & 0o7777)
         op[6] = True
+
+    def _write_word(self, drive: int, address: int, value: int):
+        """Write a word to a pack. `written_digest` (count, CRC-32 of drive, address, and value)
+        lets lock-step compare everything written without comparing the packs."""
+        self.drives[drive].image[address] = value
+        count, crc = self.written_digest
+        data = ((drive << 24) | address).to_bytes(4, "little") + value.to_bytes(2, "little")
+        self.written_digest = (count + 1, zlib.crc32(data, crc))
 
     def dma_advance(self):
         op = self.operation

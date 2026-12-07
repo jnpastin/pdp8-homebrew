@@ -30,11 +30,11 @@ Validates the images, the packing description, and the field encodings, then dep
 
 ## 4. Lock-Step Comparison
 
-`pdp8_system.lockstep.Lockstep` runs a machine beside the [reference model](../reference/README.md). After every instruction, and after every interrupt entry, both must agree on AC, L, MQ, PC, IF, DF, IE, the memory words written, whether the processor halted, and whether an interrupt was recognized at that boundary. The first difference raises `Divergence`, naming the step, the instruction (field, address, word, and mnemonic), and, for each differing register, the major state and TP at which the simulator committed it.
+`pdp8_system.lockstep.Lockstep` runs a machine beside the [reference model](../reference/README.md). After every instruction, and after every interrupt entry, both must agree on AC, L, MQ, PC, IF, DF, IE, the memory words written, whether the processor halted, whether an interrupt was recognized at that boundary, the simulated time elapsed, and each controller's state. The reference model times each major state from [Timing Architecture §5.1](../../docs/09-timing/02-timing-architecture.md#51-structure) itself, so the elapsed-time comparison checks the simulator's timing ROM image against the document. A controller's state includes a running count and CRC-32 of what it has printed, punched, or written to a pack, so its output is compared at every step without comparing whole lists. The first difference raises `Divergence`, naming the step, the instruction (field, address, word, and mnemonic), and, for each differing register, the major state and TP at which the simulator committed it.
 
 A boundary in the simulator is the TP4 that completes an instruction, or the TP4 of an INTERRUPT or DMA major state. `int_req` supplies the interrupt request for each step, held constant within it. The reference model serves DMA one word per step between instructions; with a `DmaArbiter` attached (`Machine(devices=[master], dma=DmaArbiter([master]))`), both models must also agree on each DMA cycle's memory write, the test master's state, and the arbiter's selection and burst count. Single Step and Single Instruction are outside the comparison.
 
-`reference_from(machine)` builds a reference model from the machine's current state, so a comparison can start at any instruction boundary.
+`reference_from(machine)` builds a reference model from the machine's current state, so a comparison can start at any instruction boundary; `reference_from(machine, timing)` gives the reference model another timing table, for a run that deliberately uses one.
 
 ## 5. Paper Tapes and Controllers
 

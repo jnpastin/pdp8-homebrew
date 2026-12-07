@@ -45,6 +45,8 @@ teleprinter output is.
 
 from __future__ import annotations
 
+import zlib
+
 from .bus import BusView, Response
 
 READER, PUNCH = 0o01, 0o02
@@ -68,6 +70,7 @@ class PC8E:
         self.motor_strobe = None          # timed: when the reader last loaded a character
         self.motor_from_stop = True       # ... and whether that was from a stop
         self.punched: list[int] = []
+        self.punched_digest = (0, 0)
         self.initialize()
 
     # -- state ---------------------------------------------------------------------------------
@@ -96,7 +99,7 @@ class PC8E:
             "reader_countdown", "reader_due", "reader_due_from_stop", "punch_countdown", "punch_due",
             "punch_output",
             "position", "motor_strobe", "motor_from_stop", "tape", "loop", "timed", "reader_delay",
-            "punch_delay")}
+            "punch_delay", "punched_digest")}
 
     def interrupt_request(self) -> bool:
         """PC8E §7: INTERRUPT_ENABLE AND (READER_FLAG OR PUNCH_FLAG)."""
@@ -142,8 +145,15 @@ class PC8E:
                 done = now_ns >= self.punch_due
             if done:
                 self.punch_flag = 1
-                self.punched.append(self.punch_output)
+                self._punch(self.punch_output)
                 self.punch_countdown = self.punch_due = self.punch_output = None
+
+    def _punch(self, character: int):
+        """A character is punched. `punched_digest` (count, CRC-32) lets lock-step compare the
+        whole tape at every step."""
+        self.punched.append(character)
+        count, crc = self.punched_digest
+        self.punched_digest = (count + 1, zlib.crc32(bytes((character,)), crc))
 
     # -- interface -------------------------------------------------------------------------------
 

@@ -13,6 +13,8 @@ keeps the same major-state clock).
 
 from __future__ import annotations
 
+import zlib
+
 READER, PUNCH = 0o01, 0o02
 
 STEP_NS = 1_666_667
@@ -34,6 +36,7 @@ class PC8E:
         self.motor_strobe = None
         self.motor_from_stop = True
         self.punched: list[int] = []
+        self.punched_digest = (0, 0)
         self.initialize()
 
     @classmethod
@@ -99,8 +102,15 @@ class PC8E:
                 done = now_ns >= self.punch_due
             if done:
                 self.punch_flag = 1
-                self.punched.append(self.punch_output)
+                self._punch(self.punch_output)
                 self.punch_countdown = self.punch_due = self.punch_output = None
+
+    def _punch(self, character: int):
+        """A character is punched. `punched_digest` (count, CRC-32) lets lock-step compare the
+        whole tape at every step."""
+        self.punched.append(character)
+        count, crc = self.punched_digest
+        self.punched_digest = (count + 1, zlib.crc32(bytes((character,)), crc))
 
     def selects(self, device: int) -> bool:
         return device in (READER, PUNCH)

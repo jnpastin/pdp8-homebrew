@@ -26,6 +26,8 @@ instruction boundary when it starts to send a character, which clears it.
 
 from __future__ import annotations
 
+import zlib
+
 from .bus import BusView, Response
 
 KEYBOARD, TELEPRINTER = 0o03, 0o04
@@ -42,6 +44,7 @@ class KL8E:
         self.flag_bits = flag_bits
         self.line_free_at = 0             # simulated time the line finishes the last frame
         self.printed: list[int] = []
+        self.printed_digest = (0, 0)
         self.initialize()
 
     # -- state ---------------------------------------------------------------------------------
@@ -65,7 +68,14 @@ class KL8E:
         return {k: getattr(self, k) for k in ("keyboard_buffer", "keyboard_flag", "transmit_buffer",
                                               "teleprinter_flag", "interrupt_enable", "reader_run", "output_countdown",
                                               "output_delay", "baud", "flag_bits", "output_due",
-                                              "line_free_at")}
+                                              "line_free_at", "printed_digest")}
+
+    def _print(self, character: int):
+        """A character finishes printing. `printed_digest` (count, CRC-32) lets lock-step compare
+        everything printed without keeping the reference model's own copy."""
+        self.printed.append(character)
+        count, crc = self.printed_digest
+        self.printed_digest = (count + 1, zlib.crc32(bytes((character,)), crc))
 
     def interrupt_request(self) -> bool:
         """KL8E §7: INTERRUPT_ENABLE AND (KEYBOARD_FLAG OR TELEPRINTER_FLAG)."""
@@ -103,7 +113,7 @@ class KL8E:
         if done:
             self.output_countdown = self.output_due = None
             self.teleprinter_flag = 1
-            self.printed.append(self.transmit_buffer)
+            self._print(self.transmit_buffer)
 
     # -- interface -------------------------------------------------------------------------------
 

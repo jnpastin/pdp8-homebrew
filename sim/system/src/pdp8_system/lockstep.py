@@ -45,8 +45,12 @@ class Boundary:
     interrupt_next: bool = False
 
 
-def reference_from(machine: Machine) -> Reference:
-    """A reference model holding the machine's current programmer-visible state and memory."""
+def reference_from(machine: Machine, timing: dict | None = None) -> Reference:
+    """A reference model holding the machine's current programmer-visible state and memory.
+
+    The reference model times each major state from Timing Architecture §5.1 itself, so the
+    elapsed-time comparison checks the simulator's timing ROM against the document. `timing`
+    gives it another table, for a run that deliberately uses one."""
     st = machine.state
     ref = Reference()
     ref.ac, ref.l, ref.mq, ref.pc = st["AC"], st["L"], st["MQ"], st["PC"]
@@ -56,8 +60,8 @@ def reference_from(machine: Machine) -> Reference:
     ref.sr = machine.panel.sr
     ref.memory = [list(words) for words in machine.memory.words]
     ref.interrupt_pending = st["MS"] == E.INTERRUPT
-    ref.timing = dict(machine.cpu.timing)        # the simulator's durations; the reference
-                                                 # model's own major states (model.py)
+    if timing is not None:
+        ref.timing = dict(timing)
     ref.elapsed_ns = machine.cpu.elapsed_ns
     by_identity = {}
     ref.devices = []

@@ -12,6 +12,8 @@ its flag is due (the reference model keeps the same major-state clock).
 
 from __future__ import annotations
 
+import zlib
+
 KEYBOARD, TELEPRINTER = 0o03, 0o04
 
 def frame_bits(baud):
@@ -26,6 +28,7 @@ class KL8E:
         self.flag_bits = flag_bits
         self.line_free_at = 0
         self.printed: list[int] = []
+        self.printed_digest = (0, 0)
         self.initialize()
 
     @classmethod
@@ -76,7 +79,14 @@ class KL8E:
         if done:
             self.output_countdown = self.output_due = None
             self.teleprinter_flag = 1
-            self.printed.append(self.transmit_buffer)
+            self._print(self.transmit_buffer)
+
+    def _print(self, character: int):
+        """A character finishes printing. `printed_digest` (count, CRC-32) lets lock-step compare
+        everything printed without keeping the reference model's own copy."""
+        self.printed.append(character)
+        count, crc = self.printed_digest
+        self.printed_digest = (count + 1, zlib.crc32(bytes((character,)), crc))
 
     def selects(self, device: int) -> bool:
         return device in (KEYBOARD, TELEPRINTER)
