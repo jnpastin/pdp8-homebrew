@@ -44,6 +44,8 @@ EXIT_OK, EXIT_TOOL_FAILED, EXIT_DECLINED = 0, 1, 2
 
 @dataclass(frozen=True)
 class Stage:
+    """One tool: its script and report, and for a generator the candidate it writes and the
+    maintained artifact it promotes to."""
     name: str
     script: Path                       # relative to the repository root
     report: Path                       # relative to the repository root
@@ -56,6 +58,8 @@ def stages_for(design: Design) -> tuple[Stage, ...]:
     build, maintained = Path(design.build), Path(design.maintained)
 
     def _stage(name: str, script: str, report: str, artifact: str | None = None) -> Stage:
+        """A stage: the tool's script, its report in the build directory, and, for a generator, its
+        candidate and maintained artifact."""
         return Stage(
             name, TOOLS / name / "src" / script, build / name / report,
             build / name / f"{artifact}.candidate.json" if artifact else None,
@@ -67,6 +71,7 @@ def stages_for(design: Design) -> tuple[Stage, ...]:
 
 # Run order: each generator reads the artifacts promoted before it.
 def _all_stages(_stage) -> tuple[Stage, ...]:
+    """Every stage, in run order, made with `_stage`."""
     return (
         _stage("control-input-extractor", "extract_control_inputs.py", "extraction-report.txt"),
         _stage("control-input-schema-generator", "generate_control_input_schema.py",
@@ -105,6 +110,7 @@ STAGES: tuple[Stage, ...] = stages_for(DESIGN)
 
 
 def _is_underline(line: str) -> bool:
+    """Whether `line` underlines a report heading."""
     return len(set(line)) == 1 and line[0] in "-="
 
 
@@ -131,6 +137,7 @@ def diagnostics_section(report: str) -> list[str]:
 
 
 def severity_counts(section: Sequence[str]) -> Counter:
+    """The number of diagnostics of each severity in a diagnostics section."""
     counts: Counter = Counter()
     for line in section:
         match = re.match(rf"({'|'.join(SEVERITIES)})\b", line)
@@ -161,11 +168,13 @@ def condensed(section: Sequence[str]) -> list[str]:
 
 
 def format_counts(counts: Counter) -> str:
+    """The counts as text, most severe first."""
     parts = [f"{counts[s]} {s.lower()}" for s in SEVERITIES if counts[s]]
     return ", ".join(parts) if parts else "no diagnostics"
 
 
 def _normalized(text: str) -> str:
+    """`text` with LF line endings."""
     return text.replace("\r\n", "\n")
 
 
@@ -181,12 +190,14 @@ def _parsed(text: str | None):
 
 
 def _unified(old: str, new: str, stage: "Stage") -> list[str]:
+    """A unified diff of the maintained artifact against the candidate."""
     return list(difflib.unified_diff(
         old.splitlines(), new.splitlines(), fromfile=stage.maintained.as_posix(),
         tofile=stage.candidate.as_posix(), lineterm=""))
 
 
 def _without_locations(value) -> str:
+    """The artifact as JSON text without its source locations."""
     return json.dumps(strip_locations(value), indent=2, ensure_ascii=False) + "\n"
 
 
@@ -200,6 +211,7 @@ LISTED_CHANGES = 12
 
 @dataclass
 class Outcome:
+    """What happened to one stage, or to the review: its status and diagnostic counts."""
     stage: str
     status: str
     counts: Counter
@@ -211,6 +223,7 @@ Runner = Callable[[Sequence[str], Path], "subprocess.CompletedProcess[str]"]
 
 
 def run_tool(command: Sequence[str], cwd: Path) -> "subprocess.CompletedProcess[str]":
+    """Run one tool, capturing its output."""
     return subprocess.run(command, cwd=cwd, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
 
@@ -228,6 +241,10 @@ def run_pipeline(
     out: Callable[[str], None] = print,
     runner: Runner = run_tool,
 ) -> tuple[int, list[Outcome]]:
+    """Run `stages` in order, printing each stage's diagnostics, and offer each changed candidate
+    for promotion; then ask about each reviewed decision the evidence disagrees with. Stops at
+    the first failed tool or declined promotion. Returns the exit status and each stage's
+    outcome."""
     outcomes: list[Outcome] = []
     total = len(stages)
     for number, stage in enumerate(stages, 1):
@@ -433,6 +450,8 @@ def run_review(root: Path, stages: Sequence[Stage], *, dry_run: bool, skip: froz
 
 
 def summary(outcomes: Sequence[Outcome], total: int) -> list[str]:
+    """The summary table, and whether the run is clean: every stage run and succeeded, no warnings
+    or errors, nothing pending, and nothing left to review."""
     width = max((len(o.stage) for o in outcomes), default=0)
     lines = ["", "Summary", "-------"]
     stage_outcomes = [o for o in outcomes if o.stage != REVIEW]
@@ -482,6 +501,7 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
 
 def select_stages(start: str | None, stop: str | None,
                   stages: tuple[Stage, ...] = STAGES) -> tuple[Stage, ...]:
+    """The stages from `start` through `stop`; exits on an unknown stage or an empty range."""
     names = [s.name for s in stages]
     for name in (start, stop):
         if name is not None and name not in names:
@@ -505,6 +525,7 @@ def tolerate_unencodable_output() -> None:
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    """Run the pipeline. When the review recorded decisions, run it again to confirm them."""
     tolerate_unencodable_output()
     options = parse_arguments(arguments)
     all_stages = STAGES

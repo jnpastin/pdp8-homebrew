@@ -56,6 +56,7 @@ ERROR, WARNING, INFO = "ERROR", "WARNING", "INFO"
 
 @dataclass(frozen=True)
 class Diagnostic:
+    """One finding; `entry` names the context it concerns."""
     severity: str
     code: str
     message: str
@@ -63,10 +64,12 @@ class Diagnostic:
 
 
 def address(ms_eff: int, ts: int, auto_index: int, mode: int) -> int:
+    """The timing ROM address of a context (Timing Terminology §3.5)."""
     return (ms_eff << 5) | ((ts - 1) << 3) | (auto_index << 2) | mode
 
 
 def encode(ts_length: int, tp_width: int) -> int:
+    """The ROM byte for a TS of `ts_length` steps whose TP is `tp_width` steps wide."""
     return ((tp_width - 1) << 3) | (ts_length - tp_width)
 
 
@@ -82,6 +85,7 @@ def decode(byte: int) -> tuple[int, int]:
 
 
 def section(text: str) -> list[str]:
+    """The lines of Timing Architecture §5.1, Structure; empty when it is not found."""
     lines = text.splitlines()
     for i, line in enumerate(lines):
         if STRUCTURE_HEADING.match(line):
@@ -165,6 +169,7 @@ def read_wide(lines, diagnostics):
 
 
 def read_ms_codes(text: str, diagnostics) -> dict[str, int]:
+    """Each major state's MS code, from the `NAME = n` entries of Control Store Organization."""
     codes = {name: int(code) for name, code in re.findall(r"`([A-Z]+) = (\d)`", text)}
     missing = [s for s in MAJOR_STATES if s not in codes]
     if missing:
@@ -184,6 +189,7 @@ def lookup(table, state, auto_index):
 
 
 def build(arch_text: str, cso_text: str):
+    """The image, its entries, and the diagnostics. The image is None on any error."""
     diagnostics: list[Diagnostic] = []
     lines = section(arch_text)
     if not lines:
@@ -249,6 +255,7 @@ def build(arch_text: str, cso_text: str):
 
 
 def report(entries, diagnostics) -> str:
+    """The generation report."""
     errors = sum(1 for d in diagnostics if d.severity == ERROR)
     lines = ["Timing ROM Generation Report", "============================", "",
              f"Status: {'FAILED' if errors else 'SUCCEEDED'}", f"Errors: {errors}", ""]
@@ -276,6 +283,7 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    """Generate the timing ROM image. Exit status 1 on any error."""
     root = parse_arguments(arguments).repo_root.resolve()
     for path in (DEFAULT_IMAGE, DEFAULT_JSON, DEFAULT_REPORT):
         if (root / path).exists():

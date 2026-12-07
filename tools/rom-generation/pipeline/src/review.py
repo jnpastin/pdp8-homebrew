@@ -36,6 +36,7 @@ UNRESOLVED_CODES = {USES: "CONTROL_USES_UNRESOLVED", ROLE: "CONTROL_WORD_ROLE_UN
 
 @dataclass
 class Item:
+    """One reviewed decision that the evidence disagrees with, and the proposal for it."""
     artifact: str                    # INPUT_SCHEMA or WORD_SCHEMA
     name: str
     key: str                         # USES or ROLE
@@ -45,6 +46,7 @@ class Item:
 
 
 def _names(text: str) -> set[str]:
+    """The signal names in `text`."""
     return set(re.findall(r"(?<![A-Za-z0-9_/])(/?[A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])", text))
 
 
@@ -108,6 +110,7 @@ def role_items(words: dict) -> list[Item]:
 
 
 def _read(path: Path) -> dict | None:
+    """The JSON at `path`; None when it is absent or not JSON."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -167,6 +170,7 @@ def record(root: Path, paths: dict[str, Path], answers: list[tuple[Item, Any]]) 
 
 
 def describe(item: Item) -> list[str]:
+    """The item and its evidence, as the review prints them."""
     proposal = "no proposal" if item.proposed is None else f"proposed {item.proposed}"
     lines = [f"  {item.name}: {item.key} {item.current} -> {proposal}"]
     lines += [f"      {e}" for e in item.evidence]
