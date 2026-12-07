@@ -129,6 +129,8 @@ REGISTERS = ("AC L MQ PC MA MB IR EA_ADDR IF DF DIF IB IE II CIFP SKIP IOT_TRANS
 
 @dataclass
 class Row:
+    """One check: `path`, in `context` and TS `ts`, arrives at `need` ns against a limit of `due`
+    ns. For an edge check, `due` is the time available and `need` the time required."""
     context: str
     ts: int
     path: str
@@ -137,6 +139,7 @@ class Row:
 
     @property
     def margin(self) -> float:
+        """The slack in ns; negative when the path fails."""
         return self.due - self.need
 
 
@@ -149,6 +152,8 @@ class State:
         self.halted = ms == "CONSOLE"
 
     def r(self, *names):
+        """When the named registers' outputs are valid: L if the TP that ends the previous TS can
+        change any of them, else 0.0 (stable from before the TS boundary)."""
         for n in names:
             assert n in REGISTERS, n
         return L if set(names) & self.changed else 0.0
@@ -156,6 +161,9 @@ class State:
     # external lines
 
     def response(self):
+        """When an addressed controller's response lines (IO_*) are valid at the CPU during an
+        external IOT; 0.0 otherwise. In TS 1 the controller's 3-state enable, which follows MS
+        and RUN, can be later than its data."""
         if not self.external_iot:
             return 0.0
         match = self.r("MS", "RUN") + GATE + BP + GATE + EN + WIRE + RCV
@@ -163,10 +171,16 @@ class State:
         return max(match, data) if self.ts == 1 else data
 
     def int_req(self):
+        """When /INT_REQ is valid at the CPU: a controller's output rank and gating, then the
+        open-collector rise, the RC of the pull-up and the line's capacitance from 0.4 V to 2.0
+        V."""
         rise = self.pullup * BUS_C * 1e9 * 0.43                    # RC rise from 0.4 V to 2.0 V
         return RL + 2 * GATE + OC_RISE + rise + WIRE + RCV
 
     def dma_req(self):
+        """When /DMA_REQ is valid at the sequencer address: the later of a controller's request and
+        the enable it is gated with, which the CPU decodes from TS, MS, RUN, and IR and sends
+        across the backplane."""
         ie = max(TS_DEC, self.r("MS", "RUN") + D157 + 2 * GATE, self.r("IR") + DEC + 3 * GATE) + GATE + BP
         request = RL + GATE + BP + 2 * GATE
         return max(ie + GATE, request, RL + 2 * GATE) + GATE + BP
@@ -174,20 +188,28 @@ class State:
     # address formation
 
     def ms_eff(self):
+        """When MS_EFF is valid: through the 157's select if RUN changed, its data if only MS
+        did."""
         if "RUN" in self.changed:
             return L + S157
         return (L + D157) if "MS" in self.changed else 0.0
 
     def exec_bit(self):
+        """When MS_EFF_IS_EXECUTE is valid; it is registered (decision 11a), so it follows MS and
+        RUN."""
         return self.r("MS", "RUN")                          # decision 11a: registered
 
     def fp_cmd(self):
+        """When the encoded front-panel command FP_CMD is valid; it is read only while halted."""
         return CQ + ENCODE if self.halted else 0.0
 
     def after(self, t, d):
+        """`t` + `d`, or 0.0 if `t` is: an input stable from before the boundary stays stable."""
         return t + d if t else 0.0
 
     def overlay_input(self, s):
+        """When the datapath overlay input `s` is valid. An input the model does not know is an
+        error, so a new one cannot be left out."""
         a = self.after
         if s.startswith("IO_"):
             return self.response()
@@ -209,6 +231,8 @@ class State:
         return table[s]()
 
     def datapath_address(self):
+        """When the datapath slice's address is stable: the TS code, MS_EFF, VARIANT (MAPR in
+        EXECUTE, the IR class decode outside it), and the selected overlay group's inputs."""
         a = self.after
         executing = self.ms == "EXECUTE"
         variant = [a(self.exec_bit(), S157), a(self.r("MAPR"), D157) if executing
@@ -218,6 +242,7 @@ class State:
         return max([TS_CODE, self.ms_eff()] + variant + overlay)
 
     def sequencer_address(self):
+        """When the sequencer slice's address is stable, one input per field of SEQUENCER_MAP."""
         a = self.after
         inputs = [TS_CODE, self.ms_eff(), self.r("HLT_REQ"), L]         # L: captured STOP and modes
         irv = max(self.r("IE"), a(self.r("II"), GATE), self.int_req() + GATE) + GATE
@@ -233,18 +258,25 @@ def operation(u, s, cw):
     r, a = s.r, s.after
 
     def idb(source):
+        """On the internal data bus: the drive enable decoded from the control word, or `source`
+        through the bus."""
         return max(cw + DEC + EN + WIRE, source + RCV + WIRE)
 
     def m153(*data):
+        """Through a 74x153 whose select comes from the control word."""
         return max([cw + S153] + [d + D153 for d in data])
 
     def m157(*data):
+        """Through a 74x157 whose select comes from the control word."""
         return max([cw + S157] + [d + D157 for d in data])
 
     def m151(*data):
+        """Through a 74x151 whose select comes from the control word."""
         return max([cw + S151] + [d + D151 for d in data])
 
     def alu(op, *operands):
+        """(the ALU result through its output multiplexer, the adder's raw output) for `op` on the
+        registers named in `operands`."""
         a_in = m153(*[r(x) for x in operands[:1]])
         b_in = m157(*[r(x) for x in operands[1:]])
         if op in ("ADD", "INC"):
@@ -256,6 +288,7 @@ def operation(u, s, cw):
         return max(cw + S153, out + D153), out
 
     def merge(field):
+        """`field` ORed into AC, through the 151 that selects it."""
         return m151(max(r("AC"), field) + GATE)
 
     ea = max(a(r("IR"), S157), a(r("MA"), D157))
@@ -316,22 +349,26 @@ def operation(u, s, cw):
 
 
 def db_open():
+    """When the DB transfer window opens: two TSTEPs into the TS, from IOT_TRANSFER."""
     return 2 * STEP + CQ + GATE                             # two TSTEPs into the TS, from IOT_TRANSFER
 
 
 def db_read(s, cw):
+    """When data a controller drives onto the DB arrives at AC's input."""
     strobe = db_open() + BP + GATE + EN + WIRE + RCV
     data = RL + D151 + BP                                   # the controller's own register
     return max(cw + S151, max(strobe, data, s.r("AC")) + GATE + D151)
 
 
 def memory_address(s, cw):
+    """When the memory address and field are valid at the memory."""
     ab = max(cw + S157, s.r("MA", "PC") + D157)
     mfb = max(cw + S157, s.r("IF", "DF") + D157)
     return max(ab, mfb) + BUF + WIRE + RCV
 
 
 def memory_read(s, cw, taa=None):
+    """When read data is valid at the CPU; `taa` replaces the memory's access time."""
     address = memory_address(s, cw) + (MRAM["taa"] if taa is None else taa)
     strobe = 3 * STEP + CQ + GATE + BP
     chip = max(address, strobe + MRAM["toe"]) + LVC
@@ -343,11 +380,16 @@ def memory_read(s, cw, taa=None):
 # ---------------------------------------------------------------------------
 
 def load(path):
+    """The JSON file at `path`."""
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
 def inputs():
+    """What the budget derives its paths from, read from the generated artifacts: the execution
+    cases; the symbolic words by case; each overlay group's signals; the registers each
+    micro-operation writes; the encoded control fields; and the sequencer's fields. Exits if the
+    packer's sequencer address map is not the one State.sequencer_address models."""
     cases = load(ROM + "execution-definitions.json")["cases"]
     symbolic = {c["execution_case_id"]: c for c in load(ROM + "symbolic-control-words.json")["cases"]}
     packing = load(glob.glob(BUILD + "control-store-packer/control-store-packing.json")[0])
@@ -370,6 +412,9 @@ def inputs():
 
 
 def case_group(case, symbolic, groups, ts):
+    """The overlay group signals an EXECUTE case's datapath address reads in TS `ts`. An external
+    IOT reads the response group (2) in TS 4 and group 0 otherwise; any other case reads group 3
+    or 2 if every overlay signal its symbolic words compare is in it, and none otherwise."""
     cid = case["id"]
     if cid.startswith("iot:external"):
         return groups[2 if ts == 4 else 0]
@@ -382,6 +427,7 @@ def case_group(case, symbolic, groups, ts):
 
 
 def case_ops(case):
+    """Every micro-operation of `case`, conditional ones included."""
     return list(case["micro_operations"]) + [c["micro_operation"] for c in case["conditional_micro_operations"]]
 
 
@@ -390,6 +436,9 @@ def case_ops(case):
 # ---------------------------------------------------------------------------
 
 def budget(pullup, decoded):
+    """Every check of every context and TS, and the main-memory access time each memory read allows
+    (as (limit, context, TS)). `pullup` is the /INT_REQ pull-up in ohms; `decoded` is True when
+    /INITIALIZE, /RD, and the MDB drive are decoded outside the control store."""
     cases, symbolic, groups, targets, encoded, seq_fields = inputs()
     by = defaultdict(list)
     for c in cases:
@@ -422,6 +471,7 @@ def budget(pullup, decoded):
                 cws = s.sequencer_address() + CW
 
                 def add(path, need, limit=due):
+                    """Record that `path` arrives at `need` against `limit`."""
                     rows.append(Row(name, ts, path, limit, need))
 
                 for u in ops:
@@ -499,6 +549,7 @@ def edge_checks():
     rows = []
 
     def add(path, have, need=0.0):
+        """Record that `path` has `have` ns available against `need` required."""
         rows.append(Row("edges", 0, path, have, need))
 
     r1_max = Q_MAX + BUF + CQ
@@ -528,6 +579,7 @@ def edge_checks():
 
 
 def main(argv=None):
+    """Print the budget tables. Exit status 1 if any path fails."""
     parser = argparse.ArgumentParser(description="Worst-case timing budget of the control design.")
     parser.add_argument("--weak-pullup", action="store_true", help="a weak /INT_REQ pull-up")
     parser.add_argument("--strobes-from-store", action="store_true",

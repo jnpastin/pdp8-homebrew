@@ -67,6 +67,8 @@ DEFAULT_REPORT = OUTPUT_DIRECTORY / "analysis-report.txt"
 
 @dataclass(frozen=True)
 class InputSpec:
+    """One input document: its key, file name, and the identity field and value
+    it must carry."""
     key: str
     file_name: str
     identity_key: str
@@ -124,6 +126,7 @@ FAILURE_SEVERITIES = frozenset({ERROR, FATAL})
 
 @dataclass(frozen=True)
 class Diagnostic:
+    """One finding, with the case (`entry_id`) and field it concerns."""
     severity: str
     code: str
     message: str
@@ -148,10 +151,12 @@ read_json = partial(artifact_files.read_json, failure=AnalysisFailure)
 
 
 def has_failures(diagnostics: Sequence[Diagnostic]) -> bool:
+    """Whether any diagnostic is an error."""
     return any(item.severity in FAILURE_SEVERITIES for item in diagnostics)
 
 
 def diagnostic_sort_key(diagnostic: Diagnostic) -> tuple:
+    """Severity, then code, case, field, and message."""
     return (
         SEVERITY_ORDER.get(diagnostic.severity, 99),
         diagnostic.code,
@@ -206,12 +211,14 @@ def evaluate_box(
 
 
 def compared_literals(expression: Expression) -> list[tuple[str, str]]:
+    """Every (name, literal) comparison in `expression`."""
     return [
         (node[1], node[3]) for node in walk(expression) if node[0] == "cmp"
     ]
 
 
 def ordered_unique(items: Iterable[Any]) -> list[Any]:
+    """`items` without repeats, in first-appearance order."""
     return list(dict.fromkeys(items))
 
 
@@ -395,6 +402,8 @@ class Guard:
 
 @dataclass
 class CaseModel:
+    """A validated execution case: its base context as a box (None when
+    contradictory), its defaults, and its guarded assignments."""
     id: str
     position: int
     source: Any
@@ -406,6 +415,8 @@ class CaseModel:
 
 @dataclass
 class Model:
+    """The validated inputs: the encoded fields, the control inputs, each
+    name's enumerated domain (`full`), the constraints, and the cases."""
     fields: list[str]  # encoded control-word fields, in schema order
     input_names: list[str]  # control inputs, in schema order
     input_fields: dict[str, dict[str, Any]]
@@ -432,6 +443,9 @@ def build_constraints(
     global_constraints: list[dict[str, Any]],
     timing: list[tuple[str, Expression, Any]],
 ) -> list[Constraint]:
+    """The exclusion constraints of the input schema (global ones and "Mutually
+    exclusive with" ones, each pair once), and one constraint per timing
+    violation."""
     constraints: list[Constraint] = []
     for item in global_constraints:
         if item.get("kind") in EXCLUSIVE_KINDS:
@@ -684,6 +698,8 @@ class Validator:
         )
 
     def indexed(self, entries: Any, label: str) -> dict[str, dict[str, Any]]:
+        """The schema entries by name; a missing or repeated name is an
+        error."""
         index: dict[str, dict[str, Any]] = {}
         if not isinstance(entries, list):
             self.error("INVALID_SPECIFICATION", f"{label} must contain a fields array.")
@@ -782,6 +798,7 @@ class Validator:
         oversized: set[str],
         full: dict[str, tuple[str, ...]],
     ) -> list[CaseModel]:
+        """Validate every symbolic case; the valid ones, in order."""
         entries = symbolic.get("cases")
         if not isinstance(entries, list):
             self.error(
@@ -828,6 +845,9 @@ class Validator:
         oversized: set[str],
         full: dict[str, tuple[str, ...]],
     ) -> CaseModel | None:
+        """Validate one case: its defaults, assignments, and base context,
+        which must be a conjunction of comparisons. None if any error is
+        found."""
         before = len(self.diagnostics)
         defaults = entry.get("defaults")
         assignments = entry.get("field_assignments")
@@ -912,6 +932,8 @@ class Validator:
         oversized: set[str],
         identifier: str,
     ) -> Guard | None:
+        """Validate one guarded assignment: its condition, and a value of the
+        field or a supplying input of the same width."""
         if not isinstance(item, dict):
             self.error(
                 "INVALID_SYMBOLIC_CONTROL_WORDS",
@@ -987,11 +1009,13 @@ class Engine:
         self.full = full
 
     def values(self, box: Box, name: str) -> tuple[str, ...]:
+        """The values `name` may take in `box`."""
         return box.get(name, self.full[name])
 
     def first_violations(
         self, box: Box, constraints: Sequence[Constraint]
     ) -> tuple[str, ...]:
+        """The constraints every point of `box` violates."""
         return tuple(c.id for c in constraints if c.violated(box, self.full))
 
     def satisfiable(self, box: Box, constraints: Sequence[Constraint]) -> bool:
@@ -1243,6 +1267,8 @@ def render_box(
     names: Sequence[str],
     full: dict[str, tuple[str, ...]],
 ) -> str:
+    """A projected box as a condition: `name = v`, `name != v`, or an OR of
+    values; `always` when it restricts nothing."""
     terms = []
     for name, values in zip(names, projection):
         domain = full[name]
@@ -1263,6 +1289,7 @@ def render_box(
 def render_region(
     boxes: Sequence[Box], names: Sequence[str], full: dict[str, tuple[str, ...]]
 ) -> str:
+    """The union of `boxes`, merged, as a condition."""
     return render_merged(merge_boxes(boxes, names, full), names, full)
 
 
@@ -1271,6 +1298,7 @@ def render_merged(
     names: Sequence[str],
     full: dict[str, tuple[str, ...]],
 ) -> str:
+    """Merged boxes as one condition, the OR of each box's."""
     texts = [render_box(item, names, full) for item in merged]
     if "always" in texts:
         return "always"
@@ -1285,6 +1313,8 @@ def render_merged(
 
 
 def token_json(token: tuple[str, str]) -> Any:
+    """An assigned token as the artifact gives it: the value, or a from_input
+    object naming the supplying input."""
     return token[1] if token[0] == "value" else {"from_input": token[1]}
 
 
@@ -1305,6 +1335,9 @@ class Branch:
 
 @dataclass
 class Component:
+    """One independent part of a case: its fields, the names its guards
+    compare, its guards and constraints, the branches its partition gives,
+    the regions the constraints exclude, and the guards that never fire."""
     fields: list[str]
     names: list[str]
     guards: list[Guard]
@@ -1316,6 +1349,9 @@ class Component:
 
 @dataclass
 class CaseResult:
+    """The analysis of one case: whether it is reachable (and if not, why), its
+    components, and the inputs it references and that are significant alone
+    or only jointly."""
     case: CaseModel
     reachable: bool
     unreachable_reason: tuple[str, ...]
@@ -1328,6 +1364,8 @@ class CaseResult:
 
     @property
     def word_count(self) -> int:
+        """The number of complete words the case produces: the product of its
+        components' branch counts; 0 when it is unreachable."""
         count = 1
         for component in self.components:
             count *= len(component.branches)
@@ -1335,10 +1373,12 @@ class CaseResult:
 
 
 class UnionFind:
+    """Disjoint sets of arbitrary items."""
     def __init__(self) -> None:
         self.parent: dict[Any, Any] = {}
 
     def find(self, item: Any) -> Any:
+        """The representative of `item`'s set, adding `item` if new."""
         self.parent.setdefault(item, item)
         while self.parent[item] != item:
             self.parent[item] = self.parent[self.parent[item]]
@@ -1346,10 +1386,12 @@ class UnionFind:
         return item
 
     def union(self, first: Any, second: Any) -> None:
+        """Join the sets of `first` and `second`."""
         self.parent[self.find(first)] = self.find(second)
 
 
 def free_names(expression: Expression, box: Box, full: dict) -> list[str]:
+    """The names `expression` compares that `box` has not fixed."""
     return ordered_unique(
         name
         for name, _ in compared_literals(expression)
@@ -1358,6 +1400,8 @@ def free_names(expression: Expression, box: Box, full: dict) -> list[str]:
 
 
 def analyze_case(model: Model, engine: Engine, case: CaseModel) -> CaseResult:
+    """Analyze one case: its reachability, then each independent component of
+    its guarded assignments, partitioned, with the names significant in it."""
     full = model.full
     referenced = ordered_unique(
         [name for name, _ in compared_literals(parse_or_true(case.base_text))]
@@ -1446,6 +1490,7 @@ def analyze_case(model: Model, engine: Engine, case: CaseModel) -> CaseResult:
 
 
 def parse_or_true(text: str) -> Expression:
+    """Parse `text`; `always` is the constant True."""
     return ("const", True) if text.strip() == "always" else parse_expression(text)
 
 
@@ -1459,6 +1504,9 @@ def partition_component(
     constraint_names: list[str],
     result: CaseResult,
 ) -> Component:
+    """Partition one component over its names and group the leaves into
+    branches by the word they resolve. Two guards that fire together for one
+    field with different tokens are a conflict."""
     order = names + [n for n in constraint_names if n not in names]
     partition = engine.partition(
         [g.expression for g in guards], case.base_box, constraints, order
@@ -1673,6 +1721,7 @@ def case_coverage(
 
 
 def field_values(result: CaseResult, model: Model) -> dict[str, set]:
+    """The tokens each field can take in a reachable case."""
     values = {name: {("value", result.case.defaults[name])} for name in model.fields}
     for component in result.components:
         for index, name in enumerate(component.fields):
@@ -1745,6 +1794,7 @@ def shared_word_count(
 
 
 def assignment_json(guard: Guard) -> dict[str, Any]:
+    """A guarded assignment as the artifact gives it."""
     item = {"field": guard.field}
     item.update(
         {"value": guard.token[1]}
@@ -1782,6 +1832,10 @@ def review_control_uses(name: str, field: dict[str, Any], category: str) -> list
 
 
 def analyze(model: Model) -> tuple[dict[str, Any], list[Diagnostic]]:
+    """The analysis artifact and its diagnostics: component classes, aliases,
+    unreachable cases, assignments, and regions, case overlaps and uncovered
+    regions, input significance, and a summary. Empty if a case has
+    conflicting assignments."""
     engine = Engine(model.full)
     full = model.full
     diagnostics: list[Diagnostic] = list(model.notes)
@@ -2205,6 +2259,8 @@ def analyze(model: Model) -> tuple[dict[str, Any], list[Diagnostic]]:
 def build_analysis(
     documents: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, Any] | None, list[Diagnostic]]:
+    """Validate the documents and analyze them; None with the diagnostics if
+    any is an error."""
     validator = Validator()
     model = validator.build(documents)
     if model is None:
@@ -2223,6 +2279,8 @@ def build_analysis(
 
 
 def format_heading(diagnostic: Diagnostic) -> str:
+    """A diagnostic's severity, code, case, and field, as the report lists
+    them."""
     text = f"{diagnostic.severity} {diagnostic.code}"
     if diagnostic.entry_id:
         text += f" [{diagnostic.entry_id}]"
@@ -2236,6 +2294,7 @@ def build_report(
     diagnostics: Sequence[Diagnostic],
     written: bool,
 ) -> str:
+    """The analysis report."""
     counts = {s: sum(d.severity == s for d in diagnostics) for s in SEVERITIES}
     title = "Control-Word Equivalence Analysis Report"
     lines = [title, "=" * len(title), ""]
@@ -2320,6 +2379,7 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    """Analyze the promoted symbolic words. Exit status 1 on any error."""
     options = parse_arguments(arguments)
     root = options.repo_root.resolve()
     directory = resolve_from_repo(root, options.artifact_dir)

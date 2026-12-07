@@ -143,6 +143,7 @@ SEVERITY_ORDER = {s: i for i, s in enumerate((INFO, WARNING, ERROR, FATAL))}
 
 @dataclass(frozen=True)
 class Diagnostic:
+    """One finding; `entry_id` names the field, case, or context it concerns."""
     severity: str
     code: str
     message: str
@@ -154,6 +155,7 @@ class PackingFailure(Exception):
 
 
 def has_failures(diagnostics: Iterable[Diagnostic]) -> bool:
+    """Whether any diagnostic is an error."""
     return any(d.severity in (ERROR, FATAL) for d in diagnostics)
 
 
@@ -164,6 +166,7 @@ def has_failures(diagnostics: Iterable[Diagnostic]) -> bool:
 
 @dataclass(frozen=True)
 class Guard:
+    """A case's assignment of `value` to control-word field `field` when `when` holds."""
     field: str
     value: int
     when: Expression
@@ -171,6 +174,8 @@ class Guard:
 
 @dataclass
 class Case:
+    """An execution case: where it applies (`base`), its guarded assignments, and every encoded
+    field's default (the schema's, overridden by the case's own)."""
     id: str
     base: Expression
     guards: tuple[Guard, ...]
@@ -191,6 +196,10 @@ class Context:
 
 @dataclass
 class Model:
+    """The validated inputs: the encoded fields and their widths, Value Required When
+    conditions, and defaults; the cases; the input constraints and timing violations; the IR
+    decode table; the major-state codes; and every control context, with the fields of each
+    slice."""
     fields: dict[str, dict[str, Any]]
     encoded: list[str]
     widths: dict[str, int]
@@ -223,6 +232,7 @@ def octal_value(field: dict[str, Any], value: str) -> int:
 
 
 def canonical_literal(text: str) -> str:
+    """A literal without leading zeros, as `format(value, "o")` gives it."""
     return text.lstrip("0") or "0"
 
 
@@ -237,6 +247,8 @@ def parse_care(text: str) -> Expression | None:
 
 
 def care_holds(expression: Expression | None, word: dict[str, int], ts: int | None) -> bool:
+    """Whether `expression`, a Value Required When condition, holds for `word` in TS `ts`; an
+    undecided condition counts as holding."""
     if expression is None:
         return True
     values = {name: canonical_literal(format(v, "o")) for name, v in word.items()}
@@ -251,6 +263,8 @@ _LITERAL_CACHE: dict[int, Expression] = {}
 
 
 def _canonical_literals(expression: Expression) -> Expression:
+    """`expression` with its literals canonical, except TS's; cached by the expression's
+    identity."""
     key = id(expression)
     if key not in _LITERAL_CACHE:
         def convert(node):
@@ -269,6 +283,8 @@ def _canonical_literals(expression: Expression) -> Expression:
 
 
 def build_model(documents: dict[str, dict[str, Any]]) -> tuple[Model | None, list[Diagnostic]]:
+    """Validate the four documents and build the model; None with the errors if any are
+    found."""
     diagnostics: list[Diagnostic] = []
 
     def error(code: str, message: str, entry: str | None = None) -> None:
@@ -400,10 +416,13 @@ class Behavior:
 
 
 def ir_values(model: Model, ir: int) -> dict[str, str]:
+    """Every IR decode's value for IR value `ir`."""
     return {name: column[ir] for name, column in model.ir_table.items()}
 
 
 def domain_values(model: Model, name: str, literals: set[str]) -> list[str]:
+    """The values `name` is enumerated over: its listed values when it has them, else the
+    literals compared with it and OTHER for every remaining value."""
     domain = model.domains.get(name)
     if domain is not None and domain.width is None and domain.values:
         return list(domain.values)
@@ -411,6 +430,7 @@ def domain_values(model: Model, name: str, literals: set[str]) -> list[str]:
 
 
 def reachable(model: Model, values: dict[str, str]) -> bool:
+    """Whether `values` violates no exclusion and no timing constraint."""
     for left, right in model.exclusive:
         if values.get(left) == "1" and values.get(right) == "1":
             return False
@@ -460,6 +480,10 @@ def behaviors(model: Model, slice_fields: Sequence[str], diagnostics: list[Diagn
 
 
 def _behavior(model, context, irs, live, base, wanted, diagnostics) -> Behavior:
+    """The behavior of one context and group of IR values: every reachable combination of the
+    inputs the live cases still compare, with the slice word the one applicable case
+    requires there and the fields whose value is required. Overlapping cases and conflicting
+    assignments are reported."""
     pending = []
     literals: dict[str, set[str]] = defaultdict(set)
     for case in live:
@@ -512,10 +536,12 @@ def _behavior(model, context, irs, live, base, wanted, diagnostics) -> Behavior:
 
 
 def signal_of(name: str) -> str:
+    """The address signal that carries input `name`: FP_CMD for a front-panel command."""
     return FP_CMD if name in FP_COMMANDS else name
 
 
 def fp_code(values: dict[str, str]) -> int:
+    """The FP_CMD code of the asserted front-panel command; 0 when none is."""
     for code, name in enumerate(FP_COMMANDS, 1):
         if values.get(name) == "1":
             return code
@@ -523,6 +549,8 @@ def fp_code(values: dict[str, str]) -> int:
 
 
 def signal_value(signal: str, values: dict[str, str]) -> str:
+    """The value of address signal `signal` in a record; OTHER when the record does not compare
+    it."""
     if signal == FP_CMD:
         return str(fp_code(values))
     return values.get(signal, OTHER)
@@ -546,6 +574,8 @@ def concrete_values(signal: str, values: dict[str, str]) -> list[str]:
 
 def concrete_combinations(signals: Sequence[str], values: dict[str, str]
                           ) -> Iterator[tuple[str, ...]]:
+    """Every combination of the values the hardware can present for `signals` that agrees with
+    `values`."""
     return itertools.product(*(concrete_values(s, values) for s in signals))
 
 
@@ -579,6 +609,7 @@ def needed_signals(records: Sequence[Record], names: Sequence[str]) -> list[str]
 
 
 def signal_width(signal: str) -> int:
+    """The address bits `signal` takes."""
     return FP_CMD_WIDTH if signal == FP_CMD else 1
 
 
@@ -589,14 +620,18 @@ def signal_width(signal: str) -> int:
 
 @dataclass
 class Signature:
+    """What a behavior requires: the signals it depends on, and the required field values for
+    each combination of them. Equal signatures share an EXECUTE variant."""
     signals: tuple[str, ...]
     table: tuple
 
     def lookup(self) -> dict[tuple, dict[str, int]]:
+        """The table as a dictionary keyed by signal values."""
         return dict(self.table)
 
 
 def signature(records: Sequence[Record], signals: Sequence[str]) -> Signature:
+    """The signature of `records` over `signals`, which must be consistent."""
     table = projection(records, signals)
     return Signature(tuple(signals),
                      tuple(sorted((k, tuple(sorted(v.items()))) for k, v in table.items())))
@@ -604,6 +639,7 @@ def signature(records: Sequence[Record], signals: Sequence[str]) -> Signature:
 
 @dataclass
 class Group:
+    """A datapath overlay group: the signals it presents on DP_OVL and each one's first bit."""
     code: int
     signals: list[str]
     bits: dict[str, int] = field(default_factory=dict)
@@ -612,13 +648,19 @@ class Group:
     running_bits: dict[str, int] | None = None
 
     def width(self) -> int:
+        """The bits the group's signals take."""
         return sum(signal_width(s) for s in self.signals)
 
     def face(self, halted: bool) -> dict[str, int]:
+        """The bit assignment the datapath sees: `bits` while halted or when the group has one
+        face, else `running_bits`."""
         return self.bits if halted or self.running_bits is None else self.running_bits
 
 
 def pack_groups(needs: Sequence[frozenset[str]]) -> tuple[list[Group], dict[frozenset, int]]:
+    """Pack the overlay needs (each the signal set of one behavior) into groups that fit
+    DP_OVL, first fit, widest need first. FP_CMD takes bits 0 to 2. Returns the groups and
+    the code of the group that holds each need."""
     groups: list[Group] = []
     placement: dict[frozenset, int] = {}
     for need in sorted(set(needs), key=lambda n: (-sum(map(signal_width, n)), sorted(n))):
@@ -719,6 +761,7 @@ def insert_group(groups: list[Group], placement: dict[frozenset, int], state: Gr
 
 
 def overlay_values(group: Group, ovl: int, halted: bool = True) -> dict[str, str]:
+    """The signal values the overlay group presents for DP_OVL value `ovl`."""
     out = {}
     for signal, bit in group.face(halted).items():
         if signal == FP_CMD:
@@ -730,6 +773,8 @@ def overlay_values(group: Group, ovl: int, halted: bool = True) -> dict[str, str
 
 def allocate_bits(records: Iterable[Record], fields: Sequence[str], widths: dict[str, int]
                   ) -> list[tuple[int, list[str]]]:
+    """Assign the datapath fields to bit slots, widest first. Fields share a slot when no
+    record requires a value for both. Returns (width, fields) per slot, in bit order."""
     conflict: dict[str, set[str]] = defaultdict(set)
     for record in records:
         for a, b in itertools.combinations(sorted(record.care & set(fields)), 2):
@@ -753,6 +798,9 @@ def allocate_bits(records: Iterable[Record], fields: Sequence[str], widths: dict
 
 @dataclass
 class Packing:
+    """The packed control store: the overlay groups, EXECUTE variants, non-EXECUTE signatures,
+    datapath layout, sequencer table, and IR_SEQ selection, with the images built from them
+    and the number of addresses verified."""
     model: Model
     groups: list[Group]
     variants: dict[int, list[Signature]]
@@ -770,6 +818,8 @@ class Packing:
 
 
 def pack(model: Model) -> tuple[Packing | None, list[Diagnostic]]:
+    """Pack the model into the control store organization and verify it; None with the errors
+    when a slice's requirements cannot be met."""
     diagnostics: list[Diagnostic] = []
 
     def error(code, message, entry=None):
@@ -990,6 +1040,7 @@ def non_execute_class(model: Model, ir: int) -> int:
 
 
 def context_label(execute: int, ts: int) -> str:
+    """The name of a (MS_EFF_IS_EXECUTE, TS) pair in reports."""
     return f"{'EXECUTE' if execute else 'NON_EXECUTE'}:TS{ts}"
 
 
@@ -1026,6 +1077,8 @@ def _ir_seq_needs(model, seq_records) -> dict[tuple[int, int], list[str]]:
 
 
 def pack_word(packing: Packing, word: dict[str, int], care: set[str]) -> int:
+    """The datapath word for `word`. A shared slot holds the field of `care` that uses it, or
+    its first field."""
     value = 0
     for width, members in packing.slots:
         owner = next((m for m in members if m in care), members[0])
@@ -1035,6 +1088,7 @@ def pack_word(packing: Packing, word: dict[str, int], care: set[str]) -> int:
 
 
 def unpack(packing: Packing, value: int, name: str) -> int:
+    """Field `name`'s value in datapath word `value`."""
     offset, width = packing.layout[name]
     return (value >> offset) & ((1 << width) - 1)
 
@@ -1045,14 +1099,17 @@ def mapping_address(ir: int, ts: int) -> int:
 
 
 def next_ts(ts: int) -> int:
+    """The TS after `ts`; TS 1 follows TS 4."""
     return ts % 4 + 1
 
 
 def previous_ts(ts: int) -> int:
+    """The TS before `ts`; TS 4 precedes TS 1."""
     return (ts - 2) % 4 + 1
 
 
 def mapping_entry(variant: int, group: int, irseq: int) -> int:
+    """A mapping ROM entry: VARIANT, DP_OVL_SEL, and IR_SEQ."""
     return variant | (group << VARIANT_WIDTH) | (irseq << IR_SEQ_BIT)
 
 
@@ -1069,11 +1126,14 @@ def slice_select(packing: Packing, execute: bool, ir: int, ts: int) -> int:
 
 
 def datapath_address(ms_eff: int, ts: int, variant: int, ovl: int) -> int:
+    """A datapath slice address (Control Store Organization §5.4)."""
     return (ms_eff << 12) | ((ts - 1) << 10) | (variant << 5) | ovl
 
 
 def sequencer_address(ms_eff: int, ts: int, values: dict[str, str], halted: bool,
                       irseq: str, a2: str = "0", a1: str = "0") -> int:
+    """A sequencer slice address (Control Store Organization §5.6): SEQ_OVL carries FP_CMD
+    while halted and the running inputs otherwise."""
     def bit(name):
         return 1 if values.get(name) == "1" else 0
     ovl = fp_code(values) if halted else (
@@ -1084,6 +1144,8 @@ def sequencer_address(ms_eff: int, ts: int, values: dict[str, str], halted: bool
 
 
 def build_images(packing: Packing) -> None:
+    """Fill the mapping, datapath, and sequencer images. Datapath and sequencer addresses no
+    context reads hold the default word."""
     model = packing.model
     default = pack_word(packing, model.defaults, set())
     seq_default = _seq_word(model, model.defaults)
@@ -1198,6 +1260,7 @@ def check_instruction_end(model: Model, seq_table: dict, diagnostics: list[Diagn
 
 
 def _seq_word(model: Model, word: dict[str, int]) -> int:
+    """The sequencer word for `word`: its fields packed in schema order, from bit 0."""
     value, offset = 0, 0
     for name in model.sequencer_fields:
         value |= (word[name] & ((1 << model.widths[name]) - 1)) << offset
@@ -1206,6 +1269,7 @@ def _seq_word(model: Model, word: dict[str, int]) -> int:
 
 
 def _seq_unpack(model: Model, value: int, name: str) -> int:
+    """Field `name`'s value in sequencer word `value`."""
     offset = 0
     for n in model.sequencer_fields:
         if n == name:
@@ -1305,6 +1369,7 @@ def verify(packing: Packing, dp: Sequence[Behavior], seq: Sequence[Behavior],
 
 
 def packing_json(packing: Packing, diagnostics: Sequence[Diagnostic]) -> dict[str, Any]:
+    """The packing artifact."""
     model = packing.model
     single_bit = all(len(v) <= 1 for v in packing.ir_seq_needs.values())
     variant_counts = {f"TS{ts}": len(codes) for ts, codes in sorted(packing.variants.items())}
@@ -1379,6 +1444,7 @@ def packing_json(packing: Packing, diagnostics: Sequence[Diagnostic]) -> dict[st
 
 
 def _sequencer_layout(model: Model) -> list[dict[str, Any]]:
+    """Each sequencer field's offset and width."""
     out, offset = [], 0
     for name in model.sequencer_fields:
         out.append({"offset": offset, "width": model.widths[name], "field": name})
@@ -1387,6 +1453,7 @@ def _sequencer_layout(model: Model) -> list[dict[str, Any]]:
 
 
 def build_report(packing: Packing | None, diagnostics: Sequence[Diagnostic]) -> str:
+    """The packing report."""
     lines = ["Control Store Packing Report", "============================", ""]
     errors = sum(1 for d in diagnostics if d.severity in (ERROR, FATAL))
     lines += [f"Status: {'FAILED' if errors else 'SUCCEEDED'}", f"Errors: {errors}", ""]
@@ -1439,6 +1506,7 @@ def build_report(packing: Packing | None, diagnostics: Sequence[Diagnostic]) -> 
 
 
 def write_images(packing: Packing, directory: Path) -> None:
+    """Write each image as a .hex file, one byte per line."""
     directory.mkdir(parents=True, exist_ok=True)
     for name, image in packing.images.items():
         if name.startswith("_"):
@@ -1462,6 +1530,7 @@ def parse_arguments(arguments: Sequence[str] | None = None) -> argparse.Namespac
 
 
 def read_documents(directory: Path) -> dict[str, dict[str, Any]]:
+    """The four input documents; PackingFailure if one cannot be read."""
     documents = {}
     for key, name in INPUT_FILES.items():
         path = directory / name
@@ -1473,6 +1542,7 @@ def read_documents(directory: Path) -> dict[str, dict[str, Any]]:
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    """Pack and verify the control store. Exit status 1 on any error."""
     options = parse_arguments(arguments)
     root = options.repo_root.resolve()
     packing_out = root / options.packing_output
