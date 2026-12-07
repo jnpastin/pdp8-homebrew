@@ -13,6 +13,8 @@ recalibration reaches its cylinder `seek_delay` boundaries after it starts.
 
 from __future__ import annotations
 
+import zlib
+
 DEVICE = 0o74
 CYLINDERS, SURFACES, SECTORS, SECTOR_WORDS = 203, 2, 16, 256
 RK05_WORDS = CYLINDERS * SURFACES * SECTORS * SECTOR_WORDS
@@ -43,6 +45,7 @@ class RK8E:
         self.dma_priority = dma_priority
         self.access_delay = access_delay
         self.seek_delay = seek_delay
+        self.written_digest = (0, 0)
         self.initialize()
 
     @classmethod
@@ -61,6 +64,7 @@ class RK8E:
         device.operation = None if state["operation_state"] is None else list(state["operation_state"])
         device.ack_pending = state["ack_pending"]
         device.seek_done_ready = state["seek_done_ready"]
+        device.written_digest = state["written_digest"]
         return device
 
     def initialize(self):
@@ -234,8 +238,16 @@ class RK8E:
     def dma_transferred(self, value):
         op = self.operation
         if op[0] == "write":
-            self.drives[op[1]].image[op[2] * 256 + op[4]] = value & 0o7777
+            self._write_word(op[1], op[2] * 256 + op[4], value & 0o7777)
         op[6] = True
+
+    def _write_word(self, drive: int, address: int, value: int):
+        """Write a word to a pack. `written_digest` (count, CRC-32 of drive, address, and value)
+        lets lock-step compare everything written without comparing the packs."""
+        self.drives[drive].image[address] = value
+        count, crc = self.written_digest
+        data = ((drive << 24) | address).to_bytes(4, "little") + value.to_bytes(2, "little")
+        self.written_digest = (count + 1, zlib.crc32(data, crc))
 
     def dma_advance(self):
         op = self.operation
@@ -248,7 +260,7 @@ class RK8E:
             d = self.drives[op[1]]
             if op[0] == "write":
                 for i in range(op[3], 256):                # §25: a half block's zeros
-                    d.image[op[2] * 256 + i] = 0
+                    self._write_word(op[1], op[2] * 256 + i, 0)
                 d.sectors_written += 1
             self.operation = None
             self.status |= DONE

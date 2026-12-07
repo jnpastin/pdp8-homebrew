@@ -15,6 +15,7 @@ from pdp8_system.lockstep import (
     disassemble,
     reference_from,
 )
+from pdp8_system import machine
 from pdp8_system.machine import ControlStore, Machine, load_store
 
 HLT, NOP = 0o7402, 0o7000
@@ -141,6 +142,61 @@ class DivergenceDetection(unittest.TestCase):
             ls.step()
         # Group 1 IAC commits at FETCH TP3, through the OPR pass unit.
         self.assertIn("AC: simulator 1, reference 101 (last committed at FETCH TP3)", str(caught.exception))
+
+
+class Independence(unittest.TestCase):
+    """What the simulator cannot hand to the reference model: each major state's duration, and every
+    device's output. A model that departs from either must diverge."""
+
+    SLOW_EXECUTE = (300, 400, 350, 400)               # 1.45 us; Timing Architecture §5.1 gives 1.4
+
+    def test_a_timing_rom_unlike_section_5_1_diverges(self):
+        m = started(PROGRAMS["mri"])
+        m.cpu.ts_ns = dict(m.cpu.ts_ns, EXECUTE=self.SLOW_EXECUTE)
+        with self.assertRaisesRegex(Divergence, "elapsed time"):
+            Lockstep(m).run(20)
+
+    def test_a_timing_given_to_the_reference_model_is_followed(self):
+        m = started(PROGRAMS["mri"])
+        m.cpu.ts_ns = dict(m.cpu.ts_ns, EXECUTE=self.SLOW_EXECUTE)
+        Lockstep(m, reference_from(m, timing=m.cpu.timing)).run(20)
+
+    @staticmethod
+    def output_run(device, program, data, dma=None):
+        m = Machine(load_store(), devices=[device], dma=dma)
+        m.core_residue(1)
+        m.deposit_block(0o200, program)
+        for address, words in data.items():
+            m.deposit_block(address, words)
+        m.load_address(0o200)
+        m.start()
+        Lockstep(m).run(5000)
+
+    def test_printed_characters_are_compared(self):
+        class KL8E(machine.KL8E):                     # prints the wrong character, nothing else
+            def _print(self, character):
+                super()._print(character ^ 1)
+        # TAD (101); TLS; TSF; JMP .-1; HLT
+        with self.assertRaisesRegex(Divergence, "printed_digest"):
+            self.output_run(KL8E(), [0o7300, 0o1250, 0o6046, 0o6041, 0o5203, HLT], {0o250: [0o0101]})
+
+    def test_punched_characters_are_compared(self):
+        class PC8E(machine.PC8E):
+            def _punch(self, character):
+                super()._punch(character ^ 1)
+        # TAD (101); PLS; PSF; JMP .-1; HLT
+        with self.assertRaisesRegex(Divergence, "punched_digest"):
+            self.output_run(PC8E(), [0o7300, 0o1250, 0o6026, 0o6021, 0o5203, HLT], {0o250: [0o0101]})
+
+    def test_words_written_to_a_pack_are_compared(self):
+        class RK8E(machine.RK8E):
+            def _write_word(self, drive, address, value):
+                super()._write_word(drive, address, value ^ 1)
+        rk8e = RK8E([machine.RK05(machine.blank_rk05_image())])
+        # DLDC (4000: write, drive 0); DLCA (1000); DLAG; DSKP; JMP .-1; HLT
+        with self.assertRaisesRegex(Divergence, "written_digest"):
+            self.output_run(rk8e, [0o7300, 0o1250, 0o6746, 0o1251, 0o6744, 0o6743, 0o6741, 0o5206, HLT],
+                            {0o250: [0o4000, 0o1000]}, dma=machine.DmaArbiter([rk8e]))
 
 
 if __name__ == "__main__":

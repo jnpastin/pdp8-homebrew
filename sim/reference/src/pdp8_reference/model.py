@@ -64,7 +64,7 @@ class Reference:
         self.dma_count = 0             # words completed in the current burst
         self.dma_pending = False       # a DMA word is the next step
         # Timing Architecture §5.1, mode 0: fast FETCH and DEFER, slow EXECUTE, INTERRUPT, DMA, and
-        # auto-index DEFER. Lock-step copies the simulator's table, which the timing ROM gives.
+        # auto-index DEFER. Lock-step keeps this table, so it checks the simulator's timing ROM.
         self.timing = {"FETCH": 1200, "DEFER": 1200, "DEFER_AUTOINDEX": 1400, "EXECUTE": 1400,
                        "INTERRUPT": 1400, "DMA": 1400}
         self.elapsed_ns = 0            # simulated time: the durations of the major states run
