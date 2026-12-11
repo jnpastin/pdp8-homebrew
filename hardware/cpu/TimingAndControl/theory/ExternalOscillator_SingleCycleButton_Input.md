@@ -17,11 +17,11 @@ The signal is then passed through a series of four D flip-flops provided by U15.
 |0|Debounced button signal|First synchronizer stage, it may go metastable|
 |1|FF0-Q|Second stage, at this point the signal is "clean"|
 |2|FF1-Q|Second stage delayed by one cycle, used for edge detection|
-|3|FF1-Q AND FF2-$\overline{\text{Q}}$|High for exactly one cycle after each rising edge|
+|3|FF1-Q AND FF2-/Q|High for exactly one cycle after each rising edge|
 
-The AND of FF1-Q AND FF2-$\overline{\text{Q}}$ is what does the edge detection and limits to one pulse:
+The AND of FF1-Q AND FF2-/Q is what does the edge detection and limits to one pulse:
 
-|T|Input Signal|D0|Q0|D1|Q1|D2|$\overline{\text{Q2}}$|D3|Q3|
+|T|Input Signal|D0|Q0|D1|Q1|D2|/Q2|D3|Q3|
 |---|---|---|---|---|---|---|---|---|---|
 |0|L|L|L|L|L|L|H|L|L|
 |1|H|H|L|L|L|L|H|L|L|
