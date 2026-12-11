@@ -7088,6 +7088,16 @@
 	)
 	(wire
 		(pts
+			(xy 148.59 34.29) (xy 151.13 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73a20806-c059-4d82-836f-52e9bf1237cd")
+	)
+	(wire
+		(pts
 			(xy 113.03 135.89) (xy 111.76 135.89)
 		)
 		(stroke
@@ -8532,6 +8542,17 @@
 				(hide yes)
 			)
 		)
+	)
+	(hierarchical_label "TCLK"
+		(shape output)
+		(at 151.13 34.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4307eee9-9217-4974-95e9-7e8ebc9cc814")
 	)
 	(symbol
 		(lib_id "power:+5V")
