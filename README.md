@@ -43,10 +43,11 @@ Implemented:
 - ROM-generation toolchain: extracts the control specifications from the documentation, generates and validates symbolic control words, and packs them into verified logical control-store images (`tools/rom-generation`, `rom/microcode`)
 - Simulation of the packed control store, in lock-step with an instruction-level reference model, running the DEC MAINDEC-8E diagnostics (`sim/`)
 - Timing budget of every timing state (`tools/timing-budget`)
+- Physical design: cards, CPU division, backplane, and card construction rules (`docs/10`), with the pinout and dimensions still open
 
 Not yet started:
 - Physical ROM image format
-- Front panel, backplane and physical design, verification plan, and implementation plan
+- Front panel, verification plan, and implementation plan
 - Hardware design (`hardware/`)
 
 ---

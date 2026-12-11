@@ -1,0 +1,82 @@
+# Packaging
+
+## 1. Purpose
+
+This document defines the cards that make up the machine, how the CPU is divided among them, how the CPU cards are joined, and where the clock comes from.
+
+---
+
+## 2. Overview
+
+| Card | Holds |
+|---|---|
+| Timing and control | the timing generator, the control store and its shadow copy, the sequencer, and the clock source |
+| Datapath | every register of the 12-bit datapath, the ALU, the rotate and OPR logic, and the skip and zero detection |
+| System interface | the field registers, the interrupt logic, the external-IOT interface, the DMA arbiter, the backplane drivers and receivers for the CPU, and the front-panel connector |
+| Memory | main memory ([Memory](../06-memory/README.md)) |
+| Console serial | the [KL8E-compatible UART controller](../07-io/10-controllers/01-kl8e-uart.md) |
+| Paper tape | the [PC8E-equivalent paper-tape controller](../07-io/10-controllers/02-pc8e-paper-tape.md), on a high-speed serial link |
+| Disk | the [RK8E-equivalent disk controller](../07-io/10-controllers/03-rk8e-storage.md), with CompactFlash storage |
+
+The first three are the CPU cards. They sit in adjacent slots and are joined by the CPU bridge (section 4).
+
+---
+
+## 3. CPU Division
+
+The CPU is divided by function, so that each timed loop stays on one card:
+
+- **Timing and control** produces the control word. The control word reaching its receivers on another card is one crossing, and the [timing budget](../../tools/timing-budget/README.md) already charges it.
+- **Datapath** holds the whole register-to-ALU-to-register loop. A datapath evaluation in a TS never leaves the card, so it pays no crossing.
+- **System interface** holds the CPU's side of the backplane. Signals that leave the CPU already pay a backplane crossing, so placing their logic next to the backplane drivers adds none.
+
+A new path between two CPU cards must be added to the timing budget with its crossing, as a backplane crossing is ([Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget)).
+
+---
+
+## 4. CPU Bridge
+
+The CPU's internal signals ([Class E](../05-buses-and-signals/05-class-e-internal.md)) do not use the backplane. They cross between the CPU cards through the CPU bridge:
+
+- Each CPU card has 0.1-inch box headers on its top edge.
+- The normal connection is a rigid PCB that plugs into the headers of all three cards.
+- The same headers accept a short ribbon cable with a ground on alternate conductors, so that one CPU card can be moved onto an extender card for probing.
+- Each bridge crossing is held to the 5 ns crossing limit of [Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget).
+
+Because the bridge fixes the spacing of the CPU cards, the CPU occupies any three adjacent slots. No slot is reserved for it.
+
+---
+
+## 5. Clock Source
+
+MCLK ([Timing Terminology §2.1](../09-timing/01-terminology.md#21-master-clock-mclk)) is a 20 MHz oscillator on the timing and control card. TCLK is MCLK gated by a clock enable:
+
+- The enable changes only while MCLK is low, so each TCLK pulse is one whole MCLK pulse. The clock mode may therefore change at any time, including while the machine runs, without a partial pulse.
+- Every TCLK period is at least one MCLK period, and every TCLK pulse has MCLK's high time. A slower clock only lengthens setup windows, so every setup path keeps at least its margin at full speed. Paths that depend on minimum delays do not depend on the clock period.
+
+The clock mode is set by two DIP switches:
+
+| Mode | TCLK |
+|---|---|
+| Full speed | every MCLK pulse: 20 MHz |
+| Variable | a phase accumulator passes K of every 256 MCLK pulses: 20 MHz × K / 256, set by eight DIP switches. K = 0 counts as 256. |
+| External | one pulse for each rising edge of the external input |
+| Single step | one pulse for each press of the step button: one TSTEP |
+
+- In variable mode the pulses are spread as evenly as an integer count allows, but their spacing is uniform only when K is a power of two (10, 5, 2.5 MHz, and so on). For K above 128 some periods are still 50 ns, so a variable setting gives a marginal path more time only at K ≤ 128.
+- The external input is a BNC connector for a signal generator, a 555-type timer, or another logic-level source. Jumpers select a 50 Ω termination and AC or DC coupling, and a Schmitt-trigger input receives it. The input is synchronized to MCLK, so it must stay high and low for at least two MCLK periods each: about 5 MHz at most.
+- The step button is a changeover switch debounced by a latch, synchronized like the external input.
+- The mode and K switches are synchronized to MCLK before they take effect, so they too may change at any time.
+- The power-on reset forces full speed, so the shadow copy ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)) takes its normal 7 ms. A jumper lets the shadow copy run in the selected mode instead, for debugging it.
+- Time bases that must keep real time, such as the UART baud clocks, have their own oscillators and do not come from MCLK or TCLK. Their rates do not change when the CPU clock does.
+
+TCLK stays on the timing and control card ([Class C §3.1](../05-buses-and-signals/03-class-c-timing.md#31-cpu-local-timing-signals)). The card buffers it to its own loads, so the gate that forms TCLK drives only the buffers.
+
+---
+
+## 6. Not Yet Defined
+
+- The power-on reset circuit and its supply supervisor
+- The signal assignment of the CPU bridge headers
+- Which controller cards, if any, are combined
+- The front panel, and an optional debugging panel ([Card Construction §6](./03-card-construction.md#6-observability))
