@@ -4613,7 +4613,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HCT175"
+		(property "Value" "74ACT175"
 			(at 103.7433 110.49 0)
 			(effects
 				(font
@@ -5751,7 +5751,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 52.07 44.45 90)
 			(effects
 				(font
@@ -6441,7 +6441,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 52.07 73.66 90)
 			(effects
 				(font
@@ -6510,7 +6510,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74HCT175"
+		(property "Value" "74ACT175"
 			(at 215.5033 110.49 0)
 			(effects
 				(font
