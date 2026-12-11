@@ -6192,7 +6192,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 102.87 144.7799 0)
 			(effects
 				(font
@@ -6627,7 +6627,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 36.83 144.7799 0)
 			(effects
 				(font
@@ -6697,7 +6697,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 71.12 144.7799 0)
 			(effects
 				(font
@@ -6767,7 +6767,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 82.55 144.7799 0)
 			(effects
 				(font
@@ -7468,7 +7468,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 113.03 144.7799 0)
 			(effects
 				(font
@@ -8415,7 +8415,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 92.71 144.7799 0)
 			(effects
 				(font
@@ -8485,7 +8485,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 49.53 144.7799 0)
 			(effects
 				(font
@@ -9608,7 +9608,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 60.96 144.7799 0)
 			(effects
 				(font
