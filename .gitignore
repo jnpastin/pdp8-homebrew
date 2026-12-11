@@ -20,3 +20,10 @@ Thumbs.db
 #Documentation rollups
 complete*.md
 handoff.md
+
+
+#KiCad internal
+*-backups
+*.lck
+_autosave*
+fp-info-cache
