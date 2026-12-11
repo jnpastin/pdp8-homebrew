@@ -8,7 +8,7 @@
 		(title "PDP-8/JNP - Timing and Control")
 	)
 	(lib_symbols
-		(symbol "74xx:74HC14"
+		(symbol "74xx:74ACT08"
 			(pin_names
 				(offset 1.016)
 			)
@@ -23,7 +23,7 @@
 					)
 				)
 			)
-			(property "Value" "74HC14"
+			(property "Value" "74ACT08"
 				(at 0 -1.27 0)
 				(effects
 					(font
@@ -40,592 +40,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Hex inverter schmitt trigger"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "HCMOS not inverter"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "DIP*W7.62mm*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "74HC14_1_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_1_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_2_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_2_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_3_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_3_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_4_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_4_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_5_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_5_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_6_0"
-				(polyline
-					(pts
-						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_6_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "74HC14_7_0"
-				(pin power_in line
-					(at 0 12.7 270)
-					(length 5.08)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "74HC14_7_1"
-				(rectangle
-					(start -5.08 7.62)
-					(end 5.08 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "74xx:74HCT08"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "74HCT08"
-				(at 0 -1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hct08.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act08.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -669,7 +84,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "74HCT08_1_1"
+			(symbol "74ACT08_1_1"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -749,7 +164,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_1_2"
+			(symbol "74ACT08_1_2"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -879,7 +294,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_2_1"
+			(symbol "74ACT08_2_1"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -959,7 +374,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_2_2"
+			(symbol "74ACT08_2_2"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -1089,7 +504,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_3_1"
+			(symbol "74ACT08_3_1"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -1169,7 +584,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_3_2"
+			(symbol "74ACT08_3_2"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -1299,7 +714,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_4_1"
+			(symbol "74ACT08_4_1"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -1379,7 +794,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_4_2"
+			(symbol "74ACT08_4_2"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -1509,7 +924,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_5_0"
+			(symbol "74ACT08_5_0"
 				(pin power_in line
 					(at 0 12.7 270)
 					(length 5.08)
@@ -1547,7 +962,7 @@
 					)
 				)
 			)
-			(symbol "74HCT08_5_1"
+			(symbol "74ACT08_5_1"
 				(rectangle
 					(start -5.08 7.62)
 					(end 5.08 -7.62)
@@ -1562,7 +977,592 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "74xx:74HCT175"
+		(symbol "74xx:74ACT14"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74ACT14"
+				(at 0 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act14.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Hex inverter schmitt trigger"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "HCMOS not inverter"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "74ACT14_1_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_1_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_2_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_2_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_3_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_3_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_4_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_4_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_5_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_5_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_6_0"
+				(polyline
+					(pts
+						(xy -3.81 3.81) (xy -3.81 -3.81) (xy 3.81 0) (xy -3.81 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_6_1"
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -0.635 -1.27) (xy -0.635 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -1.27) (xy -1.905 1.27) (xy -0.635 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "74ACT14_7_0"
+				(pin power_in line
+					(at 0 12.7 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74ACT14_7_1"
+				(rectangle
+					(start -5.08 7.62)
+					(end 5.08 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "74xx:74ACT175"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1577,7 +1577,7 @@
 					)
 				)
 			)
-			(property "Value" "74HCT175"
+			(property "Value" "74ACT175"
 				(at -7.62 -16.51 0)
 				(effects
 					(font
@@ -1594,7 +1594,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74hct175.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act175.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1638,7 +1638,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "74HCT175_1_0"
+			(symbol "74ACT175_1_0"
 				(pin input line
 					(at -12.7 10.16 0)
 					(length 5.08)
@@ -1928,7 +1928,7 @@
 					)
 				)
 			)
-			(symbol "74HCT175_1_1"
+			(symbol "74ACT175_1_1"
 				(rectangle
 					(start -7.62 12.7)
 					(end 7.62 -15.24)
@@ -2814,8 +2814,8 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "SW"
-				(at 0 5.08 0)
+			(property "Reference" "SW3"
+				(at 0 8.89 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -2823,7 +2823,7 @@
 				)
 			)
 			(property "Value" "SW_Push_SPDT"
-				(at 0 -5.08 0)
+				(at 0 6.35 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -2942,7 +2942,7 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
-					(name "B"
+					(name "COM"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2960,7 +2960,7 @@
 				(pin passive line
 					(at 5.08 2.54 180)
 					(length 2.54)
-					(name "A"
+					(name "NC"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2978,7 +2978,7 @@
 				(pin passive line
 					(at 5.08 -2.54 180)
 					(length 2.54)
-					(name "C"
+					(name "NO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4412,11 +4412,12 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 196.85 30.48 0)
+			(at 199.39 34.2899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4478,11 +4479,12 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 101.6 78.74 0)
+			(at 104.14 82.5499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4525,110 +4527,6 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HCT08")
-		(at 87.63 163.83 0)
-		(mirror y)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "28d314ff-6b69-4350-8d6b-ce951d864510")
-		(property "Reference" "U5"
-			(at 87.6383 154.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74HCT08"
-			(at 87.6383 157.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hct08.pdf"
-			(at 87.63 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Quad And2"
-			(at 87.63 163.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "0b68f804-ae7e-44f7-b983-e5e02fbfbe00")
-		)
-		(pin "1"
-			(uuid "5d2ecbdb-2cf3-479d-8907-31a23ea39aab")
-		)
-		(pin "4"
-			(uuid "67aea215-b077-4d3d-b0e7-d89d9cb96760")
-		)
-		(pin "5"
-			(uuid "6fb5593b-34db-49b2-9229-be2e83eb056d")
-		)
-		(pin "6"
-			(uuid "92fd4f76-687d-4cac-8e77-c4ca73c8ba57")
-		)
-		(pin "9"
-			(uuid "dff41080-6614-4b88-bfc1-974cb4047220")
-		)
-		(pin "10"
-			(uuid "a54a200e-cda9-4105-b44d-ba79643b0da8")
-		)
-		(pin "8"
-			(uuid "781a8cc6-2189-441e-a50b-6cc1e7963ada")
-		)
-		(pin "12"
-			(uuid "f737a928-261f-4700-8819-5d76c6237687")
-		)
-		(pin "13"
-			(uuid "8cd573a5-a61d-44fc-8a61-e348c6a08918")
-		)
-		(pin "11"
-			(uuid "17a2308f-c170-4211-805d-ebacfc484363")
-		)
-		(pin "14"
-			(uuid "46a4810f-d30c-413b-a17b-618451f6f0ce")
-		)
-		(pin "7"
-			(uuid "d5f1b15f-4be3-4f9d-bf6b-b844fbd86434")
-		)
-		(pin "3"
-			(uuid "e794bd62-f14a-40da-867d-edf6d979ad33")
-		)
-		(instances
-			(project "TimingAndControl"
-				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
-					(reference "U5")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 101.6 148.59 0)
 		(mirror y)
@@ -4649,11 +4547,12 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 101.6 153.67 0)
+			(at 104.14 149.8599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -4696,7 +4595,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HCT175")
+		(lib_id "74xx:74ACT175")
 		(at 101.6 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4732,7 +4631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74hct175.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act175.pdf"
 			(at 101.6 125.73 0)
 			(effects
 				(font
@@ -4808,6 +4707,111 @@
 		)
 	)
 	(symbol
+		(lib_id "74xx:74ACT08")
+		(at 87.63 163.83 0)
+		(mirror y)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "33d79d99-14f8-4c63-90f4-7c21a883e5a8")
+		(property "Reference" "U3"
+			(at 87.6383 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74ACT08"
+			(at 87.6383 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act08.pdf"
+			(at 87.63 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Quad And2"
+			(at 87.63 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "d0a613a3-7442-440c-b042-6697a1ffecff")
+		)
+		(pin "2"
+			(uuid "ac9b33b7-5f94-45e6-935f-859ae7c18739")
+		)
+		(pin "1"
+			(uuid "ea56d426-4bba-4469-8400-d08298c8d3b4")
+		)
+		(pin "3"
+			(uuid "d8c29753-de90-484b-809e-9279861c05c5")
+		)
+		(pin "5"
+			(uuid "bb090176-eee1-445d-8a7c-fbab42677a66")
+		)
+		(pin "6"
+			(uuid "1d47e31b-464d-4f05-b65b-1bce52ae688b")
+		)
+		(pin "9"
+			(uuid "f76d2132-1c36-4e4d-a610-02c6107fdb84")
+		)
+		(pin "10"
+			(uuid "4a99b800-6bfb-4abb-8ca9-d11331bce1d9")
+		)
+		(pin "8"
+			(uuid "c85fad35-96d9-4faf-bc09-ba0552c97db1")
+		)
+		(pin "12"
+			(uuid "8759f40a-29e0-4c6e-a84c-e89934c6b299")
+		)
+		(pin "13"
+			(uuid "39ea6250-81f5-47c7-b578-e5b1de77481d")
+		)
+		(pin "11"
+			(uuid "dafb65a5-435e-41c3-bba6-8952ce73a4f4")
+		)
+		(pin "14"
+			(uuid "3370c3a9-4b72-4856-9b0e-1336a5ef53b6")
+		)
+		(pin "7"
+			(uuid "1feb18f8-8ec4-4123-b222-e3d7ac8b0cc6")
+		)
+		(instances
+			(project "TimingAndControl"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
+					(reference "U3")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 29.21 66.04 0)
 		(mirror y)
@@ -4828,11 +4832,12 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 29.21 71.12 0)
+			(at 31.75 67.3099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -4943,13 +4948,14 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HC14")
+		(lib_id "74xx:74ACT14")
 		(at 162.56 77.47 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "37b56620-fe92-4c53-83dd-ef992704ed33")
 		(property "Reference" "U6"
 			(at 162.56 68.58 0)
@@ -4959,7 +4965,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC14"
+		(property "Value" "74ACT14"
 			(at 162.56 71.12 0)
 			(effects
 				(font
@@ -4976,7 +4982,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act14.pdf"
 			(at 162.56 77.47 0)
 			(effects
 				(font
@@ -5201,11 +5207,12 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 196.85 78.74 0)
+			(at 199.39 74.9299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5256,6 +5263,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "5176629d-2cd0-4033-a630-f1d7f8acd657")
 		(property "Reference" "R16"
 			(at 194.31 63.4999 0)
@@ -5336,7 +5344,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 181.61 52.07 90)
 			(effects
 				(font
@@ -5534,6 +5542,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "70a2f2c2-3ccb-4922-999b-5d5046943f3d")
 		(property "Reference" "#PWR080"
 			(at 64.77 140.97 0)
@@ -5545,7 +5554,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 61.214 135.89 0)
+			(at 64.77 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5677,11 +5686,12 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 229.87 69.85 0)
+			(at 232.41 66.0399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5863,7 +5873,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HC14")
+		(lib_id "74xx:74ACT14")
 		(at 161.29 55.88 0)
 		(mirror y)
 		(unit 1)
@@ -5871,6 +5881,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "a3fb582a-80b8-4fd7-b584-be8778ca624e")
 		(property "Reference" "U6"
 			(at 161.29 46.99 0)
@@ -5880,7 +5891,7 @@
 				)
 			)
 		)
-		(property "Value" "74HC14"
+		(property "Value" "74ACT14"
 			(at 161.29 49.53 0)
 			(effects
 				(font
@@ -5897,7 +5908,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74HC14"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act14.pdf"
 			(at 161.29 55.88 0)
 			(effects
 				(font
@@ -5987,11 +5998,12 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 153.67 0)
+			(at 215.9 149.8599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -6053,11 +6065,12 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 41.91 40.64 0)
+			(at 44.45 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6107,6 +6120,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "b7fbed92-49b4-4abe-9909-5a57c0dee73f")
 		(property "Reference" "#PWR081"
 			(at 176.53 140.97 0)
@@ -6118,7 +6132,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 172.974 135.89 0)
+			(at 176.53 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6173,9 +6187,10 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "c0ba19d4-c72b-485a-b18a-062a392f1d45")
 		(property "Reference" "U4"
-			(at 68.326 52.832 0)
+			(at 68.58 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6183,7 +6198,7 @@
 			)
 		)
 		(property "Value" "74LS279"
-			(at 68.326 55.372 0)
+			(at 68.58 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6294,11 +6309,12 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 43.18 71.12 0)
+			(at 45.72 74.9299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6360,11 +6376,12 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 213.36 78.74 0)
+			(at 215.9 82.5499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6475,7 +6492,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HCT175")
+		(lib_id "74xx:74ACT175")
 		(at 213.36 125.73 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6511,7 +6528,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74hct175.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act175.pdf"
 			(at 213.36 125.73 0)
 			(effects
 				(font
@@ -6587,7 +6604,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74HCT08")
+		(lib_id "74xx:74ACT08")
 		(at 199.39 163.83 0)
 		(mirror y)
 		(unit 2)
@@ -6595,6 +6612,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "f9855337-eb78-4252-93f0-065020c43c3f")
 		(property "Reference" "U3"
 			(at 199.3983 154.94 0)
@@ -6604,7 +6622,7 @@
 				)
 			)
 		)
-		(property "Value" "74HCT08"
+		(property "Value" "74ACT08"
 			(at 199.3983 157.48 0)
 			(effects
 				(font
@@ -6621,7 +6639,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hct08.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act08.pdf"
 			(at 199.39 163.83 0)
 			(effects
 				(font
