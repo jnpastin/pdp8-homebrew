@@ -24,8 +24,9 @@ Before editing, read the [Documentation Conventions](./00-overview/97-documentat
 - `07-io` - I/O system definition
 - `08-interrupts-and-skip` - Interrupt and skip behavior
 - `09-timing` - Clocking and timing model
+- `10-physical-design` - Cards, backplane, and card construction
 
-The front panel, the backplane and physical design, verification, and the implementation plan are not yet written; their sections will be added when they are.
+The front panel, verification, and the implementation plan are not yet written; their sections will be added when they are.
 
 ### 2.1 Reading Order
 
@@ -38,7 +39,7 @@ To learn the machine, read in this order:
 5. [Control](./04-control/README.md): how the control store selects each control word
 6. [Timing](./09-timing/README.md): TSTEP, TS, and TP, and how they commit state
 
-Then, as needed: [buses and signals](./05-buses-and-signals/README.md), [memory](./06-memory/README.md), [I/O](./07-io/README.md), and [interrupts and skips](./08-interrupts-and-skip/README.md).
+Then, as needed: [buses and signals](./05-buses-and-signals/README.md), [memory](./06-memory/README.md), [I/O](./07-io/README.md), [interrupts and skips](./08-interrupts-and-skip/README.md), and [physical design](./10-physical-design/README.md).
 
 ---
 

@@ -40,7 +40,7 @@ The system aims to achieve:
 ## 4. System Components (Planned)
 
 - CPU (may span multiple boards)
-- Memory subsystem (SRAM)
+- Memory subsystem
 - I/O subsystem (serial console, paper tape)
 - Front panel interface
 - Backplane interconnect
@@ -79,10 +79,11 @@ Also defined:
 - Memory subsystem ([06-memory](../06-memory/README.md))
 - I/O subsystem: the external-IOT interface, DMA and its arbitration, and the KL8E, PC8E, and RK8E controllers ([07-io](../07-io/README.md))
 - Interrupt and skip coordination ([08-interrupts-and-skip](../08-interrupts-and-skip/README.md))
+- Physical design: the cards, the CPU bridge, the clock source, the backplane, and card construction ([10-physical-design](../10-physical-design/README.md))
 
 Not yet defined:
 - Front panel
-- Backplane and physical design, beyond the limits the timing budget sets
+- The backplane pinout, slot count, and card dimensions ([10-physical-design](../10-physical-design/README.md) lists what remains)
 - Verification and implementation plans
 
 ---
@@ -92,7 +93,7 @@ Not yet defined:
 The following areas must be defined before hardware design begins:
 
 - Front panel design
-- Backplane, connectors, and physical layout
+- Backplane pinout
 
 ---
 

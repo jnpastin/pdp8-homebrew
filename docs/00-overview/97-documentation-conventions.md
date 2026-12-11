@@ -29,7 +29,8 @@ The main danger is that the extractors read ordinary Markdown. A sentence, a bol
 | `07-io` | The contracts with controllers and the DMA arbiter | Controller implementation |
 | `08-interrupts-and-skip` | How interrupts and skips work across the sections above | New register, instruction, or signal definitions |
 | `09-timing` | When events happen, and how long they take | What the events do |
-| later sections, when written | Panel, physical design, verification, plan | Architecture |
+| `10-physical-design` | How the machine is built: the cards, the backplane, and the rules every card follows | Which signals cross a boundary, or timing limits |
+| later sections, when written | Panel, verification, plan | Architecture |
 
 ### 2.2 Authority
 

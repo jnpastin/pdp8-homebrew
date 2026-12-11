@@ -14,8 +14,8 @@ All other timing documents must use these terms consistently.
 
 Primary system clock source.
 
-- May be variable frequency
-- May be externally provided or internally generated
+- A 20 MHz oscillator on the timing and control card
+- Every slower or external clock is derived from it as an enable, not as a separate clock
 
 ---
 
@@ -23,10 +23,10 @@ Primary system clock source.
 
 Clock that drives the CPU timing sequence.
 
-- Derived from MCLK
+- MCLK gated by a clock enable that changes only while MCLK is low, so each TCLK pulse is one whole MCLK pulse
 - All timing progression occurs on TCLK
 
-Note: TCLK is 20 MHz ([Timing Architecture §5.1](./02-timing-architecture.md#51-structure)). How it is derived from MCLK (the MCLK source and the division ratio) is not yet defined.
+Note: TCLK is 20 MHz in normal running ([Timing Architecture §5.1](./02-timing-architecture.md#51-structure)). For debugging, the clock enable can pass fewer MCLK pulses: a variable fraction of them, one per edge of an external input, or one per press of a step button ([Packaging §5](../10-physical-design/01-packaging.md#5-clock-source)).
 
 ---
 
