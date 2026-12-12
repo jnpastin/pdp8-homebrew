@@ -2806,6 +2806,156 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:BAT85"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BAT85"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?35*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "BAT85_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BAT85_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Switch:SW_Push_SPDT"
 			(pin_names
 				(offset 0)
@@ -3272,6 +3422,12 @@
 		(uuid "b404abb3-80d0-4738-9624-3ee74a5e471f")
 	)
 	(junction
+		(at 172.72 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b81ec0b3-8a41-480b-9990-c9bddf2f4bdd")
+	)
+	(junction
 		(at 213.36 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3317,7 +3473,17 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 77.47) (xy 182.88 115.57)
+			(xy 172.72 35.56) (xy 172.72 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00e95d56-1d81-485d-864f-683c984fd657")
+	)
+	(wire
+		(pts
+			(xy 182.88 91.44) (xy 182.88 115.57)
 		)
 		(stroke
 			(width 0)
@@ -3387,6 +3553,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 55.88) (xy 172.72 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "104e8be7-055d-46f9-970c-581faf0d3fb3")
+	)
+	(wire
+		(pts
 			(xy 95.25 166.37) (xy 133.35 166.37)
 		)
 		(stroke
@@ -3434,6 +3610,16 @@
 			(type default)
 		)
 		(uuid "17a36ae7-72bf-4fee-838b-f23e23d8965f")
+	)
+	(wire
+		(pts
+			(xy 172.72 68.58) (xy 172.72 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a168f81-44fd-4841-a13c-fd79183464c2")
 	)
 	(wire
 		(pts
@@ -3547,7 +3733,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 55.88) (xy 177.8 55.88)
+			(xy 168.91 55.88) (xy 172.72 55.88)
 		)
 		(stroke
 			(width 0)
@@ -3747,7 +3933,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 55.88) (xy 146.05 77.47)
+			(xy 146.05 55.88) (xy 146.05 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3807,7 +3993,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 77.47) (xy 154.94 77.47)
+			(xy 146.05 91.44) (xy 154.94 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3847,6 +4033,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 55.88) (xy 177.8 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d690f7b-4ffb-4ff1-a993-904703bb19ef")
+	)
+	(wire
+		(pts
 			(xy 105.41 86.36) (xy 101.6 86.36)
 		)
 		(stroke
@@ -3867,7 +4063,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 77.47) (xy 182.88 77.47)
+			(xy 170.18 91.44) (xy 182.88 91.44)
 		)
 		(stroke
 			(width 0)
@@ -4245,6 +4441,16 @@
 		)
 		(uuid "ff000c5a-6fc4-4073-87df-71f17b3e521b")
 	)
+	(wire
+		(pts
+			(xy 172.72 46.99) (xy 172.72 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fffaca53-f2ba-456a-88f0-01a01e5119d9")
+	)
 	(hierarchical_label "M2_TERM_EN"
 		(shape input)
 		(at 226.06 44.45 0)
@@ -4454,6 +4660,76 @@
 			(project "TimingAndControl"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
 					(reference "#PWR070")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:BAT85")
+		(at 172.72 64.77 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "254e589c-4ec7-462b-b508-3ed7280ca2f7")
+		(property "Reference" "D1"
+			(at 175.26 63.8174 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "BAT85"
+			(at 175.26 66.3574 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 177.165 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+			(at 172.72 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+			(at 172.72 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ca3d92dd-c4a3-4a6e-b9ff-ff952655868d")
+		)
+		(pin "2"
+			(uuid "d697043e-f028-4737-9e3e-aecdf4cadb0b")
+		)
+		(instances
+			(project ""
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -4880,25 +5156,94 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 212.09 55.88 90)
+		(lib_id "Diode:BAT85")
+		(at 172.72 43.18 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
+		(uuid "34c4c6d8-f42a-46b1-999d-126871278149")
+		(property "Reference" "D2"
+			(at 175.26 41.5924 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BAT85"
+			(at 175.26 44.1324 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 168.275 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT85.pdf"
+			(at 172.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "30V 0.2A Schottky barrier single diode, DO-35"
+			(at 172.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "19c4b53e-8a35-472c-9b3f-7eee548d8277")
+		)
+		(pin "2"
+			(uuid "3bed2fc4-2157-45e4-9d8f-a8d4b46577f9")
+		)
+		(instances
+			(project "TimingAndControl"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 212.09 55.88 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
 		(uuid "3736fce9-1f85-48c9-9479-a8f47d615515")
 		(property "Reference" "C16"
-			(at 212.09 48.26 90)
+			(at 211.836 61.976 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "22u X7R"
-			(at 212.09 50.8 90)
+		(property "Value" "22u X7R 25V"
+			(at 211.836 64.516 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4906,7 +5251,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 54.9148 0)
+			(at 208.28 56.8452 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4949,7 +5294,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74ACT14")
-		(at 162.56 77.47 0)
+		(at 162.56 91.44 0)
 		(unit 2)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4958,7 +5303,7 @@
 		(fields_autoplaced yes)
 		(uuid "37b56620-fe92-4c53-83dd-ef992704ed33")
 		(property "Reference" "U6"
-			(at 162.56 68.58 0)
+			(at 162.56 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4966,7 +5311,7 @@
 			)
 		)
 		(property "Value" "74ACT14"
-			(at 162.56 71.12 0)
+			(at 162.56 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4974,7 +5319,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 162.56 77.47 0)
+			(at 162.56 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4983,7 +5328,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act14.pdf"
-			(at 162.56 77.47 0)
+			(at 162.56 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4992,7 +5337,7 @@
 			)
 		)
 		(property "Description" "Hex inverter schmitt trigger"
-			(at 162.56 77.47 0)
+			(at 162.56 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5796,6 +6141,140 @@
 			(project "TimingAndControl"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
 					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 172.72 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8a61b24d-b8f1-4cf5-98c5-7f45e0f383b4")
+		(property "Reference" "#PWR0104"
+			(at 172.72 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 74.9299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 172.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5eeb3f7e-0587-40cf-b0ce-a3d1d2cf2b3c")
+		)
+		(instances
+			(project "TimingAndControl"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
+					(reference "#PWR0104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 172.72 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "91f16efc-34f2-41a2-97d1-3c8c7ae83c1c")
+		(property "Reference" "#PWR0105"
+			(at 172.72 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 175.26 34.2899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 172.72 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9aa9e519-102a-44ad-8b88-a543982cc9e6")
+		)
+		(instances
+			(project "TimingAndControl"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/b513e5ad-8d7b-41d3-9a7c-39783bb6b909/260120d1-0f83-42ae-aa26-bafc81545330"
+					(reference "#PWR0105")
 					(unit 1)
 				)
 			)
