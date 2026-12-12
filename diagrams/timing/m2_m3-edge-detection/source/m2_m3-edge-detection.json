@@ -1,0 +1,41 @@
+{signal: 
+ [
+  {name: 'MCLK - 20MHz', wave: 'p.........'},
+  {name: 'Input Signal', wave: '0..1.........0......', period: 0.5},
+  {},
+  ['Flip-flops',
+   ['FF0',
+    {name: 'D0', wave: '0..1.........0......', period: 0.5},
+    {name: 'Q0', wave: '0.1....0..'}
+   ],
+   ['FF1',
+    {name: 'D1', wave: '0.1....0..' },
+    {name: 'Q1', wave: '0..1....0.', over: '0.....2.'}
+   ],
+   ['FF2',
+    {name: 'D2', wave: '0..1....0.' },
+    {name: '/Q2', wave: '1...0....1', over: '0.....2.'}
+   ],
+   ['FF3',
+    {name: 'D3', wave: '0..10.....', over: '0.....3.'},
+    {name: 'Q3', wave: '0...10....'}
+   ],
+  ],
+  {name: 'M3_TCLK_EN', wave: '0...10....'},
+  {name: 'ENABLE',   wave: '0........1.0........', period:0.5},
+  {name: 'TCLK',             wave: '0.........10........', period: 0.5},
+ ],
+ head:{
+  text:'Edge Detection',
+  tick:0,
+  every:1
+ },
+ foot:{
+  text: ['tspan',
+    ['tspan', {style: 'fill:red'}, 'Red'], ': AND inputs   ',
+    ['tspan', {style: 'fill:limegreen'}, 'Green'], ': AND output   ',
+    ['tspan', {class: 'muted'}, 'ENABLE and TCLK are on the Oscillators sheet']
+  ],
+ },
+ config: {hscale: 2},
+}

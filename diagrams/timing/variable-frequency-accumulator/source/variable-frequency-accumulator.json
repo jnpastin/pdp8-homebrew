@@ -1,0 +1,18 @@
+{signal: [
+  {name: 'MCLK', wave: 'p...........'},
+  {name: 'K (U11)', wave: '============', data: ['213','213','213','213','213','213','213','213','213','213','213','213']},
+  {name: 'Accumulator (U14)', wave: '============', data: ['0','213','170','127','84','41','254','211','168','125','82','39']},
+  {name: 'M1_TCLK_EN (U12-C4)', wave: '01...01....0',under:'.....40....4'}, 
+ ],
+ head:{
+  text: 'Variable Frequency Accumulator',
+  tick: 0
+ },
+ foot:{
+  text:['tspan',
+   'M1_TCLK_EN is the ',
+   ['tspan',{'font-style':'italic', 'font-weight':'bold'},'Carry Out'],
+   ' of the 8-bit adder'
+  ]
+ }
+}

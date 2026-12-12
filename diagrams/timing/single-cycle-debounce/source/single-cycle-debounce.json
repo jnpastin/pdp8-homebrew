@@ -1,0 +1,20 @@
+{signal: 
+ [
+  ['Press',
+   {name: 'NC Contact (/R)', wave: '0......10111.................', period: 0.25},
+   {name: 'NO Contact (/S)', wave: '1..............01000.........', period: 0.25},
+   {name: 'Latch Output (Q)',   wave: '0..............1.............', period: 0.25},
+  ],
+  {},  {},  {},
+  ['Release',
+   {name: 'NC Contact (/R)', wave: '1..............01000.........', period: 0.25},
+   {name: 'NO Contact (/S)', wave: '0......10111.................', period: 0.25},
+   {name: 'Latch Output (Q)',   wave: '1..............0.............', period: 0.25},
+  ]
+
+ ],
+ head:{
+  text:'Switch Debounce',
+ },
+  config: {hscale: 2},
+}
