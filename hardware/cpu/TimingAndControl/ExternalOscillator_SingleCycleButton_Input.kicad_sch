@@ -4668,15 +4668,15 @@
 	(symbol
 		(lib_id "Diode:BAT85")
 		(at 172.72 64.77 90)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "254e589c-4ec7-462b-b508-3ed7280ca2f7")
 		(property "Reference" "D1"
-			(at 175.26 63.8174 90)
+			(at 175.26 65.7226 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4685,7 +4685,7 @@
 			)
 		)
 		(property "Value" "BAT85"
-			(at 175.26 66.3574 90)
+			(at 175.26 63.1826 90)
 			(effects
 				(font
 					(size 1.27 1.27)

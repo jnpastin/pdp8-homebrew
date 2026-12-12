@@ -9228,7 +9228,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "50"
+		(property "Value" "50 1W"
 			(at 114.3 181.6099 0)
 			(effects
 				(font
@@ -12005,7 +12005,7 @@
 				(justify left)
 			)
 		)
-		(pin "M0_K0" output
+		(pin "M1_K0" output
 			(at 199.39 54.61 180)
 			(uuid "10aa8fd9-995f-4ee8-889d-58b69f25f4b2")
 			(effects
