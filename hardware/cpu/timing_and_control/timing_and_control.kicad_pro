@@ -250,7 +250,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "TimingAndControl.kicad_pro",
+    "filename": "timing_and_control.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -474,12 +474,16 @@
       "Root"
     ],
     [
-      "b513e5ad-8d7b-41d3-9a7c-39783bb6b909",
-      "Oscillators"
+      "86635d98-8c29-46c2-80aa-5a87e3967f42",
+      "Timing"
+    ],
+    [
+      "af2f7336-36a0-460b-b687-7c00349fd29a",
+      "Clock Generation"
     ],
     [
       "4bc3f713-596e-4aff-9718-67b0d24bbff6",
-      "20 MHz & Variable Frequency Oscillators"
+      "Variable Frequency Oscillator"
     ],
     [
       "260120d1-0f83-42ae-aa26-bafc81545330",

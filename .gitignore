@@ -26,4 +26,5 @@ handoff.md
 *-backups
 *.lck
 _autosave*
+\#auto_saved_files#
 fp-info-cache

@@ -35,7 +35,7 @@ Sockets let any DIP be replaced or moved between cards during bring-up, and let 
 
 ## 5. Decoupling
 
-- Every chip has a 0.1 µF capacitor placed tight against its power pins.
+- Every chip has a 0.1 µF capacitor placed tight against its power pins, unless the manufacturer's datasheet specifies a different value.
 - Every card has bulk capacitance where power enters it.
 
 DIP packages put power and ground on corner pins with long leads, so fast outputs switching together, such as a 12-bit register or bus driver, move the chip's internal ground. Close decoupling is the first defense against this ground bounce. Small series resistors on bus-driver outputs are the second, where a card needs them.

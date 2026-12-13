@@ -1,4 +1,4 @@
-{signal: 
+{signal:
  [
   {name: 'MCLK - 20MHz', wave: 'p.........'},
   {name: 'Input Signal', wave: '0..1.........0......', period: 0.5},
@@ -22,8 +22,6 @@
    ],
   ],
   {name: 'M3_TCLK_EN', wave: '0...10....'},
-  {name: 'ENABLE',   wave: '0........1.0........', period:0.5},
-  {name: 'TCLK',             wave: '0.........10........', period: 0.5},
  ],
  head:{
   text:'Edge Detection',
@@ -33,8 +31,7 @@
  foot:{
   text: ['tspan',
     ['tspan', {style: 'fill:red'}, 'Red'], ': AND inputs   ',
-    ['tspan', {style: 'fill:limegreen'}, 'Green'], ': AND output   ',
-    ['tspan', {class: 'muted'}, 'ENABLE and TCLK are on the Oscillators sheet']
+    ['tspan', {style: 'fill:limegreen'}, 'Green'], ': AND output   '
   ],
  },
  config: {hscale: 2},
