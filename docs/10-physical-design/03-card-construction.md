@@ -28,6 +28,8 @@ This document defines the rules every card follows: board construction, componen
 - A part not available in DIP may be surface mount, in a package that can be hand soldered easily: SOIC or SOJ (1.27 mm pitch). A part available only in a finer package needs a reason.
 - Every DIP is in a socket.
 - A surface-mount part is soldered either directly to the card or to an adapter board whose pins fit a DIP socket.
+- Unless marked otherwise on the schematic, resistor values are in ohms and resistors are rated 1/4 W.
+- Unless marked otherwise on the schematic, capacitor values are in farads, non-polarized capacitors are ceramic, and polarized capacitors are aluminum electrolytic.
 
 Sockets let any DIP be replaced or moved between cards during bring-up, and let the control-store EEPROMs be removed for reprogramming. A DIP soldered into a multilayer board is hard to remove without damage. A surface-mount part comes off with much less risk, so it needs a socket only where it must be swapped often.
 

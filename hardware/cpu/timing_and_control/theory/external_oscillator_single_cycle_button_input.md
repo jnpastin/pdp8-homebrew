@@ -20,7 +20,7 @@ This sheet contains two independent blocks.  Both provide the interface and inpu
 
 ### 3.1 Single Cycle Push Button
 
-The goal of this input is to allow one MCLK clock cycle for each press of the button.  An SPDT pushbutton is the physical input, with its common contact grounded and both the NO and NC contacts pulled up to Vcc.  U4B is an SR latch that is used to debounce the signal from the button.  By having the NC contact connected to the reset line and the NO contact connected to the set line, the latch will set on push and reset on release.
+The goal of this input is to allow one MCLK cycle for each press of the button.  An SPDT pushbutton is the physical input, with its common contact grounded and both the NO and NC contacts pulled up to Vcc.  U4B is an SR latch that is used to debounce the signal from the button.  By having the NC contact connected to the reset line and the NO contact connected to the set line, the latch will set on push and reset on release.
 
 The contact that is breaking may chatter, and the contact that is making will bounce.  Each bounce only repeats the set or reset that the latch already holds, and while the button is between contacts both inputs are high and the latch holds its state.  The latch output therefore changes exactly once per press and once per release:
 
@@ -39,11 +39,11 @@ The AND of FF1-Q and FF2-/Q is what does the edge detection and limits the outpu
 
 ![Edge detection](../../../../diagrams/timing/m2_m3-edge-detection/export/m2_m3-edge-detection.png)
 
-The result is that the rising edge of the button press propagates through the flip-flops, and at T=4 a single 50 ns pulse is generated on the mode 3 enable line (M3_TCLK_EN)
+The result is that the rising edge of the button press propagates through the flip-flops, and at T=4 a single 50 ns pulse is generated on the mode 3 enable line (M3_TCLK_EN).
 
 ### 3.2 External Oscillator Input
 
-This input takes an external signal and uses it to allow one MCLK clock cycle per external clock cycle.  The input can be configured with or without 50 Ω termination, and it can be AC or DC coupled.  These functions are controlled by switches 3 & 2 in SW1 on the Clock Generation sheet.  Closing switch 3 adds in the 50 Ω termination resistor (R3) shown on the Clock Generation sheet.  The resistor is sized to accommodate the accidental injection of logic level signals without damaging the circuit.  The resistor must be physically close to the connector on the board, with a relatively short path.
+This input takes an external signal and uses it to allow one MCLK cycle per external clock cycle.  The input can be configured with or without 50 Ω termination, and it can be AC or DC coupled.  These functions are controlled by switches 3 & 2 in SW1 on the Clock Generation sheet.  Closing switch 3 adds in the 50 Ω termination resistor (R3) shown on the Clock Generation sheet.  The resistor is sized to accommodate the accidental injection of logic level signals without damaging the circuit.  The resistor must be physically close to the connector on the board, with a relatively short path.
 
 AC/DC coupling is controlled by switch 2.  AC coupling is provided by C11, with R5 & R8 providing a DC bias of 1.47 V to ensure that an AC coupled signal is centered within the hysteresis provided by the Schmitt trigger in U6.  When switch 2 is closed, the input signal bypasses C11, yielding DC coupling.  The bias resistors yield ~106 kΩ, which adds negligible load to any given source.
 
