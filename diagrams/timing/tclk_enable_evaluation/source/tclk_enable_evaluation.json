@@ -1,0 +1,21 @@
+{signal: [
+  {name: 'MCLK', wave: 'p.............'},
+  ['S1',
+   {name: 'Switch 4', wave:'01...0...1....'},
+   {name: 'FF0-Q (U13B)', wave:'0.1...0...1...'},
+   {name: 'FF1-Q (U13A)', wave:'0..1...0...1..'},
+  ],
+  {},
+  ['S0',
+   {name: 'Switch 5', wave:'0.1.......0...'},
+   {name: 'FF0-Q (U12B)', wave:'0..1.......0..'},
+   {name: 'FF1-Q (U12A)', wave:'0...1.......0.'},
+  ],
+  {name: 'Mode', wave:'=..==..=...==.', data:['0','2','3','1','3','2']}
+ ],
+ head:{
+  text: 'Mode Select Evaluation',
+  tick: 0
+ },
+ foot:{ text:'S1 is the MSB, S0 is the LSB; Switch N wave high = switch closed'}
+}

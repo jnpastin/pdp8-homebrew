@@ -4,4 +4,5 @@ One document per schematic sheet of [timing_and_control.pdf](../timing_and_contr
 
 1. [Variable Frequency Oscillator](variable_frequency_oscillator.md): the variable frequency accumulator (mode 1)
 2. [External Oscillator & Single Cycle Button Inputs](external_oscillator_single_cycle_button_input.md): the external input (mode 2) and the single cycle button (mode 3)
+3. [Clock Generation](clock_generation.md): MCLK generation, mode selection and power-on reset behavior, and TCLK generation (mode 0)
 
