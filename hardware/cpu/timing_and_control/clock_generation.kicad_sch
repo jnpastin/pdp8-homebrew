@@ -6,6 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
 	)
 	(lib_symbols
 		(symbol "74xx:74ACT08"
@@ -12359,7 +12361,7 @@
 				(justify left top)
 			)
 		)
-		(pin "M2_DC_CPL_EN_A" input
+		(pin "M2_DC_CPL_EN_A" passive
 			(at 101.6 55.88 180)
 			(uuid "e4c604d2-9270-4bf3-b7d3-0bcacec98cd2")
 			(effects
@@ -12369,7 +12371,7 @@
 				(justify left)
 			)
 		)
-		(pin "M2_DC_CPL_EN_B" input
+		(pin "M2_DC_CPL_EN_B" passive
 			(at 101.6 58.42 180)
 			(uuid "7d80c570-681c-491f-a3a2-c46821a9e507")
 			(effects
@@ -12389,7 +12391,7 @@
 				(justify right)
 			)
 		)
-		(pin "M2_TERM_EN" input
+		(pin "M2_TERM_EN" passive
 			(at 101.6 63.5 180)
 			(uuid "b57ee462-6a66-4c4a-9230-905e567d9742")
 			(effects
@@ -12461,7 +12463,7 @@
 				(justify left top)
 			)
 		)
-		(pin "M1_TCLK_EN" input
+		(pin "M1_TCLK_EN" output
 			(at 134.62 35.56 0)
 			(uuid "f8467821-cebb-4621-93dc-105de25886da")
 			(effects

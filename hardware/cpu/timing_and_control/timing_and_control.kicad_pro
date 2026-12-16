@@ -488,6 +488,34 @@
     [
       "260120d1-0f83-42ae-aa26-bafc81545330",
       "External Oscillator & Single Cycle Button Inputs"
+    ],
+    [
+      "c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a",
+      "Common"
+    ],
+    [
+      "59c496bd-62a6-44b3-aa0b-4cfb79286934",
+      "Power On Reset"
+    ],
+    [
+      "f2e53523-41d3-41cd-9162-1d78c3d64498",
+      "Supply Supervisor"
+    ],
+    [
+      "a3c01508-b897-4e63-a224-fb7ad8e36ab3",
+      "Reset Sequencing"
+    ],
+    [
+      "1f8e7414-9af7-401a-a2b6-bf12cb0391aa",
+      "Shadow Copy"
+    ],
+    [
+      "a56a2db9-8599-48c6-8825-5b5f6b6e4ead",
+      "Copy Sequencer"
+    ],
+    [
+      "ff790994-cdb2-4247-b3a8-c74c26987e92",
+      "Copy Verify"
     ]
   ],
   "text_variables": {}

@@ -1,0 +1,97 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "f3e9e8c1-2fc6-4c78-88f5-9769cd67f903")
+	(paper "USLetter")
+	(title_block
+		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
+	)
+	(lib_symbols)
+	(sheet
+		(at 208.28 74.93)
+		(size 40.64 24.13)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1f8e7414-9af7-401a-a2b6-bf12cb0391aa")
+		(property "Sheetname" "Shadow Copy"
+			(at 208.28 74.2184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "shadow_copy.kicad_sch"
+			(at 208.28 99.6446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 140.97 88.9)
+		(size 29.21 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "59c496bd-62a6-44b3-aa0b-4cfb79286934")
+		(property "Sheetname" "Power On Reset"
+			(at 140.97 88.1884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_on_reset.kicad_sch"
+			(at 140.97 114.8846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a"
+					(page "7")
+				)
+			)
+		)
+	)
+)

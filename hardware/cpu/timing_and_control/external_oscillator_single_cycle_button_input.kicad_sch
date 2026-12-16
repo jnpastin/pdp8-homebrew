@@ -6,6 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
 	)
 	(lib_symbols
 		(symbol "74xx:74ACT08"
@@ -4452,7 +4454,7 @@
 		(uuid "fffaca53-f2ba-456a-88f0-01a01e5119d9")
 	)
 	(hierarchical_label "M2_TERM_EN"
-		(shape input)
+		(shape passive)
 		(at 226.06 44.45 0)
 		(effects
 			(font
@@ -4485,7 +4487,7 @@
 		(uuid "ae8c58d8-6650-4633-b888-678e61d3e99a")
 	)
 	(hierarchical_label "M2_DC_CPL_EN_A"
-		(shape input)
+		(shape passive)
 		(at 226.06 38.1 0)
 		(effects
 			(font
@@ -4496,7 +4498,7 @@
 		(uuid "becee20a-359a-4914-8505-7f4e5f73859c")
 	)
 	(hierarchical_label "M2_DC_CPL_EN_B"
-		(shape input)
+		(shape passive)
 		(at 226.06 31.75 0)
 		(effects
 			(font

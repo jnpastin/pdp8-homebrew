@@ -6,6 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
 	)
 	(lib_symbols
 		(symbol "74xx:74ACT04"
@@ -8294,7 +8296,7 @@
 		(uuid "9fa0e688-8e41-4467-8fd4-81e7f4aa6cf9")
 	)
 	(hierarchical_label "M1_TCLK_EN"
-		(shape input)
+		(shape output)
 		(at 121.92 48.26 180)
 		(effects
 			(font

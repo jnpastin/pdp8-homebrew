@@ -6,6 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
 	)
 	(lib_symbols
 		(symbol "74xx:74ACT541"
