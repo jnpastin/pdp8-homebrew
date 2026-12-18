@@ -79,7 +79,9 @@ Placing terminations and pull-ups on the backplane keeps every slot equal: no ca
 ## 7. Power
 
 - The rails are 5 V, +12 V, and −12 V.
-- The supply is an off-the-shelf enclosed switching supply providing all three, sized well above the machine's load.
+- The supply is a Mean Well RT-125B enclosed switching supply: 5 V at 12 A, +12 V, and −12 V, with 132 W total. A pessimistic estimate of the machine's 5 V load is about 7 A, and a realistic one 3–5 A.
+- The ±12 V rails are within their rated tolerance only while the 5 V rail carries at least 15% of its rating (1.8 A). The backplane carries a power resistor of about 2.2–2.7 Ω across 5 V, drawing about 2 A, so that ±12 V stays in tolerance with only a few cards installed. A jumper disconnects it once the cards alone exceed the minimum load.
+- The memory card makes the 3.3 V for its MRAMs from 5 V on the card. No 3.3 V rail is carried on the backplane for it.
 - Power enters the backplane at more than one point, and the backplane carries it on planes.
 - Cards are inserted and removed only with power off.
 - The supply supervisor holds the power-on reset until 5 V is within limits. The shadow copy of the control store runs only after that ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)).
@@ -90,5 +92,6 @@ Placing terminations and pull-ups on the backplane keeps every slot equal: no ca
 
 - The pinout
 - The slot count and slot pitch
-- Rails a card needs beyond 5 V and ±12 V, such as 3.3 V, and where they are generated
-- The supply part and its rating
+- Rails another card needs beyond 5 V and ±12 V, and where they are generated
+- How the memory card learns that power is not good, so that it blocks writes while power rises and falls: `/SUPV_RST` carried on the backplane, or a voltage detector on the memory card
+- Whether the supply starts reliably into the machine's total bulk capacitance ([Card Construction §5.1](./03-card-construction.md#51-bulk-capacitance)). Its overload protection is hiccup mode at 110–150% of rating, and the datasheet gives no capacitive load limit. If it does not, an active soft-start where power enters the backplane limits the charging current.

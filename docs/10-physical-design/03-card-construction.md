@@ -26,6 +26,7 @@ This document defines the rules every card follows: board construction, componen
 
 - Parts are through-hole DIP where available.
 - A part not available in DIP may be surface mount, in a package that can be hand soldered easily: SOIC or SOJ (1.27 mm pitch). A part available only in a finer package needs a reason.
+- The main-memory MRAMs are TSOP-II (0.8 mm pitch). No part in SOIC or SOJ both keeps its contents without power and accepts the memory write pulse ([Memory Timing §10](../06-memory/04-memory-timing.md#10-technology-timing-requirements)). They are soldered directly to the memory card: they are never removed, and a TSOP socket is tall enough to set the slot pitch.
 - Every DIP is in a socket.
 - A surface-mount part is soldered either directly to the card or to an adapter board whose pins fit a DIP socket.
 - Unless marked otherwise on the schematic, resistor values are in ohms and resistors are rated 1/4 W.
@@ -38,9 +39,19 @@ Sockets let any DIP be replaced or moved between cards during bring-up, and let 
 ## 5. Decoupling
 
 - Every chip has a 0.1 µF capacitor placed tight against its power pins, unless the manufacturer's datasheet specifies a different value.
-- Every card has bulk capacitance where power enters it.
+- Every card has bulk capacitance where power enters it: at least 4,700 µF per amp of the card's 5 V current, sized when the card's design is complete.
 
 DIP packages put power and ground on corner pins with long leads, so fast outputs switching together, such as a 12-bit register or bus driver, move the chip's internal ground. Close decoupling is the first defense against this ground bounce. Small series resistors on bus-driver outputs are the second, where a card needs them.
+
+### 5.1 Bulk Capacitance
+
+The bulk capacitance holds the 5 V rail up long enough for the supply supervisor to assert the power-on reset before the logic leaves its operating range. When the supply stops delivering current, the rail falls at I / C. The supervisor trips at 4.75 V and the parts are specified down to 4.5 V. Allowing for voltage drop across the backplane and for trim error leaves 0.2 V. The supervisor's worst-case response is ~0.45 ms ([Supply Supervisor §3.2.3](../../hardware/cpu/timing_and_control/theory/supply_supervisor.md#323-voltage-droop)). With a margin of 2, the rail must take at least 0.9 ms to fall 0.2 V:
+
+C / I ≥ 0.9 ms / 0.2 V ≈ 4,700 µF/A
+
+Because every card carries capacitance in proportion to its own current, the whole machine has the same ratio whichever cards are installed. The supply's own output capacitance adds to the margin and is not counted.
+
+This bulk capacitance does not replace the per-chip decoupling of this section; it holds the rail on the millisecond scale only.
 
 ---
 

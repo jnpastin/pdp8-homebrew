@@ -105,7 +105,7 @@ The budget uses these figures, defined at the top of `timing_budget.py`. Logic f
 | Write gate | 74LVC32 | 1.0 to 3.8 |
 | Open-collector driver, rising | 74F38 | 13 |
 | Open-collector line | 200 pF, pulled up by 220 Ω | RC rise from 0.4 to 2.0 V |
-| Main memory, the reference device | Everspin MR256A08B (3.3 V MRAM) | access 35, output enable 15, write pulse 15, address valid to end of write 18, data valid to end of write 10, address hold 12 |
+| Main memory | Everspin MR256A08B (3.3 V MRAM) | access 35, output enable 15, write pulse 15, address valid to end of write 18, data valid to end of write 10, address hold 12 |
 | Allowances, not datasheet figures | two-level DMA priority encoder / `FP_CMD` encoder | 45 / 20 |
 | Wiring | each backplane or ribbon crossing | 5 |
 
@@ -169,7 +169,7 @@ Worst path in each TS (ns from the TS boundary):
 
 The tool also lists the 22 tightest paths; run it to see them.
 
-The main-memory access time limit is the slowest address access a memory device could have and still meet every read: the tightest read is CONSOLE TS1. The reference device's 35 ns is well inside it.
+The main-memory access time limit is the slowest address access a memory device could have and still meet every read: the tightest read is CONSOLE TS1. The MR256A08B's 35 ns is well inside it.
 
 ---
 

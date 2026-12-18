@@ -2662,7 +2662,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "1n"
 			(at 52.07 66.0399 0)
 			(effects
 				(font
@@ -3399,7 +3399,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4007"
+		(property "Value" "1N4148"
 			(at 127 73.66 0)
 			(effects
 				(font

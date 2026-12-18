@@ -13,7 +13,7 @@ This document defines the cards that make up the machine, how the CPU is divided
 | Timing and control | the timing generator, the control store and its shadow copy, the sequencer, and the clock source |
 | Datapath | every register of the 12-bit datapath, the ALU, the rotate and OPR logic, and the skip and zero detection |
 | System interface | the field registers, the interrupt logic, the external-IOT interface, the DMA arbiter, the backplane drivers and receivers for the CPU, and the front-panel connector |
-| Memory | main memory ([Memory](../06-memory/README.md)) |
+| Memory | main memory ([Memory](../06-memory/README.md)): two Everspin MR256A08B MRAMs, which keep their contents without power, their level translators, and a 3.3 V regulator |
 | Console serial | the [KL8E-compatible UART controller](../07-io/10-controllers/01-kl8e-uart.md) |
 | Paper tape | the [PC8E-equivalent paper-tape controller](../07-io/10-controllers/02-pc8e-paper-tape.md), on a high-speed serial link |
 | Disk | the [RK8E-equivalent disk controller](../07-io/10-controllers/03-rk8e-storage.md), with CompactFlash storage |

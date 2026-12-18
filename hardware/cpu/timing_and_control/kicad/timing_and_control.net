@@ -1485,7 +1485,7 @@
       (sheetpath (names "/Common/Power On Reset/Supply Supervisor/") (tstamps "/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934/f2e53523-41d3-41cd-9162-1d78c3d64498/"))
       (tstamps "2208f912-da0c-4f6f-99bb-404cccba7025"))
     (comp (ref "C27")
-      (value "10n")
+      (value "1n")
       (datasheet "~")
       (description "Unpolarized capacitor")
       (fields
@@ -1500,7 +1500,7 @@
       (sheetpath (names "/Common/Power On Reset/Supply Supervisor/") (tstamps "/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934/f2e53523-41d3-41cd-9162-1d78c3d64498/"))
       (tstamps "0fb3b6ba-db76-4720-ba4a-bb09eca367e5"))
     (comp (ref "D3")
-      (value "1N4007")
+      (value "1N4148")
       (footprint "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal")
       (datasheet "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf")
       (description "100V 0.15A standard switching diode, DO-35")
