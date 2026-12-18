@@ -67,7 +67,7 @@ The clock mode is set by two DIP switches:
 - The external input is a BNC connector for a signal generator, a 555-type timer, or another logic-level source. Jumpers select a 50 Ω termination and AC or DC coupling, and a Schmitt-trigger input receives it. The input is synchronized to MCLK, so it must stay high and low for at least two MCLK periods each: about 5 MHz at most.
 - The step button is a changeover switch debounced by a latch, synchronized like the external input.
 - The mode and K switches are synchronized to MCLK before they take effect, so they too may change at any time.
-- The power-on reset forces full speed, so the shadow copy ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)) takes its normal 7 ms. A jumper lets the shadow copy run in the selected mode instead, for debugging it.
+- The power-on reset forces full speed, so the shadow copy ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)) takes its normal 13 ms. A jumper lets the shadow copy run in the selected mode instead, for debugging it.
 - Time bases that must keep real time, such as the UART baud clocks, have their own oscillators and do not come from MCLK or TCLK. Their rates do not change when the CPU clock does.
 
 TCLK stays on the timing and control card ([Class C §3.1](../05-buses-and-signals/03-class-c-timing.md#31-cpu-local-timing-signals)). The card buffers it to its own loads, so the gate that forms TCLK drives only the buffers.

@@ -392,7 +392,7 @@ A field shares bits only through wiring. No decoder or gate follows the control 
 | Datapath slice | 5 × 28C256 + 5 × AS7C256C |
 | Sequencer slice | 1 × 28C256 + 1 × AS7C256C |
 | Timing ROM ([Timing Terminology §3.5](../09-timing/01-terminology.md#35-timing-rom)) | 1 × 28C256 + 1 × AS7C256C |
-| Shadow copy (section 8.1) | 15-bit copy counter; tri-state address buffers for each SRAM; `LOADING` flip-flop, the flip-flop that enables the SRAM outputs one TCLK later, and write-strobe logic |
+| Shadow copy (section 8.1) | 15-bit copy counter; tri-state address buffers for each SRAM; `LOADING` flip-flop, the flip-flop that enables the SRAM outputs two TCLK periods later, the copy timing counter, and write-strobe logic |
 | `MS_EFF` select | 3-bit 2:1 multiplexer |
 | `SEQ_OVL` select | 3-bit 2:1 multiplexer |
 | State-group `RUN` select (section 6.3) | 3-bit 2:1 multiplexer |
@@ -411,7 +411,9 @@ Total: 8 EEPROMs and 8 shadow SRAMs, plus the copy logic, register, multiplexers
 
 The control store and the timing ROM run from fast SRAMs. Each SRAM is loaded from its EEPROM during the power-on reset ([Timing Terminology §3.4](../09-timing/01-terminology.md#34-power-on-reset)):
 
-- A 15-bit copy counter drives every SRAM's address through tri-state buffers, which are disabled after the copy so that the address formation drives the address. Each EEPROM, addressed by the same counter, drives its SRAM's data pins. All eight devices copy in parallel, about 7 ms in all.
+- A 15-bit copy counter drives every SRAM's address through tri-state buffers, which are disabled after the copy so that the address formation drives the address. Each EEPROM, addressed by the same counter, drives its SRAM's data pins. All eight devices copy in parallel.
+- Each address takes 8 TCLK periods (400 ns at 20 MHz), so the copy of 32,768 addresses takes about 13 ms. The cycle is sized for a 150 ns EEPROM (address-to-output); the copy write strobe ends only after the EEPROM's data has met the SRAM's data setup time.
+- A 3-bit copy timing counter, clocked by TCLK, counts the 8 TCLK periods of each address, 0 through 7; the copy counter advances as it returns to 0. The write strobe comes from a flip-flop clocked on the TCLK rising edge: it captures the decode of count 5 on the edge that starts count 6, so `/WE` is low for all of count 6 and rises on the edge that starts count 7. Count 7 holds the address and data for one TCLK period after `/WE` rises, before the copy counter advances. A flip-flop's output, unlike a decode of the counter, cannot glitch while the counter's bits change.
 - The copy runs only during the power-on reset, from the supply supervisor. It never runs at `/INITIALIZE`: CAF and front-panel CLEAR and START assert `/INITIALIZE` while the machine is running from the SRAMs.
 - Only the `LOADING` flip-flop and the copy write strobe reach an SRAM's `/WE`, which has a pull-up. No control-word field and no bus reaches it, and the control store is not in the memory address space.
 - While `LOADING` is set, TSEQ is held, `CW_VALID` is deasserted, and `/INITIALIZE` is asserted, so no control word from a partly loaded SRAM acts. The reset ends after the copy, and the CLEAR transaction that follows reads the loaded SRAMs.
@@ -421,10 +423,10 @@ The control store and the timing ROM run from fast SRAMs. Each SRAM is loaded fr
 | Signal | During the copy (`LOADING` = 1) | After the copy |
 |---|---|---|
 | EEPROM `/OE` | asserted: the EEPROM drives the data pins | deasserted as `LOADING` clears |
-| SRAM `/OE` | deasserted: the SRAM's outputs are off while it is written | asserted one TCLK period later, by a second flip-flop that follows `LOADING` |
+| SRAM `/OE` | deasserted: the SRAM's outputs are off while it is written | asserted at least two TCLK periods later, by a second flip-flop that follows `LOADING` |
 | SRAM `/WE` | pulsed by the copy write strobe | held high |
 
-The second flip-flop keeps the two devices from driving the pins together during the change-over. The power-on reset ends only after the SRAM outputs are enabled.
+The second flip-flop keeps the two devices from driving the pins together during the change-over. The gap must exceed the EEPROM's output float time after `/OE` (70 ns maximum), so one TCLK period (50 ns) is not enough; two (100 ns) is the minimum. The power-on reset ends only after the SRAM outputs are enabled.
 
 In normal running each SRAM has `/CE` and `/OE` asserted and `/WE` deasserted, so its address access time (15 ns) applies; the address buffer adds 9 ns, within the limits of [Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget).
 

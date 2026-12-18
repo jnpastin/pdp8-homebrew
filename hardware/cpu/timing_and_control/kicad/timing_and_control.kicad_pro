@@ -510,8 +510,12 @@
       "Shadow Copy"
     ],
     [
+      "5d35f606-61a4-4250-9745-8b2253914152",
+      "Copy Timer"
+    ],
+    [
       "a56a2db9-8599-48c6-8825-5b5f6b6e4ead",
-      "Copy Sequencer"
+      "Copy Counter"
     ],
     [
       "ff790994-cdb2-4247-b3a8-c74c26987e92",

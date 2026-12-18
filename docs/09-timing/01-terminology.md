@@ -93,7 +93,7 @@ While the power-on reset is active:
 - TSEQ is held at the first TSTEP of TS1
 - `RUN = 0`, `MS = FETCH`, `HLT_REQ = 0`, and `IOT_TRANSFER` is `NONE`
 - the console command latch is loaded with CLEAR, as though the command had been accepted
-- the control store and the timing ROM are copied from their EEPROMs into their shadow SRAMs (about 7 ms); the reset ends only after the copy completes ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy))
+- the control store and the timing ROM are copied from their EEPROMs into their shadow SRAMs (about 13 ms); the reset ends only after the copy completes ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy))
 - every value the reset sets is set in both ranks of its register ([Timing Architecture §7.6](./02-timing-architecture.md#76-rule-6--two-ranks))
 - `/INITIALIZE` is asserted
 

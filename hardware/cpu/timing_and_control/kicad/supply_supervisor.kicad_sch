@@ -1906,6 +1906,12 @@
 		(uuid "7fd7691f-a7ac-4637-a45f-7b9b2ee25a81")
 	)
 	(junction
+		(at 156.21 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d91e098-f4fd-4484-bb21-0bd4a9269f59")
+	)
+	(junction
 		(at 68.58 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1998,6 +2004,16 @@
 			(type default)
 		)
 		(uuid "13ddb794-39a3-4916-8573-e34e3192d55a")
+	)
+	(wire
+		(pts
+			(xy 175.26 105.41) (xy 185.42 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "177d3c5b-1804-41d2-969a-4bd578ffdba8")
 	)
 	(wire
 		(pts
@@ -2101,6 +2117,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 105.41) (xy 156.21 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38a586ef-7ee4-4cbb-aae8-44764b5d19d7")
+	)
+	(wire
+		(pts
 			(xy 120.65 49.53) (xy 120.65 54.61)
 		)
 		(stroke
@@ -2168,6 +2194,16 @@
 			(type default)
 		)
 		(uuid "5022bfda-1e87-40c6-a38a-6152d11efa01")
+	)
+	(wire
+		(pts
+			(xy 160.02 105.41) (xy 156.21 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a59189f-d391-4823-aa07-84b6c2155a8d")
 	)
 	(wire
 		(pts
@@ -2301,6 +2337,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 77.47) (xy 168.91 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93eb3401-36c9-43ef-86ab-196074dd1b19")
+	)
+	(wire
+		(pts
 			(xy 193.04 74.93) (xy 184.15 74.93)
 		)
 		(stroke
@@ -2431,6 +2477,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 77.47) (xy 156.21 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de53dc32-4f0d-4ab6-87a2-6202e9ae63f4")
+	)
+	(wire
+		(pts
 			(xy 157.48 52.07) (xy 157.48 54.61)
 		)
 		(stroke
@@ -2458,16 +2514,6 @@
 			(type default)
 		)
 		(uuid "edbf22b9-fc13-420b-98fd-a0c6ddf694c7")
-	)
-	(wire
-		(pts
-			(xy 142.24 77.47) (xy 168.91 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2651427-bb84-434a-9b07-9491e82edb76")
 	)
 	(wire
 		(pts
@@ -2509,7 +2555,18 @@
 		)
 		(uuid "fae5d5a1-1117-43d4-8514-857b41428d4c")
 	)
-	(hierarchical_label "{slash}SUPV_RST"
+	(hierarchical_label "PWR_ON_RST_SET"
+		(shape output)
+		(at 185.42 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b2251bef-9c31-4076-9632-9d07134ed83a")
+	)
+	(hierarchical_label "~{SUPV_RST}"
 		(shape output)
 		(at 232.41 74.93 0)
 		(effects
@@ -3142,6 +3199,109 @@
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934/f2e53523-41d3-41cd-9162-1d78c3d64498"
 					(reference "R29")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "74xx:74ACT14")
+		(at 167.64 105.41 0)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4fe2e34b-ad00-45df-bc95-d178f01875dc")
+		(property "Reference" "U6"
+			(at 167.64 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74ACT14"
+			(at 167.64 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act14.pdf"
+			(at 167.64 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Hex inverter schmitt trigger"
+			(at 167.64 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "5"
+			(uuid "64b77ee6-a86c-47e4-bfd5-b8361b2d1f15")
+		)
+		(pin "2"
+			(uuid "12d4ef66-3e7c-446b-b8ea-bad794992750")
+		)
+		(pin "6"
+			(uuid "544c97b4-70a3-4e96-9fcd-2fd184fbb6f3")
+		)
+		(pin "9"
+			(uuid "182dc6d1-a109-4c4e-8599-acf788ebed71")
+		)
+		(pin "4"
+			(uuid "2fcfb282-5e1b-4ad4-a353-7f80027f10bc")
+		)
+		(pin "1"
+			(uuid "a487f435-e992-423f-a63d-16c374cb09f6")
+		)
+		(pin "3"
+			(uuid "125b3799-a647-42be-9460-316a57640d5c")
+		)
+		(pin "7"
+			(uuid "f96a10cb-490a-4964-87e3-2a9211603eae")
+		)
+		(pin "8"
+			(uuid "e34277eb-3929-49c9-a067-f20436ff7b82")
+		)
+		(pin "11"
+			(uuid "e040a629-9c89-4595-be07-1ab2e3da8950")
+		)
+		(pin "10"
+			(uuid "d117cfcc-2fc7-4c55-9c50-84b77f5d4e67")
+		)
+		(pin "13"
+			(uuid "dd2f1018-2559-4e88-a6bb-01a5a1a3e249")
+		)
+		(pin "12"
+			(uuid "707add01-6ae1-471c-918e-8afc4c2d94f6")
+		)
+		(pin "14"
+			(uuid "bd9a1ee6-0600-4569-b7af-5fd4d777e253")
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934/f2e53523-41d3-41cd-9162-1d78c3d64498"
+					(reference "U6")
+					(unit 4)
 				)
 			)
 		)
@@ -4294,28 +4454,28 @@
 			)
 		)
 		(pin "5"
-			(uuid "3065f336-e89a-4988-aed2-7bc4c76f740c")
+			(uuid "3065f336-e89a-4988-aed2-7bc4c76f740d")
 		)
 		(pin "1"
-			(uuid "3dfd775b-1798-4cc0-a2d9-3c0d5d1576b7")
+			(uuid "3dfd775b-1798-4cc0-a2d9-3c0d5d1576b8")
 		)
 		(pin "7"
-			(uuid "a99b39c0-b493-4a11-9c2b-054c63c3df5b")
+			(uuid "a99b39c0-b493-4a11-9c2b-054c63c3df5c")
 		)
 		(pin "4"
-			(uuid "f6ee64ed-ef9c-450c-b801-18c65dacc505")
+			(uuid "f6ee64ed-ef9c-450c-b801-18c65dacc506")
 		)
 		(pin "8"
-			(uuid "dac7f53c-f82a-4596-95ce-3e0d144b24cd")
+			(uuid "dac7f53c-f82a-4596-95ce-3e0d144b24ce")
 		)
 		(pin "2"
-			(uuid "0132b70f-0f4f-4393-b724-67e0cd755cb8")
+			(uuid "0132b70f-0f4f-4393-b724-67e0cd755cb9")
 		)
 		(pin "6"
-			(uuid "82a4d99c-b53c-400e-82a4-a302bd665f43")
+			(uuid "82a4d99c-b53c-400e-82a4-a302bd665f44")
 		)
 		(pin "3"
-			(uuid "3606e15b-b6ee-4176-84d2-92eda54f104c")
+			(uuid "3606e15b-b6ee-4176-84d2-92eda54f104d")
 		)
 		(instances
 			(project ""
