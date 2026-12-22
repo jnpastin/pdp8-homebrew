@@ -14,6 +14,7 @@ Which signals the backplane carries, and who may drive them, are defined in [Sig
 - Cards plug into card-edge connectors.
 - Each card presents one load on each backplane line.
 - Terminations, pull-ups, and the power feed are on the backplane, not on a card.
+- The backplane has no headers. For bring-up, a breakout card in any slot brings every line out ([Bring-Up §3](./04-bring-up.md#3-breakout-card)).
 
 ---
 
@@ -84,7 +85,7 @@ Placing terminations and pull-ups on the backplane keeps every slot equal: no ca
 - The memory card makes the 3.3 V for its MRAMs from 5 V on the card. No 3.3 V rail is carried on the backplane for it.
 - Power enters the backplane at more than one point, and the backplane carries it on planes.
 - Cards are inserted and removed only with power off.
-- The supply supervisor holds the power-on reset until 5 V is within limits. The shadow copy of the control store runs only after that ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)).
+- The supply supervisor holds the power-on reset until 5 V is within limits. The shadow copy of the control store runs only after that ([Shadow Copy](../04-control/09-shadow-copy.md)).
 
 ---
 

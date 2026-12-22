@@ -490,6 +490,14 @@
       "External Oscillator & Single Cycle Button Inputs"
     ],
     [
+      "5142f61d-54b2-47c8-bf74-e318d19c860d",
+      "Timing Generator"
+    ],
+    [
+      "c34385ae-ff4e-403c-a89c-1578bbc1c317",
+      "Timing Rom"
+    ],
+    [
       "c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a",
       "Common"
     ],
@@ -518,8 +526,44 @@
       "Copy Counter"
     ],
     [
-      "ff790994-cdb2-4247-b3a8-c74c26987e92",
-      "Copy Verify"
+      "a51751f3-c9e5-458f-b984-85bed4028188",
+      "Control"
+    ],
+    [
+      "0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76",
+      "Mapping Rom"
+    ],
+    [
+      "ad17ce14-2cad-457e-b0d8-4e0c3bb43c8a",
+      "Sequencer Rom"
+    ],
+    [
+      "7291af6b-55d7-4988-a20f-276cfee3dfa6",
+      "Datapath Rom"
+    ],
+    [
+      "52cbff91-c176-4adf-97b4-871cc93920bb",
+      "DP Rom - A"
+    ],
+    [
+      "95d52933-be43-4acf-8ca2-b2f646b8778e",
+      "DP Rom - B"
+    ],
+    [
+      "4c5a0d6c-6acd-48ea-9654-77bd4c97d110",
+      "Misc"
+    ],
+    [
+      "335025ba-4544-4ebc-834d-8be43515f2b5",
+      "Power"
+    ],
+    [
+      "2cb6851f-43c8-461c-be7e-6ff6b521798a",
+      "Unused"
+    ],
+    [
+      "41ec62c5-ba16-471c-a501-ae396a8e98c7",
+      "Copy Control"
     ]
   ],
   "text_variables": {}

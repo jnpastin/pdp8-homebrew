@@ -41,6 +41,7 @@ The CPU's internal signals ([Class E](../05-buses-and-signals/05-class-e-interna
 - Each CPU card has 0.1-inch box headers on its top edge.
 - The normal connection is a rigid PCB that plugs into the headers of all three cards.
 - The same headers accept a short ribbon cable with a ground on alternate conductors, so that one CPU card can be moved onto an extender card for probing.
+- The bridge has no headers of its own. For bring-up, a four-card version of the bridge also joins the breakout card in the next slot, which brings every bridge signal out ([Bring-Up §3](./04-bring-up.md#3-breakout-card)).
 - Each bridge crossing is held to the 5 ns crossing limit of [Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget).
 
 Because the bridge fixes the spacing of the CPU cards, the CPU occupies any three adjacent slots. No slot is reserved for it.
@@ -64,19 +65,34 @@ The clock mode is set by two DIP switches:
 | Single step | one pulse for each press of the step button: one TSTEP |
 
 - In variable mode the pulses are spread as evenly as an integer count allows, but their spacing is uniform only when K is a power of two (10, 5, 2.5 MHz, and so on). For K above 128 some periods are still 50 ns, so a variable setting gives a marginal path more time only at K ≤ 128.
-- The external input is a BNC connector for a signal generator, a 555-type timer, or another logic-level source. Jumpers select a 50 Ω termination and AC or DC coupling, and a Schmitt-trigger input receives it. The input is synchronized to MCLK, so it must stay high and low for at least two MCLK periods each: about 5 MHz at most.
+- The external input is a BNC connector for a signal generator, a 555-type timer, or another logic-level source. DIP switches select a 50 Ω termination and AC or DC coupling, and a Schmitt-trigger input receives it. The input is synchronized to MCLK, so it must stay high and low for at least two MCLK periods each: about 5 MHz at most.
 - The step button is a changeover switch debounced by a latch, synchronized like the external input.
 - The mode and K switches are synchronized to MCLK before they take effect, so they too may change at any time.
-- The power-on reset forces full speed, so the shadow copy ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy)) takes its normal 13 ms. A jumper lets the shadow copy run in the selected mode instead, for debugging it.
+- The power-on reset forces full speed, so the shadow copy ([Shadow Copy](../04-control/09-shadow-copy.md)) takes its normal 13 ms. A DIP switch lets the shadow copy run in the selected mode instead, for debugging it.
 - Time bases that must keep real time, such as the UART baud clocks, have their own oscillators and do not come from MCLK or TCLK. Their rates do not change when the CPU clock does.
 
 TCLK stays on the timing and control card ([Class C §3.1](../05-buses-and-signals/03-class-c-timing.md#31-cpu-local-timing-signals)). The card buffers it to its own loads, so the gate that forms TCLK drives only the buffers.
 
 ---
 
-## 6. Not Yet Defined
+## 6. Shadow-Copy Switches
+
+Four DIP switches on the timing and control card control the shadow copy ([Shadow Copy](../04-control/09-shadow-copy.md)) and its observation:
+
+| Switches | Function |
+|---|---|
+| Validate | Closed: the copy repeats, alternating a copy pass and a read-back pass, and the power-on reset never ends ([Bring-Up §2](./04-bring-up.md#2-shadow-copy-validation)). Open: the copy runs once and the reset ends. |
+| Analyzer select (three) | select which of the eight EEPROM/SRAM pairs drives the analyzer header's data pins |
+
+- The validate switch is read once per copy, on the rising edge of the synchronized supervisor reset that starts it. Changing it while the machine runs has no effect until the next power-on reset.
+- The analyzer select switches are synchronized to TCLK, so they may change at any time, including while the machine runs. The header then shows the selected pair's live data.
+
+---
+
+## 7. Not Yet Defined
 
 - The power-on reset circuit and its supply supervisor
 - The signal assignment of the CPU bridge headers
+- The analyzer select code of each EEPROM/SRAM pair, and the analyzer header's pinout
 - Which controller cards, if any, are combined
 - The front panel, and an optional debugging panel ([Card Construction §6](./03-card-construction.md#6-observability))

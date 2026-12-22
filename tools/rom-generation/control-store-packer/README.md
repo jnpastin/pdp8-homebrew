@@ -76,7 +76,7 @@ Under `build/simulation_outputs/rom-generation/control-store-packer/`:
 | File | Contents |
 |---|---|
 | `control-store-packing.json` | summary, address maps, mapping ROM fields and `IR_SEQ` decodes, overlay groups, EXECUTE variants, datapath and sequencer layouts |
-| `images/mapping.hex`, `images/datapath-0.hex` to `datapath-5.hex`, `images/sequencer.hex` | one byte per line, two hex digits, 32768 lines, address 0 first |
+| `images/mapping.hex`, `images/datapath-0.hex` to `datapath-4.hex`, `images/sequencer.hex` | one byte per line, two hex digits, 32768 lines, address 0 first |
 | `packing-report.txt` | status, summary, groups, variants, layouts, diagnostics |
 
 `datapath-0` holds datapath bits 0–7, `datapath-1` bits 8–15, and so on. Addresses that no reachable state uses hold the default word.

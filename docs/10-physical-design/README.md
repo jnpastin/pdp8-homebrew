@@ -15,6 +15,7 @@ Section 10 defines:
 - the clock source
 - the backplane: slots, connector, loading, termination, and power
 - card construction: boards, components, sockets, decoupling, observability, configuration, and design conventions
+- bring-up: procedures for bringing up and debugging the hardware
 
 Section 10 does not define:
 
@@ -40,3 +41,4 @@ Section 10 does not define:
 - [01-packaging.md](01-packaging.md): the cards, the CPU bridge, and the clock source
 - [02-backplane.md](02-backplane.md): slots, connector, loading, termination, and power
 - [03-card-construction.md](03-card-construction.md): the rules every card follows
+- [04-bring-up.md](04-bring-up.md): bring-up and debugging procedures

@@ -2966,8 +2966,8 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "SW3"
-				(at 0 8.89 0)
+			(property "Reference" "SW"
+				(at 0 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -2975,7 +2975,7 @@
 				)
 			)
 			(property "Value" "SW_Push_SPDT"
-				(at 0 6.35 0)
+				(at 0 -5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3094,7 +3094,7 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
-					(name "COM"
+					(name "B"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3112,7 +3112,7 @@
 				(pin passive line
 					(at 5.08 2.54 180)
 					(length 2.54)
-					(name "NC"
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3130,7 +3130,7 @@
 				(pin passive line
 					(at 5.08 -2.54 180)
 					(length 2.54)
-					(name "NO"
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)

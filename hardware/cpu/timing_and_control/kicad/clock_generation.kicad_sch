@@ -8640,27 +8640,16 @@
 		)
 		(uuid "e3939615-cd98-4680-8cf5-b26631ed6bfa")
 	)
-	(global_label "PWR_ON_RST"
+	(hierarchical_label "PWR_ON_RST"
 		(shape input)
 		(at 97.79 167.64 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "3607e0f7-fc86-4d72-a918-6a7e7a6d7976")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 82.7701 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
+		(uuid "248bb7fd-2f1c-4a14-a10b-b4d13a7bde3a")
 	)
 	(hierarchical_label "TCLK"
 		(shape output)

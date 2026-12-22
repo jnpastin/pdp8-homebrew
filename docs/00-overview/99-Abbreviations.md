@@ -111,6 +111,8 @@ SKIP = [Skip](../01-architecture/01-registers.md#skip--skip)
 ## 6. Control-Store Signals
 
 
+/CTRL_CPY_VAL_EN = [Shadow-copy validation enable](../04-control/09-shadow-copy.md#7-validation-mode)
+
 ALU = [Arithmetic Logic Unit](../04-control/20-control-output-definitions/01-microarchitectural-control-signals.md#731-alu-evaluation)
 
 CONTROL_WORD = [Control Word](../04-control/04-control-word.md#2-control-word-definition)
@@ -133,11 +135,11 @@ INITIALIZE_ASSERTED = [The `/INITIALIZE` assertion condition](../04-control/20-c
 
 IR_SEQ = [Sequencer Instruction Decode](../04-control/08-control-store-organization.md#542-execute-selection)
 
-LOADING = [Shadow-copy load in progress](../04-control/08-control-store-organization.md#81-shadow-copy)
-
 MS_EFF[2:0] = [Effective Major State](../04-control/08-control-store-organization.md#51-major-state-and-timing-state-codes)
 
 MS_EFF_IS_EXECUTE = [Effective Major State Is EXECUTE](../04-control/08-control-store-organization.md#51-major-state-and-timing-state-codes)
+
+ROM_CPY_DONE = [Shadow copy complete](../04-control/09-shadow-copy.md#6-end-of-the-copy)
 
 OPR_PASS = [OPR Pass Unit Load](../03-microarchitecture/02-micro-operations.md#opr_pass)
 
@@ -460,7 +462,7 @@ General terms:
 - IA: Instruction Address, the address the instruction was fetched from ([EA Generation](../02-isa/06-ea-generation.md))
 - ISA: Instruction Set Architecture ([02-isa](../02-isa/README.md))
 - SRAM, EEPROM: static RAM and electrically erasable PROM, the control-store devices ([Control Store Organization §8](../04-control/08-control-store-organization.md#8-device-summary))
-- `/WE`, `/OE`, `/CE`: a memory device's write-enable, output-enable, and chip-enable pins ([Control Store Organization §8.1](../04-control/08-control-store-organization.md#81-shadow-copy))
+- `/WE`, `/OE`, `/CE`: a memory device's write-enable, output-enable, and chip-enable pins ([Shadow Copy](../04-control/09-shadow-copy.md))
 
 ---
 

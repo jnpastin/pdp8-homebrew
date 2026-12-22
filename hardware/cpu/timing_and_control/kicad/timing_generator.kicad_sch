@@ -1,0 +1,201 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "8edda733-a5a0-4a9a-8e0f-720a40ebf923")
+	(paper "USLetter")
+	(title_block
+		(title "PDP-8/JNP - Timing and Control")
+		(rev "1.0")
+		(company "Jeremy Pastin")
+	)
+	(lib_symbols)
+	(hierarchical_label "ROM_CPY_A[0..14]"
+		(shape input)
+		(at 118.11 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0e56eeb8-7db5-481e-91b3-cb017ed2a696")
+	)
+	(hierarchical_label "~{ROM_OE_Y2}"
+		(shape input)
+		(at 65.405 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "41c86e1a-f9eb-4459-9bce-43d2da96630d")
+	)
+	(hierarchical_label "~{PWR_ON_RST_Y1}"
+		(shape input)
+		(at 118.11 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "54ffb510-966e-494c-83d9-c756fd98beeb")
+	)
+	(hierarchical_label "~{RAM_WE_Y6}"
+		(shape input)
+		(at 65.405 94.615 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "afeb98dd-d1e9-476e-9cda-c8b151957018")
+	)
+	(hierarchical_label "~{PWR_ON_RST_Y4}"
+		(shape input)
+		(at 118.11 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c9b66e34-cb41-43f9-a9ac-b9c9a8f94e65")
+	)
+	(hierarchical_label "~{RAM_OE_Y4}"
+		(shape input)
+		(at 118.11 92.075 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fd344e81-dc9c-4010-b85d-255f1fe0af01")
+	)
+	(sheet
+		(at 65.405 88.9)
+		(size 52.705 41.275)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "c34385ae-ff4e-403c-a89c-1578bbc1c317")
+		(property "Sheetname" "Timing Rom"
+			(at 65.405 88.1884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "timing_rom.kicad_sch"
+			(at 65.405 130.7596 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ROM_CPY_A[0..14]" input
+			(at 118.11 102.87 0)
+			(uuid "9fea12f3-eba4-48e3-8bb9-12afd08db254")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TIMING_ADDR_[0..14]" input
+			(at 118.11 99.06 0)
+			(uuid "c4ae9acc-bc7e-4d73-b33b-413796907b00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TIMING_D[0..7]" bidirectional
+			(at 118.11 95.25 0)
+			(uuid "93020730-ec59-40e5-8959-8bcfb3e5f80d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{PWR_ON_RST_Y1}" input
+			(at 118.11 106.68 0)
+			(uuid "7f8fd4a0-814d-4cd6-aa3d-00e2c8571712")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{PWR_ON_RST_Y4}" input
+			(at 118.11 110.49 0)
+			(uuid "3ea14a5a-9ecc-40e5-8b26-f4a7e0345ceb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{RAM_OE_Y4}" input
+			(at 118.11 92.075 0)
+			(uuid "48f6d649-06dc-4af2-bf05-de7590fd3dab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{RAM_WE_Y6}" input
+			(at 65.405 94.615 180)
+			(uuid "5f3a9c06-4243-40ff-bfc3-9e13e8e7f3ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{ROM_OE_Y2}" input
+			(at 65.405 101.6 180)
+			(uuid "2caf8b8f-5221-4062-a52d-857356265ae8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/86635d98-8c29-46c2-80aa-5a87e3967f42/5142f61d-54b2-47c8-bf74-e318d19c860d"
+					(page "7")
+				)
+			)
+		)
+	)
+)

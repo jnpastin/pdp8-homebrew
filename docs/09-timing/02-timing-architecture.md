@@ -332,7 +332,7 @@ The budget also sets these limits on the physical design:
 - at most 5 ns for each backplane or ribbon crossing
 - at most 200 pF on an open-collector line, pulled up by 220 Ω or a termination at least as strong
 - at most 50 pF on a logic output, or a buffer included in the budget
-- ACT or F parts on every register and timed path, including both ranks in the controllers and the arbiter
+- ACT or F parts on every register and timed path, including both ranks in the controllers and the arbiter. HCT parts are allowed where every path has several TCLK periods to settle and no path in the budget passes through them, such as the shadow copy, whose counters advance once every 8 TCLK periods. Their delays must still fit the time the design gives them.
 - terminated clock and write-pulse lines, with Schmitt-trigger clock receivers on other boards
 
 ---

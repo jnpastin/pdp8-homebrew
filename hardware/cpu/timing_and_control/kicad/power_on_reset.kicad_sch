@@ -10,6 +10,70 @@
 		(company "Jeremy Pastin")
 	)
 	(lib_symbols)
+	(wire
+		(pts
+			(xy 138.43 101.6) (xy 170.18 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a850f9c-4107-4698-9bd9-e210e884566c")
+	)
+	(wire
+		(pts
+			(xy 138.43 104.14) (xy 170.18 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e431664b-8435-40c6-8374-36eff7f22e66")
+	)
+	(hierarchical_label "SUPV_RST_SYNC"
+		(shape output)
+		(at 170.18 110.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "45ccfc2a-feb3-4c6c-9f7b-ad37925e12de")
+	)
+	(hierarchical_label "TCLK_Y1"
+		(shape input)
+		(at 170.18 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d3d8e68-983f-4f5c-9770-b613e337e3cb")
+	)
+	(hierarchical_label "ROM_CPY_DONE"
+		(shape input)
+		(at 170.18 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8d489d0e-a03e-45b2-b1c6-2e9df5f1a911")
+	)
+	(hierarchical_label "PWR_ON_RST"
+		(shape output)
+		(at 170.18 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d597f3f0-1eae-498f-b0d8-45401e35615f")
+	)
 	(sheet
 		(at 170.18 97.79)
 		(size 34.29 20.32)
@@ -44,16 +108,76 @@
 				(justify left top)
 			)
 		)
+		(pin "PWR_ON_RST_SET" input
+			(at 170.18 101.6 180)
+			(uuid "4cec477b-0e96-4bdb-823b-a28e0a613ae6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ROM_CPY_DONE" input
+			(at 170.18 107.95 180)
+			(uuid "5cc6a616-e0d2-458e-8883-6b64c5d0bec3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SUPV_RST_SYNC" output
+			(at 170.18 110.49 180)
+			(uuid "0e0284a7-4bce-40e7-a665-52630d4bafe7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{SUPV_RST}" input
+			(at 170.18 104.14 180)
+			(uuid "cc41b990-149a-487c-9f3d-a9a8d404cb88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TCLK_Y1" input
+			(at 170.18 113.03 180)
+			(uuid "b3795a9c-d58f-4a5b-96cf-df6ec0bab6a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWR_ON_RST" output
+			(at 170.18 115.57 180)
+			(uuid "dee00745-0f81-48d9-82e3-da378ca58210")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934"
-					(page "9")
+					(page "11")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 99.06 88.9)
+		(at 110.49 93.345)
 		(size 27.94 20.32)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -69,7 +193,7 @@
 		)
 		(uuid "f2e53523-41d3-41cd-9162-1d78c3d64498")
 		(property "Sheetname" "Supply Supervisor"
-			(at 99.06 88.1884 0)
+			(at 110.49 92.6334 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -78,7 +202,7 @@
 			)
 		)
 		(property "Sheetfile" "supply_supervisor.kicad_sch"
-			(at 99.06 109.8046 0)
+			(at 110.49 114.2496 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -86,10 +210,30 @@
 				(justify left top)
 			)
 		)
+		(pin "PWR_ON_RST_SET" output
+			(at 138.43 101.6 0)
+			(uuid "9c98d19e-16d0-4e1f-9989-2c38151667da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{SUPV_RST}" output
+			(at 138.43 104.14 0)
+			(uuid "bb08fa4f-ea18-4fd0-bf69-d9193c1a04b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/59c496bd-62a6-44b3-aa0b-4cfb79286934"
-					(page "8")
+					(page "10")
 				)
 			)
 		)
