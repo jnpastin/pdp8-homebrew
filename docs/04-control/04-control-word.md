@@ -385,8 +385,9 @@ Constraint:
 ## 10. Isolation from Addressing
 
 Constraint:
-- CONTROL_WORD must not influence CTRL_ADDR formation.
-- No feedback from CONTROL_WORD to control inputs is permitted.
+- CONTROL_WORD must not influence CTRL_ADDR formation within the TS in which it is read.
+- CONTROL_WORD may reach control inputs only through state committed at a TP, such as MS loaded from `MS_NEXT` ([Sequencing Control Signals §3.1](./20-control-output-definitions/03-sequencing-control-signals.md#31-functional-model)). Such state changes only at the TP that ends the TS, so it affects only the following control word.
+- No combinational path from CONTROL_WORD to control inputs is permitted.
 
 ---
 

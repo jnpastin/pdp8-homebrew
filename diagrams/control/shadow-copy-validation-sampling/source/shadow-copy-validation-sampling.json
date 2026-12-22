@@ -1,0 +1,28 @@
+{signal: [
+  {name: 'TCLK', wave: 'p.......................................'},
+	['Copy/Validate Boundary',
+	 {},
+   {name: 'Copy Address Clock', wave: 'p....', period: 8},
+   {name: 'Copy Address', wave: '=====', period: 8, data: [32766, 32767, 0, 1, 2]},
+   {name: 'Bit 15', wave: '0...............1.......................'},
+   {name: 'Data Source', wave:'=...............zzzzzzz=................', data: ['EEPROM', 'SRAM']},
+   {name: 'Data [7:0]', wave:'xxx=....xxx=....xzzzzzz=x=......x=......', data: ['d[32766]', 'd[32767]', 'd[0]', 'd[1]', 'd[2]']},
+   {name: 'Sample Window',             wave: '0......70......70......70......70......7'},
+   {},
+  ],
+  {},
+  ['Validate/Next Copy Boundary',
+	 {},
+   {name: 'Copy Address Clock', wave: 'p....', period: 8},
+   {name: 'Copy Address', wave: '=====', period: 8, data: [32766, 32767, 0, 1, 2]},
+   {name: 'Bit 15', wave: '1...............0.......................'},
+   {name: 'Data Source', wave:'=...............zzzzzzz=................', data: ['SRAM', 'EEPROM']},
+   {name: 'Data [7:0]', wave:'x=......x=......xzzzzzzxxxx=....xxx=....', data: ['d[32766]', 'd[32767]', 'd[1]', 'd[2]']},
+   {name: 'Sample Window',             wave: '0......70......70......x0......70......7'},
+	 {},   
+  ],
+ ],
+ head:{
+  text: 'Shadow Copy - Validation Sampling'
+ }
+}

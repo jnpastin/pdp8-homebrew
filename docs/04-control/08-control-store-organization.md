@@ -7,6 +7,7 @@ Defines the physical organization of the control store: how the logical control 
 This document establishes:
 
 - the device technology and its constraints
+- how the mapping ROM, the two slices, and the timing ROM relate
 - how the control store is divided into independently addressed parts, and the fields each part produces
 - the ROM stage that translates the instruction into address information
 - the address map of each part, including address bits shared among condition inputs
@@ -35,6 +36,7 @@ The logical control word, the control inputs, and the behavior they select are d
 | `FP_CMD[2:0]` | the encoded front-panel command (section 5.2) |
 | `SEQ_OVL[2:0]` | the sequencer slice's 3-bit overlay field: the running-only sequencer inputs while running, `FP_CMD[2:0]` while halted (section 5.6) |
 | `IR_SEQ` | the 1-bit sequencer address input carrying the one instruction decode the sequencer slice needs in the current TS (section 5.4) |
+| timing ROM | the ROM that gives each TS its length and TP width ([Timing Terminology §3.5](../09-timing/01-terminology.md#35-timing-rom)). It is not part of the control store, but it is built and loaded the same way (section 3.1) |
 | 28C256 | a parallel EEPROM with 15 address bits and 8 data bits (32K × 8) |
 | shadow SRAM | an AS7C256C-15 32K × 8 static RAM loaded from a 28C256 at power-on; the control store is read from it ([Shadow Copy](./09-shadow-copy.md)) |
 
@@ -55,6 +57,31 @@ The control store is sparse: most addresses are unreachable or repeat another ad
 ---
 
 ## 3. Overview
+
+### 3.1 Structure
+
+![Control Store Block Diagram](../../diagrams/control/control-store-block-diagram/export/control-store-block-diagram.png)
+
+The diagram shows the four ROMs, the registers that join them, and the control word the two slices produce. The Datapath ROM and Sequencer ROM are the datapath and sequencer slices. Each address box stands for that ROM's full address, which is formed by logic shown in section 3.2 and sections 5 and 6.
+
+The control store and the timing ROM are four ROMs. Each device is a 28C256 shadowed by an SRAM (section 2).
+
+| ROM | Devices | Address | Output | Goes to |
+|---|---|---|---|---|
+| Mapping ROM (section 5.3) | 1 | `IR[11:0]`, `TS_CODE` | the entry for the following TS of EXECUTE: variant, overlay group, and sequencer decode | `MAPR`, then the EXECUTE selection of `VARIANT`, `DP_OVL_SEL`, and `IR_SEQ` (section 5.4) |
+| Datapath slice (section 4.2) | 5 | `MS_EFF`, `TS_CODE`, `VARIANT`, `DP_OVL[4:0]` | every encoded field except the sequencer fields: 40 bits | the receivers of those fields |
+| Sequencer slice (section 4.1) | 1 | `MS_EFF`, `TS_CODE`, the sequencer inputs, `SEQ_OVL[2:0]`, `IR_SEQ`, `IR_NO_EXECUTE`, `IR_OPR_HLT` | `MS_NEXT`, `MS_LOAD`, `RUN_NEXT`, `HLT_REQ_NEXT`, `/INITIALIZE` | `MS`, `RUN`, and `HLT_REQ`; `/INITIALIZE` |
+| Timing ROM ([Timing Terminology §3.5](../09-timing/01-terminology.md#35-timing-rom)) | 1 | `MS_EFF`, `TS_CODE`, `AUTO_INDEX_REQUIRED`, `TIMING_MODE[1:0]` | the setup length and TP width of the current TS | the timing generator |
+
+How they relate:
+
+- **Two levels.** The mapping ROM is the first level of the control store and the two slices are the second ([Control Addressing §2.1](./02-control-addressing.md#21-partitioned-and-two-level-control-stores)). The mapping ROM's output is held in `MAPR` and is used only to address the slices and to select the datapath overlay. It is read one TS ahead, so only one ROM access lies between a TS boundary and a settled control word (section 5.4.3).
+- **Two parallel slices.** Each slice has its own address and produces its own fields, and no field comes from both. Together they produce the encoded control word. Both read `MS_EFF` and `TS_CODE`.
+- **The timing ROM is outside the control word.** It reads the same major and timing state and decides how long the current TS lasts and where its TP falls. Its outputs reach no control-word field ([Control Model §8.4](./01-control-model.md#84-realizations-outside-the-control-word)).
+- **Joined only through registers.** Each ROM's output reaches another ROM's address only through a register that changes at a TP: the sequencer slice through `MS`, `RUN`, and `HLT_REQ`; the mapping ROM through `MAPR`; and the timing ROM through TSEQ, whose TP advances the TS code. This is the only way a control-word field reaches a control input ([Control Word §10](./04-control-word.md#10-isolation-from-addressing)).
+- **One shadow copy.** All four are loaded from their EEPROMs by the same copy during the power-on reset ([Shadow Copy](./09-shadow-copy.md)).
+
+### 3.2 Slice Addresses
 
 ![Control Store Organization](../../diagrams/control/control-store-organization/export/control-store-organization.png)
 

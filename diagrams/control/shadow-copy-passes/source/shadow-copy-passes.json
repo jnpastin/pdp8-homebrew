@@ -1,0 +1,42 @@
+{signal: [
+	['Normal Mode',
+   {name: 'Supervisor Reset (Sync)', wave: '01.......'},
+   {name: 'Copy Address Clock', wave: '0.p.....l'},
+   {name: 'Copy Address', wave: '========.',data: ['0 (held)', 0, 1, 2, , 32766, 32767, 0]},
+   {name: 'Pass Bit', wave: '0......1.'},
+   {name: 'Data Source', wave:'=......z=', data: ['EEPROM', 'SRAM']},
+   {name: 'EEPROM <o>OE</o>', wave: '0......1.'},
+   {name: 'SRAM <o>OE</o>', wave: '1.......0'},
+   {name: 'SRAM <o>WE</o>', wave: '1.............01.....01.....01.............01.....01..............', period: 0.125},
+	 {name: 'ROM Copy Done', wave: '0.......1'},
+	 {name: 'Power On Reset', wave: '1.......0'},
+	 {name: 'EEPROM <o>CS</o>', wave: '0.......1'},
+   {name: 'Address Mux Select', wave: '=.......=', data: ['Copy', 'Run-time']},
+  ],
+  {},
+  ['Validation Mode',
+   {name: 'Supervisor Reset (Sync)', wave: '1........'},
+   {name: 'Copy Address Clock', wave: 'p........'},
+   {name: 'Copy Address', wave: '=========',data: [32767, 0, 1, 2, , 32767, 0, 1, 2]},
+   {name: 'Pass Bit', wave: '01....0..'},
+   {name: 'Data Source', wave:'=z=...z=.', data: ['EEPROM', 'SRAM', 'EEPROM']},
+   {name: 'EEPROM <o>OE</o>', wave: '01.....0.'},
+   {name: 'SRAM <o>OE</o>', wave: '1.0...1..'},
+   {name: 'SRAM <o>WE</o>', wave: '1...01....................................................01.....01', period: 0.125},
+	 {name: 'ROM Copy Done', wave: '0........'},
+	 {name: 'Power On Reset', wave: '1........'},
+	 {name: 'EEPROM <o>CS</o>', wave: '0........'},
+   {name: 'Address Mux Select', wave: '=........', data: ['Copy                   ']},
+  ],
+ ],
+ config: {
+   hscale: 2
+ },
+ head:{
+  text: 'Shadow Copy Passes'
+ },
+ foot:{
+   text: 'One Cell = One Address Cycle = Eight TCLKs'
+ },
+ 'gaps': ' . . . . s ', 
+}
