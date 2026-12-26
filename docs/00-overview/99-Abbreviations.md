@@ -119,6 +119,8 @@ CONTROL_WORD = [Control Word](../04-control/04-control-word.md#2-control-word-de
 
 CTRL_ADDR = [Control Address](../04-control/02-control-addressing.md#2-control-address-definition)
 
+CTRL_DBG_SEL[2:0] = [Control-store debug select](../10-physical-design/01-packaging.md#6-shadow-copy-switches)
+
 DP_OVL[4:0] = [Datapath Overlay](../04-control/08-control-store-organization.md#6-datapath-overlay)
 
 DP_OVL_SEL[1:0] = [Datapath Overlay Select](../04-control/08-control-store-organization.md#542-execute-selection)
@@ -145,7 +147,7 @@ OPR_PASS = [OPR Pass Unit Load](../03-microarchitecture/02-micro-operations.md#o
 
 SEQ_OVL[2:0] = [Sequencer Overlay](../04-control/08-control-store-organization.md#56-sequencer-slice-address)
 
-TIMING_MODE[1:0] = [Speed mode jumper](../09-timing/01-terminology.md#35-timing-rom)
+TIMING_MODE = [Speed mode jumper](../09-timing/01-terminology.md#35-timing-rom)
 
 TS_CODE[1:0] = [Timing-State Code](../04-control/08-control-store-organization.md#51-major-state-and-timing-state-codes)
 

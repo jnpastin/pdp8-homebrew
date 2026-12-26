@@ -67,15 +67,12 @@ class BuildTests(unittest.TestCase):
             for ts in (1, 2, 3, 4):
                 self.assertEqual(byte(self.image, code, ts, 0), byte(self.image, code, ts, 1))
 
-    def test_reserved_modes_repeat_mode_1(self):
-        for code in range(5):
-            for ts in (1, 2, 3, 4):
-                for mode in (2, 3):
-                    self.assertEqual(byte(self.image, code, ts, 0, mode), byte(self.image, code, ts, 0, 1))
+    def test_tied_low_a1_holds_zero(self):
+        self.assertTrue(all(v == 0 for a, v in enumerate(self.image[:256]) if a & 0b10))
 
     def test_unused_major_states_are_slow_with_one_step_tps(self):
         for code in (5, 6, 7):
-            for mode in range(4):
+            for mode in (0, 1):
                 self.assertEqual([byte(self.image, code, ts, 0, mode) for ts in (1, 2, 3, 4)],
                                  [0x05, 0x07, 0x06, 0x06])
 

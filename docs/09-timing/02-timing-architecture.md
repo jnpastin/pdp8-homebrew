@@ -93,7 +93,7 @@ The lengths include TP. TP is two steps wide, in both modes, in the TSs that can
 | DMA | TS2 | controller |
 | Console transaction | TP_FP | DEPOSIT |
 
-`TIMING_MODE` codes 2 and 3 are reserved. Mode 0 is the normal mode; mode 1 is for hardware bring-up.
+`TIMING_MODE` is one bit. Mode 0 is the normal mode; mode 1 is for hardware bring-up.
 
 The two lengths follow the PDP-8/E's fast and slow memory cycles (KK8-E and M8330; PDP-8/E Maintenance Manual, volume 1, §3.14, p. 3-48, and §3.17, p. 3-53):
 

@@ -71,7 +71,7 @@ The control store and the timing ROM are four ROMs. Each device is a 28C256 shad
 | Mapping ROM (section 5.3) | 1 | `IR[11:0]`, `TS_CODE` | the entry for the following TS of EXECUTE: variant, overlay group, and sequencer decode | `MAPR`, then the EXECUTE selection of `VARIANT`, `DP_OVL_SEL`, and `IR_SEQ` (section 5.4) |
 | Datapath slice (section 4.2) | 5 | `MS_EFF`, `TS_CODE`, `VARIANT`, `DP_OVL[4:0]` | every encoded field except the sequencer fields: 40 bits | the receivers of those fields |
 | Sequencer slice (section 4.1) | 1 | `MS_EFF`, `TS_CODE`, the sequencer inputs, `SEQ_OVL[2:0]`, `IR_SEQ`, `IR_NO_EXECUTE`, `IR_OPR_HLT` | `MS_NEXT`, `MS_LOAD`, `RUN_NEXT`, `HLT_REQ_NEXT`, `/INITIALIZE` | `MS`, `RUN`, and `HLT_REQ`; `/INITIALIZE` |
-| Timing ROM ([Timing Terminology §3.5](../09-timing/01-terminology.md#35-timing-rom)) | 1 | `MS_EFF`, `TS_CODE`, `AUTO_INDEX_REQUIRED`, `TIMING_MODE[1:0]` | the setup length and TP width of the current TS | the timing generator |
+| Timing ROM ([Timing Terminology §3.5](../09-timing/01-terminology.md#35-timing-rom)) | 1 | `MS_EFF`, `TS_CODE`, `AUTO_INDEX_REQUIRED`, `TIMING_MODE` | the setup length and TP width of the current TS | the timing generator |
 
 How they relate:
 

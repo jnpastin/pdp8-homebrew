@@ -22,7 +22,8 @@ Layout (Timing Terminology §3.5):
 | A7–A5 | `MS_EFF` |
 | A4–A3 | TS code (TS − 1) |
 | A2 | `AUTO_INDEX_REQUIRED` |
-| A1–A0 | `TIMING_MODE` |
+| A1 | 0 |
+| A0 | `TIMING_MODE` |
 | A14–A8 | 0 |
 
 | Data bits | Content |
@@ -31,7 +32,7 @@ Layout (Timing Terminology §3.5):
 | D3 | TP width − 1 |
 | D7–D4 | 0 |
 
-A context that does not name `AUTO_INDEX_REQUIRED` gets the same entries for both values. The reserved `TIMING_MODE` codes 2 and 3 repeat mode 1. `MS_EFF` codes that are not major states (5, 6, and 7, `HALTED`) hold EXECUTE's mode-1 TS lengths with one-step TPs. Addresses with A14–A8 not zero hold 0.
+A context that does not name `AUTO_INDEX_REQUIRED` gets the same entries for both values. `MS_EFF` codes that are not major states (5, 6, and 7, `HALTED`) hold EXECUTE's mode-1 TS lengths with one-step TPs. Addresses with A1 or any of A14–A8 not zero hold 0.
 
 ## 4. Outputs
 
@@ -74,4 +75,4 @@ The pipeline runs it after the control-store packer. It is not run for a frozen 
 python -m unittest discover -s tools/rom-generation/timing-rom-generator/tests -p "test_*.py"
 ```
 
-The tests cover the layout, every documented entry, the `AUTO_INDEX_REQUIRED`, reserved-mode, and unused-state rules, each diagnostic, and the repository's own documentation, including the 76-TSTEP ISZ + JMP loop of Timing Architecture §5.1.
+The tests cover the layout, every documented entry, the `AUTO_INDEX_REQUIRED`, tied-low-bit, and unused-state rules, each diagnostic, and the repository's own documentation, including the 76-TSTEP ISZ + JMP loop of Timing Architecture §5.1.

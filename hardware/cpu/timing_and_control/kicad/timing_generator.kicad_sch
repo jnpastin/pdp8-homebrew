@@ -10,20 +10,94 @@
 		(company "Jeremy Pastin")
 	)
 	(lib_symbols)
-	(hierarchical_label "ROM_CPY_A[0..14]"
+	(wire
+		(pts
+			(xy 118.11 96.52) (xy 171.45 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "232f898a-f4f2-4392-97af-aaa1090a5d31")
+	)
+	(bus
+		(pts
+			(xy 118.11 100.33) (xy 171.45 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "452da102-44c6-4ccc-a1ab-055de66a984f")
+	)
+	(bus
+		(pts
+			(xy 118.11 92.71) (xy 171.45 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4f9f49f-0a91-4444-87ce-6364f82c3113")
+	)
+	(hierarchical_label "TCLK_A_Y4"
 		(shape input)
-		(at 118.11 102.87 0)
+		(at 171.45 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "05b15b1f-edcd-4c40-be9c-ee3090ea3e88")
+	)
+	(hierarchical_label "ROM_CPY_G_A[0..14]"
+		(shape input)
+		(at 72.39 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0e56eeb8-7db5-481e-91b3-cb017ed2a696")
+	)
+	(hierarchical_label "TP"
+		(shape output)
+		(at 214.63 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "0e56eeb8-7db5-481e-91b3-cb017ed2a696")
+		(uuid "268ecfaf-fa5f-4a65-95d7-6f0f9777c243")
 	)
-	(hierarchical_label "~{ROM_OE_Y2}"
+	(hierarchical_label "MS_EFF_[0..2]"
 		(shape input)
-		(at 65.405 101.6 180)
+		(at 72.39 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "335a5ea9-918f-4948-b28f-850232d597cd")
+	)
+	(hierarchical_label "FP_CMD_DONE"
+		(shape output)
+		(at 214.63 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "38fa2e7d-60b8-4334-ad6e-41922217c507")
+	)
+	(hierarchical_label "~{ROM_OE_F_Y2}"
+		(shape input)
+		(at 72.39 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -32,20 +106,64 @@
 		)
 		(uuid "41c86e1a-f9eb-4459-9bce-43d2da96630d")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y1}"
+	(hierarchical_label "FP_CMD_CAPT"
 		(shape input)
-		(at 118.11 106.68 0)
+		(at 171.45 125.73 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
+		)
+		(uuid "53faee95-4cb4-47db-9a80-2e8f068d90a6")
+	)
+	(hierarchical_label "~{PWR_ON_RST_B_Y1}"
+		(shape input)
+		(at 72.39 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
 		)
 		(uuid "54ffb510-966e-494c-83d9-c756fd98beeb")
 	)
-	(hierarchical_label "~{RAM_WE_Y6}"
+	(hierarchical_label "PWR_ON_RST_A_Y6"
 		(shape input)
-		(at 65.405 94.615 180)
+		(at 171.45 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7965da13-3471-4305-a2e5-5760e21c5119")
+	)
+	(hierarchical_label "TCLK_A_Y5"
+		(shape input)
+		(at 171.45 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "79660943-77fb-4daa-9e47-43bcbba04aa4")
+	)
+	(hierarchical_label "RUN"
+		(shape input)
+		(at 171.45 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a534a827-386b-4348-9f43-f2c8e2fe4800")
+	)
+	(hierarchical_label "~{RAM_WE_F_Y6}"
+		(shape input)
+		(at 72.39 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -54,31 +172,268 @@
 		)
 		(uuid "afeb98dd-d1e9-476e-9cda-c8b151957018")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y4}"
-		(shape input)
-		(at 118.11 110.49 0)
+	(hierarchical_label "TS[1..4]"
+		(shape output)
+		(at 214.63 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
+		(uuid "c5bc5b38-579e-495c-ab98-3654689b71e0")
+	)
+	(hierarchical_label "~{PWR_ON_RST_B_Y4}"
+		(shape input)
+		(at 72.39 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
 		(uuid "c9b66e34-cb41-43f9-a9ac-b9c9a8f94e65")
 	)
-	(hierarchical_label "~{RAM_OE_Y4}"
-		(shape input)
-		(at 118.11 92.075 0)
+	(hierarchical_label "DB_VALID"
+		(shape output)
+		(at 214.63 118.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
+		)
+		(uuid "caacd8d3-da3e-404e-9805-5e7d751c4324")
+	)
+	(hierarchical_label "~{WR_PULSE}"
+		(shape output)
+		(at 214.63 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e865d467-e06f-447b-a55c-b5e1491c0bba")
+	)
+	(hierarchical_label "AUTO_INDEX_REQUIRED"
+		(shape input)
+		(at 72.39 123.19 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eae11d51-eb86-47f6-a3e9-936c41a3fde0")
+	)
+	(hierarchical_label "CW_VALID"
+		(shape output)
+		(at 214.63 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f33622fe-b500-4c14-b5e4-9d1b764203e0")
+	)
+	(hierarchical_label "~{RAM_OE_F_Y4}"
+		(shape input)
+		(at 72.39 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
 		)
 		(uuid "fd344e81-dc9c-4010-b85d-255f1fe0af01")
 	)
 	(sheet
-		(at 65.405 88.9)
-		(size 52.705 41.275)
+		(at 171.45 88.9)
+		(size 43.18 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0cc6b498-b2d7-4ffe-a394-23ecbe3bc19d")
+		(property "Sheetname" "TS & TP Generator"
+			(at 171.45 88.1884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ts_tp_generator.kicad_sch"
+			(at 171.45 130.1246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "TIMING_D[0..7]" bidirectional
+			(at 171.45 92.71 180)
+			(uuid "7227657b-4a3d-4fd2-ba7e-5981b03ee7bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TIMING_MODE" output
+			(at 171.45 96.52 180)
+			(uuid "c692ffa4-3892-48a4-b8d9-f213df0af762")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TS_CODE_[0..1]" output
+			(at 171.45 100.33 180)
+			(uuid "194f906c-ae27-4d6c-853b-5b4e7ecab900")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CW_VALID" output
+			(at 214.63 114.3 0)
+			(uuid "6dba9792-6492-4dcf-b4e3-797897a7c7f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TP" output
+			(at 214.63 96.52 0)
+			(uuid "10448c38-9b03-4e43-a25e-7ce3d098294f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{WR_PULSE}" output
+			(at 214.63 110.49 0)
+			(uuid "9727d83e-4a03-4e68-92ca-7cc3b7e26971")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FP_CMD_CAPT" input
+			(at 171.45 125.73 180)
+			(uuid "1eb9ab42-efb0-4dc8-9e1c-1e063aae1ae6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FP_CMD_DONE" output
+			(at 214.63 102.87 0)
+			(uuid "51f49476-f225-4bc5-8a20-dfb1260cd055")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RUN" input
+			(at 171.45 121.92 180)
+			(uuid "dd959c10-1fb3-4651-9bc5-e6476a519f26")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TCLK_A_Y4" input
+			(at 171.45 105.41 180)
+			(uuid "326a889e-f346-43d2-a449-4dab2ecb92b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TCLK_A_Y5" input
+			(at 171.45 109.22 180)
+			(uuid "e76aade6-ae78-442e-992f-9502349f0e16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWR_ON_RST_A_Y6" input
+			(at 171.45 115.57 180)
+			(uuid "1bc5e6a9-3410-4b44-9ff5-4b91ca1effb1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TS[1..4]" output
+			(at 214.63 92.71 0)
+			(uuid "098c16e4-b3b5-48a3-8bdc-929c531cc3d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DB_VALID" output
+			(at 214.63 118.11 0)
+			(uuid "b0ddcb86-00db-4024-a341-726de24e7050")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/86635d98-8c29-46c2-80aa-5a87e3967f42/5142f61d-54b2-47c8-bf74-e318d19c860d"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 72.39 88.9)
+		(size 45.72 41.91)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -92,8 +447,8 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "c34385ae-ff4e-403c-a89c-1578bbc1c317")
-		(property "Sheetname" "Timing Rom"
-			(at 65.405 88.1884 0)
+		(property "Sheetname" "Timing ROM"
+			(at 72.39 88.1884 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -102,7 +457,7 @@
 			)
 		)
 		(property "Sheetfile" "timing_rom.kicad_sch"
-			(at 65.405 130.7596 0)
+			(at 72.39 130.7596 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -110,28 +465,18 @@
 				(justify left top)
 			)
 		)
-		(pin "ROM_CPY_A[0..14]" input
-			(at 118.11 102.87 0)
+		(pin "ROM_CPY_G_A[0..14]" input
+			(at 72.39 106.68 180)
 			(uuid "9fea12f3-eba4-48e3-8bb9-12afd08db254")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
-			)
-		)
-		(pin "TIMING_ADDR_[0..14]" input
-			(at 118.11 99.06 0)
-			(uuid "c4ae9acc-bc7e-4d73-b33b-413796907b00")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "TIMING_D[0..7]" bidirectional
-			(at 118.11 95.25 0)
+			(at 118.11 92.71 0)
 			(uuid "93020730-ec59-40e5-8959-8bcfb3e5f80d")
 			(effects
 				(font
@@ -140,38 +485,38 @@
 				(justify right)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y1}" input
-			(at 118.11 106.68 0)
+		(pin "~{PWR_ON_RST_B_Y1}" input
+			(at 72.39 113.03 180)
 			(uuid "7f8fd4a0-814d-4cd6-aa3d-00e2c8571712")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y4}" input
-			(at 118.11 110.49 0)
+		(pin "~{PWR_ON_RST_B_Y4}" input
+			(at 72.39 116.84 180)
 			(uuid "3ea14a5a-9ecc-40e5-8b26-f4a7e0345ceb")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(pin "~{RAM_OE_Y4}" input
-			(at 118.11 92.075 0)
+		(pin "~{RAM_OE_F_Y4}" input
+			(at 72.39 96.52 180)
 			(uuid "48f6d649-06dc-4af2-bf05-de7590fd3dab")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(pin "~{RAM_WE_Y6}" input
-			(at 65.405 94.615 180)
+		(pin "~{RAM_WE_F_Y6}" input
+			(at 72.39 92.71 180)
 			(uuid "5f3a9c06-4243-40ff-bfc3-9e13e8e7f3ad")
 			(effects
 				(font
@@ -180,14 +525,54 @@
 				(justify left)
 			)
 		)
-		(pin "~{ROM_OE_Y2}" input
-			(at 65.405 101.6 180)
+		(pin "~{ROM_OE_F_Y2}" input
+			(at 72.39 100.33 180)
 			(uuid "2caf8b8f-5221-4062-a52d-857356265ae8")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "AUTO_INDEX_REQUIRED" input
+			(at 72.39 123.19 180)
+			(uuid "82bd13e0-96da-48ed-8492-60ef493ba7dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MS_EFF_[0..2]" input
+			(at 72.39 127 180)
+			(uuid "a21d6c2f-5905-461f-9024-42c739c936bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TIMING_MODE" input
+			(at 118.11 96.52 0)
+			(uuid "3e15c2b1-6a5c-4522-b2f8-af7c0503aaab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TS_CODE_[0..1]" input
+			(at 118.11 100.33 0)
+			(uuid "dce7618e-4b03-453f-87b3-c3561a8d0024")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances

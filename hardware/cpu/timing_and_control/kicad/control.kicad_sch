@@ -11,14 +11,14 @@
 	)
 	(lib_symbols)
 	(junction
-		(at 201.93 97.155)
+		(at 201.93 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d9adbc67-8c82-426f-a793-b8ba278684ae")
+		(uuid "51d5344e-2313-472f-ae45-139996fbd5c3")
 	)
 	(bus
 		(pts
-			(xy 173.99 66.675) (xy 201.93 66.675)
+			(xy 173.99 68.58) (xy 201.93 68.58)
 		)
 		(stroke
 			(width 0)
@@ -28,7 +28,17 @@
 	)
 	(bus
 		(pts
-			(xy 201.93 135.255) (xy 201.93 97.155)
+			(xy 201.93 68.58) (xy 201.93 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5dccffd6-ef7e-471f-9edd-28b5b8965664")
+	)
+	(bus
+		(pts
+			(xy 201.93 106.68) (xy 201.93 138.43)
 		)
 		(stroke
 			(width 0)
@@ -38,7 +48,7 @@
 	)
 	(bus
 		(pts
-			(xy 175.26 135.255) (xy 201.93 135.255)
+			(xy 175.26 138.43) (xy 201.93 138.43)
 		)
 		(stroke
 			(width 0)
@@ -48,7 +58,7 @@
 	)
 	(bus
 		(pts
-			(xy 175.26 97.155) (xy 201.93 97.155)
+			(xy 175.26 106.68) (xy 201.93 106.68)
 		)
 		(stroke
 			(width 0)
@@ -56,19 +66,9 @@
 		)
 		(uuid "adc1f6c7-ce3b-4059-b782-016d30fc7403")
 	)
-	(bus
-		(pts
-			(xy 201.93 66.675) (xy 201.93 97.155)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df4de9af-f8dc-4a96-973d-ebab08a83eb2")
-	)
 	(hierarchical_label "SEQUENCER_D[0..7]"
 		(shape bidirectional)
-		(at 175.26 127.635 0)
+		(at 175.26 128.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -77,9 +77,9 @@
 		)
 		(uuid "0aa9148b-5f89-4fb8-89a3-a634f943f50f")
 	)
-	(hierarchical_label "ROM_CPY_A[0..14]"
+	(hierarchical_label "ROM_CPY_G_A[0..14]"
 		(shape input)
-		(at 201.93 97.155 0)
+		(at 201.93 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -90,7 +90,7 @@
 	)
 	(hierarchical_label "MAPPING_D[0..7]"
 		(shape bidirectional)
-		(at 173.99 62.865 0)
+		(at 173.99 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -99,9 +99,9 @@
 		)
 		(uuid "200d87f4-a813-4e0f-b74d-9b6d86c13d39")
 	)
-	(hierarchical_label "~{ROM_OE_Y2}"
+	(hierarchical_label "~{ROM_OE_F_Y2}"
 		(shape input)
-		(at 121.92 64.135 180)
+		(at 121.92 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -110,108 +110,108 @@
 		)
 		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
 	)
-	(hierarchical_label "~{RAM_OE_Y4}"
+	(hierarchical_label "~{RAM_OE_F_Y4}"
 		(shape input)
-		(at 121.92 66.675 180)
+		(at 121.92 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eadb")
 	)
-	(hierarchical_label "~{ROM_OE_Y2}"
+	(hierarchical_label "~{ROM_OE_F_Y2}"
 		(shape input)
-		(at 121.92 97.155 180)
+		(at 121.92 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eadc")
 	)
-	(hierarchical_label "~{ROM_OE_Y1}"
+	(hierarchical_label "~{ROM_OE_F_Y1}"
 		(shape input)
-		(at 121.92 94.615 180)
+		(at 121.92 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eadd")
 	)
-	(hierarchical_label "~{ROM_OE_Y2}"
+	(hierarchical_label "~{ROM_OE_F_Y2}"
 		(shape input)
-		(at 122.555 130.81 180)
+		(at 121.92 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eade")
 	)
-	(hierarchical_label "~{RAM_OE_Y4}"
+	(hierarchical_label "~{RAM_OE_F_Y4}"
 		(shape input)
-		(at 122.555 133.985 180)
+		(at 121.92 137.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eadf")
 	)
-	(hierarchical_label "~{RAM_OE_Y4}"
+	(hierarchical_label "~{RAM_OE_F_Y4}"
 		(shape input)
-		(at 121.92 103.505 180)
+		(at 121.92 105.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eae0")
 	)
-	(hierarchical_label "~{RAM_OE_Y3}"
+	(hierarchical_label "~{RAM_OE_F_Y3}"
 		(shape input)
-		(at 121.92 100.965 180)
+		(at 121.92 102.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eae1")
 	)
-	(hierarchical_label "~{RAM_WE_Y5}"
+	(hierarchical_label "~{RAM_WE_F_Y5}"
 		(shape input)
-		(at 121.92 107.315 180)
+		(at 121.92 109.22 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eae2")
 	)
-	(hierarchical_label "~{RAM_WE_Y6}"
+	(hierarchical_label "~{RAM_WE_F_Y6}"
 		(shape input)
-		(at 121.92 109.855 180)
+		(at 121.92 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "38ff331c-5e39-4534-9482-9bec1607eada")
+		(uuid "38ff331c-5e39-4534-9482-9bec1607eae3")
 	)
 	(hierarchical_label "DP_ROM_CPY_A[0..14]"
 		(shape input)
-		(at 175.26 94.615 0)
+		(at 175.26 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -222,7 +222,7 @@
 	)
 	(hierarchical_label "DP_ADDR_[0..14]"
 		(shape input)
-		(at 175.26 92.075 0)
+		(at 175.26 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -231,9 +231,9 @@
 		)
 		(uuid "3fbad2ca-9a82-43c8-8ed6-e3dd00c089d4")
 	)
-	(hierarchical_label "~{RAM_WE_Y6}"
+	(hierarchical_label "~{RAM_WE_F_Y6}"
 		(shape input)
-		(at 122.555 137.16 180)
+		(at 121.92 139.7 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -242,9 +242,9 @@
 		)
 		(uuid "78f4ab49-50d7-4b24-8465-92399945d53b")
 	)
-	(hierarchical_label "~{RAM_WE_Y6}"
+	(hierarchical_label "~{RAM_WE_F_Y6}"
 		(shape input)
-		(at 121.92 69.215 180)
+		(at 121.92 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -255,7 +255,7 @@
 	)
 	(hierarchical_label "SEQUENCER_ADDR_[0..14]"
 		(shape input)
-		(at 175.26 131.445 0)
+		(at 175.26 133.35 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -266,7 +266,7 @@
 	)
 	(hierarchical_label "DP_D[0..39]"
 		(shape bidirectional)
-		(at 175.26 89.535 0)
+		(at 175.26 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -275,9 +275,9 @@
 		)
 		(uuid "d78700db-822e-4a40-aed7-1ee88604ac16")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y2}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y2}"
 		(shape input)
-		(at 121.92 53.34 180)
+		(at 121.92 54.61 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -286,75 +286,75 @@
 		)
 		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y4}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y4}"
 		(shape input)
-		(at 121.92 56.515 180)
+		(at 121.92 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b829")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y4}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y4}"
 		(shape input)
-		(at 121.92 88.265 180)
+		(at 121.92 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b82a")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y6}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y6}"
 		(shape input)
-		(at 121.92 90.805 180)
+		(at 121.92 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b82b")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y3}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y3}"
 		(shape input)
-		(at 121.92 85.725 180)
+		(at 121.92 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b82c")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y5}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y5}"
 		(shape input)
-		(at 122.555 122.555 180)
+		(at 121.92 125.73 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b82d")
 	)
-	(hierarchical_label "~{PWR_ON_RST_Y4}"
+	(hierarchical_label "~{PWR_ON_RST_B_Y4}"
 		(shape input)
-		(at 122.555 120.015 180)
+		(at 121.92 123.19 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "d807bb35-3427-4db4-9720-c00a6de8b828")
+		(uuid "d807bb35-3427-4db4-9720-c00a6de8b82e")
 	)
 	(hierarchical_label "MAPPING_ADDR_[0..14]"
 		(shape input)
-		(at 173.99 59.055 0)
+		(at 173.99 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -364,7 +364,7 @@
 		(uuid "db51672c-d481-4bec-a2aa-764bb9a7ec98")
 	)
 	(sheet
-		(at 121.92 50.165)
+		(at 121.92 50.8)
 		(size 52.07 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -379,8 +379,8 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76")
-		(property "Sheetname" "Mapping Rom"
-			(at 121.92 49.4534 0)
+		(property "Sheetname" "Mapping ROM"
+			(at 121.92 50.0884 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -389,7 +389,7 @@
 			)
 		)
 		(property "Sheetfile" "mapping_rom.kicad_sch"
-			(at 121.92 76.1496 0)
+			(at 121.92 76.7846 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -398,7 +398,7 @@
 			)
 		)
 		(pin "MAPPING_ADDR_[0..14]" input
-			(at 173.99 59.055 0)
+			(at 173.99 63.5 0)
 			(uuid "85cefaff-a9f9-451f-bc5d-5fcc36a86f62")
 			(effects
 				(font
@@ -408,7 +408,7 @@
 			)
 		)
 		(pin "MAPPING_D[0..7]" bidirectional
-			(at 173.99 62.865 0)
+			(at 173.99 58.42 0)
 			(uuid "1e062714-198a-4dc0-bb84-80dd12f49859")
 			(effects
 				(font
@@ -417,8 +417,8 @@
 				(justify right)
 			)
 		)
-		(pin "ROM_CPY_A[0..14]" input
-			(at 173.99 66.675 0)
+		(pin "ROM_CPY_G_A[0..14]" input
+			(at 173.99 68.58 0)
 			(uuid "61dbbc71-9366-4d7e-976c-1be5e1d42b2f")
 			(effects
 				(font
@@ -427,8 +427,8 @@
 				(justify right)
 			)
 		)
-		(pin "~{ROM_OE_Y2}" input
-			(at 121.92 64.135 180)
+		(pin "~{ROM_OE_F_Y2}" input
+			(at 121.92 66.04 180)
 			(uuid "0bc52fe1-1fd1-461f-b9d9-3fcf04b75a70")
 			(effects
 				(font
@@ -437,8 +437,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y2}" input
-			(at 121.92 53.34 180)
+		(pin "~{PWR_ON_RST_B_Y2}" input
+			(at 121.92 54.61 180)
 			(uuid "f05a68a4-0ad2-4c40-9149-024de0b1f917")
 			(effects
 				(font
@@ -447,8 +447,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y4}" input
-			(at 121.92 56.515 180)
+		(pin "~{PWR_ON_RST_B_Y4}" input
+			(at 121.92 58.42 180)
 			(uuid "69901105-e3c0-4c31-a54c-13cda8261e7c")
 			(effects
 				(font
@@ -457,8 +457,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_OE_Y4}" input
-			(at 121.92 66.675 180)
+		(pin "~{RAM_OE_F_Y4}" input
+			(at 121.92 68.58 180)
 			(uuid "c780a868-9e35-443d-a714-af2b1dfb685a")
 			(effects
 				(font
@@ -467,181 +467,9 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_WE_Y6}" input
-			(at 121.92 69.215 180)
+		(pin "~{RAM_WE_F_Y6}" input
+			(at 121.92 71.12 180)
 			(uuid "69143ac8-874b-458d-aa48-848e7c2ed7bb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "timing_and_control"
-				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
-					(page "16")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 121.92 83.185)
-		(size 53.34 27.94)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "7291af6b-55d7-4988-a20f-276cfee3dfa6")
-		(property "Sheetname" "Datapath Rom"
-			(at 121.92 82.4734 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "datapath_rom.kicad_sch"
-			(at 121.92 111.7096 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "DP_D[0..39]" bidirectional
-			(at 175.26 89.535 0)
-			(uuid "ff83b469-8fd3-4647-820f-3530e247f820")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "DP_ADDR_[0..14]" input
-			(at 175.26 92.075 0)
-			(uuid "bb430f41-4cee-4efe-9d5a-481eff09d797")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "DP_ROM_CPY_A[0..14]" input
-			(at 175.26 94.615 0)
-			(uuid "a7202e07-8901-4318-88f6-feb7e9aa94b0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "ROM_CPY_A[0..14]" input
-			(at 175.26 97.155 0)
-			(uuid "d0f36271-adb1-4a62-b589-4cc844ce6fe6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "~{PWR_ON_RST_Y3}" input
-			(at 121.92 85.725 180)
-			(uuid "bb46acc7-96f4-4342-875f-5322ca1bed82")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{PWR_ON_RST_Y4}" input
-			(at 121.92 88.265 180)
-			(uuid "303e2d9f-6e00-43c0-a2df-c7abfc4d51a5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{PWR_ON_RST_Y6}" input
-			(at 121.92 90.805 180)
-			(uuid "26639dee-8517-431f-87a4-cef3de98b51f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{RAM_OE_Y3}" input
-			(at 121.92 100.965 180)
-			(uuid "a01ad5bf-cb55-433c-85a0-50fd4b5f8fb5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{RAM_OE_Y4}" input
-			(at 121.92 103.505 180)
-			(uuid "c98d324a-405c-44f1-8a36-62a876bcdec1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{RAM_WE_Y5}" input
-			(at 121.92 107.315 180)
-			(uuid "cf7b943d-c74e-46b8-b78f-f39cafe080d0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{RAM_WE_Y6}" input
-			(at 121.92 109.855 180)
-			(uuid "4358748b-ed2f-4a9a-83eb-421f2f30a951")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{ROM_OE_Y1}" input
-			(at 121.92 94.615 180)
-			(uuid "e7a912a0-1513-45c3-979b-d982e85b29ea")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "~{ROM_OE_Y2}" input
-			(at 121.92 97.155 180)
-			(uuid "39f6adcd-3703-45d9-819a-f2d46a068f41")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -658,8 +486,180 @@
 		)
 	)
 	(sheet
-		(at 122.555 117.475)
-		(size 52.705 27.94)
+		(at 121.92 83.82)
+		(size 53.34 29.21)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7291af6b-55d7-4988-a20f-276cfee3dfa6")
+		(property "Sheetname" "Datapath ROM"
+			(at 121.92 83.1084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "datapath_rom.kicad_sch"
+			(at 121.92 113.6146 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "DP_D[0..39]" bidirectional
+			(at 175.26 91.44 0)
+			(uuid "ff83b469-8fd3-4647-820f-3530e247f820")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DP_ADDR_[0..14]" input
+			(at 175.26 96.52 0)
+			(uuid "bb430f41-4cee-4efe-9d5a-481eff09d797")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DP_ROM_CPY_A[0..14]" input
+			(at 175.26 101.6 0)
+			(uuid "a7202e07-8901-4318-88f6-feb7e9aa94b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ROM_CPY_G_A[0..14]" input
+			(at 175.26 106.68 0)
+			(uuid "d0f36271-adb1-4a62-b589-4cc844ce6fe6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{PWR_ON_RST_B_Y3}" input
+			(at 121.92 87.63 180)
+			(uuid "bb46acc7-96f4-4342-875f-5322ca1bed82")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{PWR_ON_RST_B_Y4}" input
+			(at 121.92 90.17 180)
+			(uuid "303e2d9f-6e00-43c0-a2df-c7abfc4d51a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{PWR_ON_RST_B_Y6}" input
+			(at 121.92 92.71 180)
+			(uuid "26639dee-8517-431f-87a4-cef3de98b51f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RAM_OE_F_Y3}" input
+			(at 121.92 102.87 180)
+			(uuid "a01ad5bf-cb55-433c-85a0-50fd4b5f8fb5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RAM_OE_F_Y4}" input
+			(at 121.92 105.41 180)
+			(uuid "c98d324a-405c-44f1-8a36-62a876bcdec1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RAM_WE_F_Y5}" input
+			(at 121.92 109.22 180)
+			(uuid "cf7b943d-c74e-46b8-b78f-f39cafe080d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RAM_WE_F_Y6}" input
+			(at 121.92 111.76 180)
+			(uuid "4358748b-ed2f-4a9a-83eb-421f2f30a951")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{ROM_OE_F_Y1}" input
+			(at 121.92 96.52 180)
+			(uuid "e7a912a0-1513-45c3-979b-d982e85b29ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{ROM_OE_F_Y2}" input
+			(at 121.92 99.06 180)
+			(uuid "39f6adcd-3703-45d9-819a-f2d46a068f41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "timing_and_control"
+				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
+					(page "20")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 121.92 119.38)
+		(size 53.34 27.94)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -673,8 +673,8 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "ad17ce14-2cad-457e-b0d8-4e0c3bb43c8a")
-		(property "Sheetname" "Sequencer Rom"
-			(at 122.555 116.7634 0)
+		(property "Sheetname" "Sequencer ROM"
+			(at 121.92 118.6684 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -683,7 +683,7 @@
 			)
 		)
 		(property "Sheetfile" "sequencer_rom.kicad_sch"
-			(at 122.555 145.9996 0)
+			(at 121.92 147.9046 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -691,8 +691,8 @@
 				(justify left top)
 			)
 		)
-		(pin "ROM_CPY_A[0..14]" input
-			(at 175.26 135.255 0)
+		(pin "ROM_CPY_G_A[0..14]" input
+			(at 175.26 138.43 0)
 			(uuid "347d798e-9877-48e9-8645-773bcaece978")
 			(effects
 				(font
@@ -702,7 +702,7 @@
 			)
 		)
 		(pin "SEQUENCER_ADDR_[0..14]" input
-			(at 175.26 131.445 0)
+			(at 175.26 133.35 0)
 			(uuid "b880d481-25a8-470a-b1e8-8e2e37609b0e")
 			(effects
 				(font
@@ -712,7 +712,7 @@
 			)
 		)
 		(pin "SEQUENCER_D[0..7]" bidirectional
-			(at 175.26 127.635 0)
+			(at 175.26 128.27 0)
 			(uuid "fe675b68-e5c2-498f-9edd-3cf38465391e")
 			(effects
 				(font
@@ -721,8 +721,8 @@
 				(justify right)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y4}" input
-			(at 122.555 120.015 180)
+		(pin "~{PWR_ON_RST_B_Y4}" input
+			(at 121.92 123.19 180)
 			(uuid "c8931967-5d51-4dca-983e-6dbe5a470dc2")
 			(effects
 				(font
@@ -731,8 +731,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{PWR_ON_RST_Y5}" input
-			(at 122.555 122.555 180)
+		(pin "~{PWR_ON_RST_B_Y5}" input
+			(at 121.92 125.73 180)
 			(uuid "e1d9f7aa-a365-4a88-9aec-45a42d2d8592")
 			(effects
 				(font
@@ -741,8 +741,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_OE_Y4}" input
-			(at 122.555 133.985 180)
+		(pin "~{RAM_OE_F_Y4}" input
+			(at 121.92 137.16 180)
 			(uuid "d4b73e92-6397-4208-ba57-57a983ecff29")
 			(effects
 				(font
@@ -751,8 +751,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_WE_Y6}" input
-			(at 122.555 137.16 180)
+		(pin "~{RAM_WE_F_Y6}" input
+			(at 121.92 139.7 180)
 			(uuid "375a9c7f-5251-4071-ab96-f7b80afcc8c7")
 			(effects
 				(font
@@ -761,8 +761,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{ROM_OE_Y2}" input
-			(at 122.555 130.81 180)
+		(pin "~{ROM_OE_F_Y2}" input
+			(at 121.92 133.35 180)
 			(uuid "e179db1f-aaf4-4906-9e8d-a9726f7745ff")
 			(effects
 				(font
@@ -774,7 +774,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
-					(page "17")
+					(page "19")
 				)
 			)
 		)

@@ -11,20 +11,20 @@
 	)
 	(lib_symbols)
 	(junction
-		(at 101.6 39.37)
+		(at 93.98 156.21)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7c133ac3-697d-4ddf-8878-33c3b9074a57")
+		(uuid "284e6275-5466-4e2b-a999-6fec02af99fd")
 	)
 	(junction
-		(at 26.035 92.075)
+		(at 165.1 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e27ba20f-e507-4fec-96f3-7595308f1632")
+		(uuid "717b25e7-78a0-4087-a431-b10efc79857b")
 	)
 	(wire
 		(pts
-			(xy 26.67 43.815) (xy 20.955 43.815)
+			(xy 92.71 107.95) (xy 86.36 107.95)
 		)
 		(stroke
 			(width 0)
@@ -34,17 +34,17 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 84.455) (xy 107.95 84.455)
+			(xy 93.98 154.94) (xy 93.98 156.21)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "21f76d6d-5d44-4a18-b56e-0b02abf23339")
+		(uuid "1ea20282-4c06-4641-804b-3ad0f683e361")
 	)
 	(wire
 		(pts
-			(xy 90.17 72.39) (xy 99.06 72.39)
+			(xy 156.21 137.16) (xy 165.1 137.16)
 		)
 		(stroke
 			(width 0)
@@ -54,7 +54,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 84.455) (xy 107.95 47.625)
+			(xy 172.72 111.76) (xy 172.72 148.59)
 		)
 		(stroke
 			(width 0)
@@ -64,7 +64,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 26.67) (xy 111.76 26.67)
+			(xy 133.35 90.17) (xy 177.8 90.17)
 		)
 		(stroke
 			(width 0)
@@ -74,7 +74,27 @@
 	)
 	(wire
 		(pts
-			(xy 20.955 43.815) (xy 20.955 92.075)
+			(xy 165.1 149.86) (xy 165.1 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cc808fc-c47c-4ca7-84b6-d44ad47fa1b2")
+	)
+	(wire
+		(pts
+			(xy 165.1 149.86) (xy 166.37 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5251b121-80c8-4b9e-a680-3a5dd22c93fd")
+	)
+	(wire
+		(pts
+			(xy 86.36 107.95) (xy 86.36 156.21)
 		)
 		(stroke
 			(width 0)
@@ -84,37 +104,17 @@
 	)
 	(wire
 		(pts
-			(xy 27.305 94.615) (xy 26.035 94.615)
+			(xy 165.1 148.59) (xy 156.21 148.59)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6128e90b-a57c-493b-b448-eaebd47e5ad4")
+		(uuid "61027fb3-33e1-410e-bf88-cc5e00c2fe1d")
 	)
 	(wire
 		(pts
-			(xy 67.31 45.72) (xy 93.98 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61565f40-b517-4a8b-968f-483057c98df2")
-	)
-	(wire
-		(pts
-			(xy 67.31 39.37) (xy 101.6 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "683ce802-09b0-4692-82e2-b5e69e29668b")
-	)
-	(wire
-		(pts
-			(xy 101.6 39.37) (xy 101.6 74.93)
+			(xy 167.64 102.87) (xy 167.64 139.7)
 		)
 		(stroke
 			(width 0)
@@ -124,7 +124,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 45.72) (xy 93.98 67.31)
+			(xy 160.02 109.22) (xy 160.02 132.08)
 		)
 		(stroke
 			(width 0)
@@ -134,7 +134,7 @@
 	)
 	(wire
 		(pts
-			(xy 20.955 92.075) (xy 26.035 92.075)
+			(xy 86.36 156.21) (xy 93.98 156.21)
 		)
 		(stroke
 			(width 0)
@@ -144,7 +144,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 29.21) (xy 111.76 29.21)
+			(xy 165.1 92.71) (xy 177.8 92.71)
 		)
 		(stroke
 			(width 0)
@@ -154,7 +154,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 24.13) (xy 111.76 24.13)
+			(xy 133.35 87.63) (xy 177.8 87.63)
 		)
 		(stroke
 			(width 0)
@@ -164,7 +164,17 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 47.625) (xy 111.76 47.625)
+			(xy 133.35 81.28) (xy 177.8 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4bebed3-a8a3-44c7-9b6f-5202d35eca14")
+	)
+	(wire
+		(pts
+			(xy 172.72 111.76) (xy 177.8 111.76)
 		)
 		(stroke
 			(width 0)
@@ -174,7 +184,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 43.18) (xy 104.14 77.47)
+			(xy 170.18 106.68) (xy 170.18 142.24)
 		)
 		(stroke
 			(width 0)
@@ -184,7 +194,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 67.31) (xy 90.17 67.31)
+			(xy 160.02 132.08) (xy 156.21 132.08)
 		)
 		(stroke
 			(width 0)
@@ -194,7 +204,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 74.93) (xy 101.6 74.93)
+			(xy 156.21 139.7) (xy 167.64 139.7)
 		)
 		(stroke
 			(width 0)
@@ -204,7 +214,27 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 43.18) (xy 111.76 43.18)
+			(xy 95.25 154.94) (xy 93.98 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be128a47-c849-4d69-b18a-d4d98db60c91")
+	)
+	(wire
+		(pts
+			(xy 165.1 148.59) (xy 172.72 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf087ac2-2b53-4943-9c2d-10f9a01f18a0")
+	)
+	(wire
+		(pts
+			(xy 170.18 106.68) (xy 177.8 106.68)
 		)
 		(stroke
 			(width 0)
@@ -214,7 +244,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 39.37) (xy 111.76 39.37)
+			(xy 167.64 102.87) (xy 177.8 102.87)
 		)
 		(stroke
 			(width 0)
@@ -224,7 +254,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 72.39) (xy 99.06 29.21)
+			(xy 165.1 137.16) (xy 165.1 92.71)
 		)
 		(stroke
 			(width 0)
@@ -234,27 +264,27 @@
 	)
 	(wire
 		(pts
-			(xy 26.035 94.615) (xy 26.035 92.075)
+			(xy 133.35 109.22) (xy 160.02 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ebd4b27d-e668-4660-8f1f-bc90602646ea")
+		(uuid "ebb476f2-968c-438d-9473-63f8b40eca7d")
 	)
 	(wire
 		(pts
-			(xy 26.035 92.075) (xy 52.07 92.075)
+			(xy 93.98 156.21) (xy 118.11 156.21)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f0f3e8dc-dd5d-4663-b7c7-ee1da90bdc99")
+		(uuid "ec5c4325-d2f9-41da-b459-07580d1a37cc")
 	)
 	(wire
 		(pts
-			(xy 90.17 77.47) (xy 104.14 77.47)
+			(xy 156.21 142.24) (xy 170.18 142.24)
 		)
 		(stroke
 			(width 0)
@@ -262,9 +292,9 @@
 		)
 		(uuid "f53bf2f1-6a7a-474a-8831-d609eadd0129")
 	)
-	(hierarchical_label "~{RAM_OE_Y3}"
+	(hierarchical_label "~{RAM_OE_F_Y3}"
 		(shape output)
-		(at 52.07 74.93 180)
+		(at 118.11 138.43 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -275,7 +305,7 @@
 	)
 	(hierarchical_label "SUPV_RST_SYNC"
 		(shape input)
-		(at 111.76 21.59 180)
+		(at 177.8 85.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -284,9 +314,9 @@
 		)
 		(uuid "238782a8-d1b1-48c2-b95b-28ad4105b30d")
 	)
-	(hierarchical_label "TCLK_Y0"
+	(hierarchical_label "TCLK_A_Y0"
 		(shape input)
-		(at 111.76 35.56 180)
+		(at 177.8 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -295,9 +325,9 @@
 		)
 		(uuid "3f6a30f3-4401-429a-b845-975eee4e46e8")
 	)
-	(hierarchical_label "~{ROM_OE_Y2}"
+	(hierarchical_label "~{ROM_OE_F_Y2}"
 		(shape output)
-		(at 52.07 69.85 180)
+		(at 118.11 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -308,7 +338,7 @@
 	)
 	(hierarchical_label "~{CTRL_CPY_VAL_EN}"
 		(shape input)
-		(at 27.305 94.615 0)
+		(at 95.25 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -317,9 +347,9 @@
 		)
 		(uuid "8ca1d9cc-e88b-4646-bb69-a45db00968e5")
 	)
-	(hierarchical_label "ROM_CPY_A[0..14]"
+	(hierarchical_label "ROM_CPY_G_A[0..14]"
 		(shape output)
-		(at 67.31 30.48 0)
+		(at 133.35 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -328,9 +358,9 @@
 		)
 		(uuid "904b0c46-bccc-4d1d-84de-9e7668bda3c8")
 	)
-	(hierarchical_label "~{ROM_OE_Y1}"
+	(hierarchical_label "~{ROM_OE_F_Y1}"
 		(shape output)
-		(at 52.07 67.31 180)
+		(at 118.11 130.81 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -341,7 +371,7 @@
 	)
 	(hierarchical_label "ROM_CPY_DONE"
 		(shape output)
-		(at 107.95 84.455 0)
+		(at 166.37 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -350,9 +380,9 @@
 		)
 		(uuid "c328377e-5931-41c4-bc53-bde96628161b")
 	)
-	(hierarchical_label "~{RAM_WE_Y6}"
+	(hierarchical_label "~{RAM_WE_F_Y6}"
 		(shape output)
-		(at 52.07 86.36 180)
+		(at 118.11 149.86 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -361,9 +391,9 @@
 		)
 		(uuid "e88213d0-885c-44ff-b80e-6af93eb201e3")
 	)
-	(hierarchical_label "~{RAM_WE_Y5}"
+	(hierarchical_label "~{RAM_WE_F_Y5}"
 		(shape output)
-		(at 52.07 83.82 180)
+		(at 118.11 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -372,9 +402,9 @@
 		)
 		(uuid "f9f1ae47-2c95-4efb-b718-c753e3871691")
 	)
-	(hierarchical_label "~{RAM_OE_Y4}"
+	(hierarchical_label "~{RAM_OE_F_Y4}"
 		(shape output)
-		(at 52.07 77.47 180)
+		(at 118.11 140.97 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -385,7 +415,7 @@
 	)
 	(hierarchical_label "DP_ROM_CPY_A[0..14]"
 		(shape output)
-		(at 67.31 33.02 0)
+		(at 133.35 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -395,8 +425,8 @@
 		(uuid "ffeee5e5-1438-47e0-9896-a66a63433f45")
 	)
 	(sheet
-		(at 52.07 60.96)
-		(size 38.1 34.925)
+		(at 118.11 124.46)
+		(size 38.1 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -411,7 +441,7 @@
 		)
 		(uuid "41ec62c5-ba16-471c-a501-ae396a8e98c7")
 		(property "Sheetname" "Copy Control"
-			(at 52.07 60.2484 0)
+			(at 118.11 123.7484 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -420,7 +450,7 @@
 			)
 		)
 		(property "Sheetfile" "copy_control.kicad_sch"
-			(at 52.07 96.4696 0)
+			(at 118.11 159.9696 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -429,7 +459,7 @@
 			)
 		)
 		(pin "ROM_CPY_ADDR_CLK" input
-			(at 90.17 74.93 0)
+			(at 156.21 139.7 0)
 			(uuid "409bb03b-281d-4720-b836-ee8cf4211d1f")
 			(effects
 				(font
@@ -439,7 +469,7 @@
 			)
 		)
 		(pin "ROM_CPY_ADDR_HI" input
-			(at 90.17 67.31 0)
+			(at 156.21 132.08 0)
 			(uuid "d7503392-dc4a-4930-bf77-cbc23c9ed5a5")
 			(effects
 				(font
@@ -449,7 +479,7 @@
 			)
 		)
 		(pin "ROM_CPY_DONE" output
-			(at 90.17 84.455 0)
+			(at 156.21 148.59 0)
 			(uuid "72c4e61f-0db1-459a-947f-665c854899c0")
 			(effects
 				(font
@@ -458,8 +488,8 @@
 				(justify right)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y3" input
-			(at 90.17 72.39 0)
+		(pin "SUPV_RST_SYNC_E_Y3" input
+			(at 156.21 137.16 0)
 			(uuid "92be3037-8762-4b20-88f4-ed3cfa409759")
 			(effects
 				(font
@@ -468,8 +498,8 @@
 				(justify right)
 			)
 		)
-		(pin "{slash}ROM_CPY_STROBE" input
-			(at 90.17 77.47 0)
+		(pin "~{ROM_CPY_STROBE_E_Y5}" input
+			(at 156.21 142.24 0)
 			(uuid "4af0884f-6c1f-4ab6-bdd7-d82c0962b9cf")
 			(effects
 				(font
@@ -479,7 +509,7 @@
 			)
 		)
 		(pin "~{CTRL_CPY_VAL_EN}" input
-			(at 52.07 92.075 180)
+			(at 118.11 156.21 180)
 			(uuid "36bcd839-2767-42ac-89ad-b62b919e24b1")
 			(effects
 				(font
@@ -488,8 +518,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_OE_Y3}" output
-			(at 52.07 74.93 180)
+		(pin "~{RAM_OE_F_Y3}" output
+			(at 118.11 138.43 180)
 			(uuid "1c38ca04-3b01-4b3b-b488-4b24bf1b73ae")
 			(effects
 				(font
@@ -498,8 +528,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_OE_Y4}" output
-			(at 52.07 77.47 180)
+		(pin "~{RAM_OE_F_Y4}" output
+			(at 118.11 140.97 180)
 			(uuid "19081f2c-e590-420b-9c91-af132966034a")
 			(effects
 				(font
@@ -508,8 +538,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_WE_Y5}" output
-			(at 52.07 83.82 180)
+		(pin "~{RAM_WE_F_Y5}" output
+			(at 118.11 147.32 180)
 			(uuid "4eab9e2a-17fa-4f8f-83e4-2d56dc2d6ea6")
 			(effects
 				(font
@@ -518,8 +548,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{RAM_WE_Y6}" output
-			(at 52.07 86.36 180)
+		(pin "~{RAM_WE_F_Y6}" output
+			(at 118.11 149.86 180)
 			(uuid "a520a5e0-ff5f-40c0-9bec-fa6145c9c0a6")
 			(effects
 				(font
@@ -528,8 +558,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{ROM_OE_Y1}" output
-			(at 52.07 67.31 180)
+		(pin "~{ROM_OE_F_Y1}" output
+			(at 118.11 130.81 180)
 			(uuid "1cd1d3a0-c8b7-4161-add7-2ec81379b381")
 			(effects
 				(font
@@ -538,8 +568,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{ROM_OE_Y2}" output
-			(at 52.07 69.85 180)
+		(pin "~{ROM_OE_F_Y2}" output
+			(at 118.11 133.35 180)
 			(uuid "a343fa4c-d15c-48d2-9a17-8614d7f8f7d7")
 			(effects
 				(font
@@ -551,14 +581,14 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/1f8e7414-9af7-401a-a2b6-bf12cb0391aa"
-					(page "24")
+					(page "16")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 111.76 19.05)
-		(size 38.1 31.115)
+		(at 177.8 77.47)
+		(size 38.1 36.83)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -573,7 +603,7 @@
 		)
 		(uuid "5d35f606-61a4-4250-9745-8b2253914152")
 		(property "Sheetname" "Copy Timer"
-			(at 111.76 18.3384 0)
+			(at 177.8 76.7584 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -582,7 +612,7 @@
 			)
 		)
 		(property "Sheetfile" "copy_timer.kicad_sch"
-			(at 111.76 50.7496 0)
+			(at 177.8 114.2496 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -591,7 +621,7 @@
 			)
 		)
 		(pin "ROM_CPY_ADDR_CLK" output
-			(at 111.76 39.37 180)
+			(at 177.8 102.87 180)
 			(uuid "5c98a6dd-be2f-4330-941d-0d5f87a9b55d")
 			(effects
 				(font
@@ -601,7 +631,7 @@
 			)
 		)
 		(pin "SUPV_RST_SYNC" input
-			(at 111.76 21.59 180)
+			(at 177.8 85.09 180)
 			(uuid "85fd042d-b306-4c8e-911e-d03fcd376df4")
 			(effects
 				(font
@@ -610,8 +640,8 @@
 				(justify left)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y2" output
-			(at 111.76 26.67 180)
+		(pin "SUPV_RST_SYNC_E_Y2" output
+			(at 177.8 90.17 180)
 			(uuid "f8a689da-edb4-47ea-9fa5-f91e1fbe0a4b")
 			(effects
 				(font
@@ -620,8 +650,8 @@
 				(justify left)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y3" output
-			(at 111.76 29.21 180)
+		(pin "SUPV_RST_SYNC_E_Y3" output
+			(at 177.8 92.71 180)
 			(uuid "9b6e3ce8-d851-4005-9fc1-40f29b41062c")
 			(effects
 				(font
@@ -630,8 +660,8 @@
 				(justify left)
 			)
 		)
-		(pin "~{ROM_CPY_STROBE}" output
-			(at 111.76 43.18 180)
+		(pin "~{ROM_CPY_STROBE_E_Y5}" output
+			(at 177.8 106.68 180)
 			(uuid "8499e993-837c-4788-9cd6-3ae284d7c0f9")
 			(effects
 				(font
@@ -640,8 +670,8 @@
 				(justify left)
 			)
 		)
-		(pin "TCLK_Y0" input
-			(at 111.76 35.56 180)
+		(pin "TCLK_A_Y0" input
+			(at 177.8 99.06 180)
 			(uuid "6434e903-689d-4604-bc14-4792b98340cc")
 			(effects
 				(font
@@ -650,8 +680,8 @@
 				(justify left)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y1" output
-			(at 111.76 24.13 180)
+		(pin "SUPV_RST_SYNC_E_Y1" output
+			(at 177.8 87.63 180)
 			(uuid "c6e3aa58-701e-44f6-b405-7e41625b0c91")
 			(effects
 				(font
@@ -661,8 +691,18 @@
 			)
 		)
 		(pin "ROM_CPY_DONE" input
-			(at 111.76 47.625 180)
+			(at 177.8 111.76 180)
 			(uuid "3811a1a1-208e-4942-9f5c-89e9c8ba3688")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ROM_CPY_ADDR_CLK_E_Y4" output
+			(at 177.8 81.28 180)
+			(uuid "06327974-ece7-431b-acb5-1c2c43db3ed3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -673,14 +713,14 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/c143dfcb-dcff-41e2-b8a0-d7317cdc2f0a/1f8e7414-9af7-401a-a2b6-bf12cb0391aa"
-					(page "13")
+					(page "15")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 26.67 19.05)
-		(size 40.64 30.48)
+		(at 92.71 77.47)
+		(size 40.64 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -695,7 +735,7 @@
 		)
 		(uuid "a56a2db9-8599-48c6-8825-5b5f6b6e4ead")
 		(property "Sheetname" "Copy Counter"
-			(at 26.67 18.3384 0)
+			(at 92.71 76.7584 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -704,7 +744,7 @@
 			)
 		)
 		(property "Sheetfile" "copy_counter.kicad_sch"
-			(at 26.67 50.1146 0)
+			(at 92.71 113.6146 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -712,18 +752,8 @@
 				(justify left top)
 			)
 		)
-		(pin "ROM_CPY_ADDR_CLK" input
-			(at 67.31 39.37 0)
-			(uuid "c5209baf-d24a-44e3-bcc8-c5bb5efd45af")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "ROM_CPY_A[0..14]" output
-			(at 67.31 30.48 0)
+		(pin "ROM_CPY_G_A[0..14]" output
+			(at 133.35 93.98 0)
 			(uuid "6fd0ae24-5f30-4b10-a376-a3b4048f3d31")
 			(effects
 				(font
@@ -732,8 +762,8 @@
 				(justify right)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y1" input
-			(at 67.31 24.13 0)
+		(pin "SUPV_RST_SYNC_E_Y1" input
+			(at 133.35 87.63 0)
 			(uuid "c164c26f-8929-4969-814b-09d07776a2cc")
 			(effects
 				(font
@@ -742,8 +772,8 @@
 				(justify right)
 			)
 		)
-		(pin "SUPV_RST_SYNC_Y2" input
-			(at 67.31 26.67 0)
+		(pin "SUPV_RST_SYNC_E_Y2" input
+			(at 133.35 90.17 0)
 			(uuid "a15bc1c2-5733-4c82-ae19-4b56d040231e")
 			(effects
 				(font
@@ -753,7 +783,7 @@
 			)
 		)
 		(pin "DP_ROM_CPY_A[0..14]" output
-			(at 67.31 33.02 0)
+			(at 133.35 96.52 0)
 			(uuid "87986973-b730-4da0-8bd4-ee205282efc3")
 			(effects
 				(font
@@ -763,7 +793,7 @@
 			)
 		)
 		(pin "ROM_CPY_ADDR_HI" input
-			(at 67.31 45.72 0)
+			(at 133.35 109.22 0)
 			(uuid "85224c2f-da98-47f1-8aac-0269588354b4")
 			(effects
 				(font
@@ -773,13 +803,23 @@
 			)
 		)
 		(pin "~{CTRL_CPY_VAL_EN}" input
-			(at 26.67 43.815 180)
+			(at 92.71 107.95 180)
 			(uuid "e44f3e0e-252c-43a4-a6e1-2b5477453cdf")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "ROM_CPY_ADDR_CLK_E_Y4" input
+			(at 133.35 81.28 0)
+			(uuid "9a63670b-f34c-4460-996f-5d08c90fdc39")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances

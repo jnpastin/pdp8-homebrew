@@ -10,7 +10,7 @@ This sheet contains two independent blocks.  Both provide the interface and inpu
 
 |Signal|Direction|Description|
 |---|---|---|
-|MCLK_Y2|In|MCLK (U25 Y2; 74ACT541, octal buffer); clocks both synchronizers (U15, U16)|
+|MCLK_C_Y2|In|MCLK (U25 Y2; 74ACT541, octal buffer); clocks both synchronizers (U15, U16)|
 |M2_TERM_EN|Passive|To SW1 switch 3 and the 50 Ω termination (R3) on the Clock Generation sheet|
 |M2_DC_CPL_EN_A, M2_DC_CPL_EN_B|Passive|Either side of C11; SW1 switch 2 bridges them for DC coupling|
 |M2_TCLK_EN|Out|One-cycle pulse for each rising edge of the external input; mode 2 input of the mode multiplexer|

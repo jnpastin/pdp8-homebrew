@@ -22,14 +22,14 @@ With the validate switch closed ([Packaging §6](./01-packaging.md#6-shadow-copy
 - The power-on reset never ends, so the CPU does not run.
 - On every copy pass after the first, address 0 is not written. It already holds the data the first pass wrote.
 
-The analyzer select switches choose which pair's data reaches the analyzer header. The two passes put the EEPROM's data and then the SRAM's data on the same pins, so one capture holds both.
+The debug select switches choose which pair's data reaches the analyzer header. The two passes put the EEPROM's data and then the SRAM's data on the same pins, so one capture holds both.
 
 ### 2.2 Settings
 
 | Setting | Value |
 |---|---|
 | Validate switch | closed |
-| Analyzer select switches | the pair to check |
+| Debug select switches | the pair to check |
 | Copy-speed switch ([Packaging §5](./01-packaging.md#5-clock-source)) | open, so the copy runs at full speed |
 | Analyzer channels | the selected pair's 8 data bits, the copy counter's bit 15, and the copy address clock |
 
@@ -97,6 +97,6 @@ With only timing and control built, the microcontroller can check:
 
 ## 4. Not Yet Defined
 
-- The analyzer select code of each EEPROM/SRAM pair, and the analyzer header's pinout
+- The debug select code of each EEPROM/SRAM pair, and the analyzer header's pinout
 - Procedures for the other cards, and for the CPU without all of its cards
 - The breakout card's design, and how the microcontroller's I/O reaches more lines than it has pins

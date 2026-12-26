@@ -18,8 +18,8 @@ Additionally, on SW1, switches 2 & 3 are used to control AC/DC coupling and term
 |M1_TCLK_EN|In|Enable signal for variable clock speed|
 |M2_TCLK_EN|In|One-cycle pulse for each rising edge of the external input; mode 2 input of the mode multiplexer|
 |M3_TCLK_EN|In|One-cycle pulse for each press of the button; mode 3 input of the mode multiplexer|
-|MCLK_Y1|Out|MCLK (U25 Y1); clocks U21, U24 and U8A|
-|MCLK_Y2|Out|MCLK (U25 Y2); clocks both synchronizers (U15, U16)|
+|MCLK_C_Y1|Out|MCLK (U25 Y1); clocks U21, U24 and U8A|
+|MCLK_C_Y2|Out|MCLK (U25 Y2); clocks both synchronizers (U15, U16)|
 |M2_DC_CPL_EN_A, M2_DC_CPL_EN_B|Passive|Either side of C11; SW1 switch 2 bridges them for DC coupling|
 |M2_TERM_EN|Passive|External input side of SW1 switch 3; closing the switch connects the 50 Ω termination (R3)|
 |TCLK|Out|System clock for the rest of the timing system|
@@ -30,9 +30,9 @@ Additionally, on SW1, switches 2 & 3 are used to control AC/DC coupling and term
 
 The master clock is sourced from a 20MHz oscillator (Y1).  Some versions of this oscillator have a tri-state control on pin 1; Y1 does not, so the pin is left unconnected.
 
-The oscillator has a max load of 15pF, so it is run through a three level buffer tree in U25 (74ACT541 - octal buffer).  Buffer 7 takes the input from the oscillator and feeds buffers 5 and 6.  Buffer 5 feeds buffers 0 through 2, and buffer 6 feeds buffers 3 and 4.  The goal is to keep the load on every output under 50pF.  The five outputs (MCLK_Y0 through MCLK_Y4) each have downstream chip loads of 20-30pF, which leaves headroom for trace length and other parasitics.
+The oscillator has a max load of 15pF, so it is run through a three level buffer tree in U25 (74ACT541 - octal buffer).  Buffer 7 takes the input from the oscillator and feeds buffers 5 and 6 through MCLK_C_Y7.  Buffer 5 feeds buffers 0 through 2 through MCLK_C_Y5, and buffer 6 feeds buffers 3 and 4 through MCLK_C_Y6.  The goal is to keep the load on every output under 50pF.  The five outputs (MCLK_C_Y0 through MCLK_C_Y4) each have downstream chip loads of 20-30pF, which leaves headroom for trace length and other parasitics.
 
-All five outputs sit at the same depth in the tree, so the skew between them is only the gate-to-gate variation within one package.  The flip-flops and the AND gate that produce TCLK (U8B, U3A and U1C) all share one output, MCLK_Y0, so the TCLK pulse stays aligned with the enable that produced it.
+All five outputs sit at the same depth in the tree, so the skew between them is only the gate-to-gate variation within one package.  The flip-flops and the AND gate that produce TCLK (U8B, U3A and U1C) all share one output, MCLK_C_Y0, so the TCLK pulse stays aligned with the enable that produced it.
 
 ### 3.2 TCLK Mode Selection
 
@@ -80,7 +80,7 @@ The forcing is applied before the synchronizing flip-flops, so both the assertio
 
 The mux selects one of the enable lines from their respective generation circuits linked above.  Each enable is a one-MCLK-cycle pulse for every TCLK pulse wanted.  Every enable is already registered on MCLK at its source (U8A for mode 1, U16 and U15 for modes 2 and 3), or tied high for mode 0.
 
-The selected enable is then processed through two flip-flops.  The first is U8B (74ACT74 - Dual D Flip-Flops), which re-registers the mux output on the rising edge of MCLK.  This gives the mux a full MCLK cycle of propagation time.  It also means that any glitch the mux produces while its select lines change never reaches the TCLK gate.  In this document, a glitch is any pulse shorter than intended: an enable pulse terminated early, or a brief spurious pulse on a line that should have stayed low.
+The selected enable is then processed through two flip-flops.  The first is U8B (74F74 - Dual D Flip-Flops), which re-registers the mux output on the rising edge of MCLK.  This gives the mux a full MCLK cycle of propagation time.  It also means that any glitch the mux produces while its select lines change never reaches the TCLK gate.  In this document, a glitch is any pulse shorter than intended: an enable pulse terminated early, or a brief spurious pulse on a line that should have stayed low.
 
 The second is U3A (74F112 - Dual Negative Edge Triggered JK Flip-Flops).  With J driven by Q and K driven by /Q of U8B, it behaves as a D flip-flop triggered on the falling edge of MCLK.  Its output therefore only changes while MCLK is low, and is stable for the whole of every MCLK high period.  That means the AND gate can never pass a glitch: each TCLK pulse is either a whole MCLK pulse or nothing.
 

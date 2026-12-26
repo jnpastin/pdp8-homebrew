@@ -82,10 +82,10 @@ Four DIP switches on the timing and control card control the shadow copy ([Shado
 | Switches | Function |
 |---|---|
 | Validate | Closed: the copy repeats, alternating a copy pass and a read-back pass, and the power-on reset never ends ([Bring-Up §2](./04-bring-up.md#2-shadow-copy-validation)). Open: the copy runs once and the reset ends. |
-| Analyzer select (three) | select which of the eight EEPROM/SRAM pairs drives the analyzer header's data pins |
+| Debug select (three), `CTRL_DBG_SEL[2:0]` | select which of the eight EEPROM/SRAM pairs drives the analyzer header's data pins |
 
 - The validate switch is read once per copy, on the rising edge of the synchronized supervisor reset that starts it. Changing it while the machine runs has no effect until the next power-on reset.
-- The analyzer select switches are synchronized to TCLK, so they may change at any time, including while the machine runs. The header then shows the selected pair's live data.
+- The debug select switches are synchronized to TCLK, so they may change at any time, including while the machine runs. The header then shows the selected pair's live data.
 
 ---
 
@@ -93,6 +93,6 @@ Four DIP switches on the timing and control card control the shadow copy ([Shado
 
 - The power-on reset circuit and its supply supervisor
 - The signal assignment of the CPU bridge headers
-- The analyzer select code of each EEPROM/SRAM pair, and the analyzer header's pinout
+- The debug select code of each EEPROM/SRAM pair, and the analyzer header's pinout
 - Which controller cards, if any, are combined
 - The front panel, and an optional debugging panel ([Card Construction §6](./03-card-construction.md#6-observability))

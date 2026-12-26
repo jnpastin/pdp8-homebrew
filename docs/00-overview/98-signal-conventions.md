@@ -41,6 +41,17 @@ Behavioral text should use the terms asserted and deasserted unless the electric
 - Active-low signals:
   SIGNAL_NAME with a bar drawn over the whole name, written /SIGNAL_NAME in these documents
 
+### 3.3 Buffered Fanout Signals
+
+A signal buffered to manage fanout is named `SIGNAL_<id>_<n>`. `<id>` is a letter that identifies the buffer, carried on its schematic symbol in a field named `buffer_id`.
+
+- Each buffer has one `buffer_id`, unique on its board. Every fanout output of the buffer uses it.
+- For a single signal, `<n>` is `Y` followed by the output's Y index, for example `TCLK_A_Y3`. A single signal spread across several buffers takes each buffer's own `buffer_id`.
+- For a word, `<n>` is the bit number, for example `AC_G_[0..11]`. A bit prefix that names the kind of line stays with the bit number, after the `<id>`: address lines `ROM_CPY_A[0..14]` become `ROM_CPY_G_A[0..14]`. All buffers that hold one copy of a word are drawn on the same sheet and share one `buffer_id`. A second copy of the same word is a separate group with its own `buffer_id`.
+- When single signals use spare outputs in a word's buffers, they all go on one of those buffers, so that a Y index names exactly one output.
+
+Signals buffered for any other reason, and register outputs, keep their functional names.
+
 ---
 
 ## 4. Asserted and Deasserted Levels

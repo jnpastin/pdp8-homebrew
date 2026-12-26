@@ -51,7 +51,7 @@ The diagram shows the copy counter and copy timing shared by all eight pairs (se
 
 - The copy counter's bits 14–0 are the copy address. Bit 15, the pass bit, sets when the copy address returns from 32,767 to 0.
 - Each address domain's SRAM address comes from a 2:1 multiplexer: the copy address during the power-on reset, the run-time address from the address formation afterward. The select changes as the power-on reset ends and does not change while the machine runs.
-- Every EEPROM is addressed by the copy address.
+- Every EEPROM is addressed by the copy address, either directly or through its address domain's multiplexer, which presents the copy address for the whole power-on reset. An EEPROM on a multiplexer sees the run-time address afterward, while its `/CS` and `/OE` are deasserted (section 8).
 - The copy address is driven whenever the board is powered, so no address input floats.
 - Every net the copy drives stays within the 50 pF output limit ([Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget)).
 

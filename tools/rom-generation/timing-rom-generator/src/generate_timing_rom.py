@@ -10,12 +10,11 @@ Organization §5.1.
 Layout (Timing Terminology §3.5):
 
     address  A7..A5 = MS_EFF, A4..A3 = TS code (TS - 1), A2 = AUTO_INDEX_REQUIRED,
-             A1..A0 = TIMING_MODE, A14..A8 = 0
+             A1 = 0, A0 = TIMING_MODE, A14..A8 = 0
     data     D2..D0 = setup length (TS length - TP width), D3 = TP width - 1, D7..D4 = 0
 
-Addresses no running state reads hold safe values: the reserved TIMING_MODE codes repeat
-mode 1, and the MS_EFF codes that are not major states (including HALTED) hold the slow TS
-lengths with one-step TPs.
+The MS_EFF codes that are not major states (including HALTED) hold the slow TS lengths with
+one-step TPs. Addresses with a tied-low bit (A1, A14..A8) set are never read and hold 0.
 
 Outputs, under the design's build directory: images/timing.hex (32768 lines, two hex digits,
 address 0 first), timing-rom.json, and generation-report.txt.
@@ -44,8 +43,7 @@ DEFAULT_REPORT = OUTPUT_DIRECTORY / "generation-report.txt"
 
 IMAGE_DEPTH = 1 << 15
 TIMING_STATES = (1, 2, 3, 4)
-MODES = (0, 1)                       # documented modes
-RESERVED_MODES = {2: 1, 3: 1}        # reserved mode -> the documented mode it repeats (§3.5)
+MODES = (0, 1)                       # TIMING_MODE, one bit on A0 (§3.5)
 SAFE_MODE = 1                        # the uniform slow timing (§3.5)
 MAJOR_STATES = ("FETCH", "DEFER", "EXECUTE", "INTERRUPT", "DMA")
 MAX_SETUP = 7                        # D2..D0
@@ -229,8 +227,7 @@ def build(arch_text: str, cso_text: str):
                             f"fit D2..D0.", state))
                         continue
                     byte = encode(length, width)
-                    for m in [mode] + [r for r, d in RESERVED_MODES.items() if d == mode]:
-                        image[address(codes.get(state, 0), ts, auto_index, m)] = byte
+                    image[address(codes.get(state, 0), ts, auto_index, mode)] = byte
                     entries.append({"major_state": state, "auto_index_required": auto_index,
                                     "timing_mode": mode, "ts": ts, "ts_length": length,
                                     "tp_width": width, "setup_length": length - width,
@@ -242,7 +239,7 @@ def build(arch_text: str, cso_text: str):
                 continue
             for ts in TIMING_STATES:
                 for auto_index in (0, 1):
-                    for mode in range(4):
+                    for mode in MODES:
                         image[address(ms_eff, ts, auto_index, mode)] = encode(safe[ts - 1], 1)
     if any(d.severity == ERROR for d in diagnostics):
         return None, entries, diagnostics
