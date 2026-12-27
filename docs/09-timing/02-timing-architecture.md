@@ -323,6 +323,8 @@ Those steps must be enough for:
 
 The [timing budget](../../tools/timing-budget/README.md) computes these budgets for every path of every TS, from the control-store artifacts, and reports each margin.
 
+Each path's target is its stacked maximum: every part at its datasheet maximum. A setup path that misses its target still passes if its statistical figure fits. That figure allows for parts in different packages not all being slow at once. Hold, pulse-width, and bus-turnaround checks must meet their stacked maxima, because a slower TCLK cannot cure them.
+
 The number of TSTEPs in each TS is a design parameter. Adding a TSTEP to one TS lengthens the cycle by one TCLK period, which is the preferred way to gain margin.
 
 A control input that changes during a TS, such as a controller response, must be stable at least `T_CS` before the TP that accepts it.

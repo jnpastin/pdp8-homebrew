@@ -10,14 +10,14 @@ This sheet allows fractions of the MCLK frequency to be used as TCLK, giving a v
 
 |Signal|Direction|Description|
 |---|---|---|
-|MCLK_C_Y1|In|MCLK (U25 Y1; 74ACT541, octal buffer); clocks U21, U24 and U8A|
-|M1_TCLK_EN|Out|U8A's output|
+|MCLK_C_Y1|In|MCLK (U7 Y1; 74ACT541, octal buffer); clocks U14, U20 and U4A|
+|M1_TCLK_EN|Out|U4A's output|
 
 ## 3. Theory of Operation
 
 ### 3.1 Rate Selection
 
-Switch SW3 is an 8 position DIP switch.  A user can toggle in an 8-bit binary value on it to determine the multiplier (K) that will be used to create TCLK.  Given the 20 MHz frequency of MCLK and an 8-bit value, each increment is 78.125 kHz.  The effective frequency can be calculated as:
+Switch SW2 is an 8 position DIP switch.  A user can toggle in an 8-bit binary value on it to determine the multiplier (K) that will be used to create TCLK.  Given the 20 MHz frequency of MCLK and an 8-bit value, each increment is 78.125 kHz.  The effective frequency can be calculated as:
 
 ```text
 Freq = K * 78.125 kHz
@@ -42,13 +42,13 @@ Some illustrative settings:
 
 ### 3.2 Signal Generation and Conditioning
 
-The 8 switches in SW3 are each tied low on one contact.  The other contact is connected to an inverter (U2A-B, 74ACT04; U9A-F, 74ACT04; both hex inverters), which gives the switches a more conventional orientation, where open is off and closed is on.  Each line is pulled up via resistors R10-R17.  The resultant signals are captured by U21 (74ACT574, octal D flip-flop), which acts as an 8-bit register.  The register is clocked by MCLK, ensuring that values do not change mid cycle.
+The 8 switches in SW2 are each tied low on one contact.  The other contact is connected to an inverter (U17A-B, 74ACT04; U16A-F, 74ACT04; both hex inverters), which gives the switches a more conventional orientation, where open is off and closed is on.  Each line is pulled up via resistors R5-R17.  The resultant signals are captured by U14 (74ACT574, octal D flip-flop), which acts as an 8-bit register.  The register is clocked by MCLK, ensuring that values do not change mid cycle.
 
-The latched signals are provided as one input to an 8-bit adder made up of U22 & U23 (74F283, 4-bit binary full adder).  U22 forms the low nibble and has no carry in, so its C0 is tied low.  U23 forms the high nibble: its carry in is the carry out of U22, and its carry out feeds the mode 1 enable signal (M1_TCLK_EN).  The output of the adder is captured by another register (U24, 74ACT574) and is supplied as the second input to the adder.  For example:
+The latched signals are provided as one input to an 8-bit adder made up of U18 & U19 (74F283, 4-bit binary full adder).  U18 forms the low nibble and has no carry in, so its C0 is tied low.  U19 forms the high nibble: its carry in is the carry out of U18, and its carry out feeds the mode 1 enable signal (M1_TCLK_EN).  The output of the adder is captured by another register (U20, 74ACT574) and is supplied as the second input to the adder.  For example:
 
 Assume that K=213 (1101 0101).
 
-|T|A|B|Carry (U23-C4)|
+|T|A|B|Carry (U19-C4)|
 |---|---|---|---|
 |0|213|0|0|
 |1|213|213|1|
@@ -70,9 +70,9 @@ In that situation the carry out goes low at T=5 and T=11, yielding a frequency o
 
 ### 3.3 K=0 Special Case
 
-The system as described above will effectively halt if K=0.  To prevent this, the design calls for K=0 to run the clock at full speed, behaving exactly the same as K=256.  To accomplish this, another signal is created by NORing all 8 switch register bits via U7A (4078, 8-input NOR/OR).  The register bits are evaluated rather than the switches directly, to avoid mid-cycle changes.
+The system as described above will effectively halt if K=0.  To prevent this, the design calls for K=0 to run the clock at full speed, behaving exactly the same as K=256.  To accomplish this, another signal is created by NORing all 8 switch register bits via U13A (4078, 8-input NOR/OR).  The register bits are evaluated rather than the switches directly, to avoid mid-cycle changes.
 
 ### 3.4 M1_TCLK_EN generation
 
-The actual generation of the enable signal is an OR (U10A; 74ACT32, quad 2-input OR) of the K0 special case handler and the carry out of the adders.  If K=0 then M1_TCLK_EN is always high, otherwise it is high when there is a carry out.  This is then captured in U8A (74F74, dual D flip-flop), which is clocked by MCLK so that the enable changes take effect immediately after an MCLK edge.  It also has the effect of changing the enable immediately after an MCLK edge, as opposed to the adder's carry delay combined with U10A's delay, providing timing margin.  This comes at the cost of one MCLK cycle delay.
+The actual generation of the enable signal is an OR (U15A; 74ACT32, quad 2-input OR) of the K0 special case handler and the carry out of the adders.  If K=0 then M1_TCLK_EN is always high, otherwise it is high when there is a carry out.  This is then captured in U4A (74F74, dual D flip-flop), which is clocked by MCLK so that the enable changes take effect immediately after an MCLK edge.  It also has the effect of changing the enable immediately after an MCLK edge, as opposed to the adder's carry delay combined with U15A's delay, providing timing margin.  This comes at the cost of one MCLK cycle delay.
 

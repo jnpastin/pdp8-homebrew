@@ -39,7 +39,7 @@ tools/
 │   ├── README.md
 │   ├── common/
 │   └── ...
-├── timing-budget/       worst-case timing of every timing state
+├── timing-budget/       timing of every timing state, at the stacked maximum and statistically
 ├── os8-pack/            cleaning an OS/8 RK05 pack for the repository
 └── doc-checks/          the link check and the JSON artifact comparison
 ```

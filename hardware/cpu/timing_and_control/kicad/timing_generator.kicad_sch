@@ -5,11 +5,27 @@
 	(uuid "8edda733-a5a0-4a9a-8e0f-720a40ebf923")
 	(paper "USLetter")
 	(title_block
-		(title "PDP-8/JNP - Timing and Control")
+		(title "PDP-8/JNP - Timing & Control")
 		(rev "1.0")
 		(company "Jeremy Pastin")
 	)
 	(lib_symbols)
+	(junction
+		(at 148.59 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76570ef7-9521-4b36-ba31-45d729e39041")
+	)
+	(bus
+		(pts
+			(xy 148.59 92.71) (xy 171.45 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ea154c3-a099-446a-9c02-1e0a2e967f45")
+	)
 	(wire
 		(pts
 			(xy 118.11 96.52) (xy 171.45 96.52)
@@ -32,7 +48,27 @@
 	)
 	(bus
 		(pts
-			(xy 118.11 92.71) (xy 171.45 92.71)
+			(xy 148.59 90.17) (xy 148.59 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "948b3ac3-78a2-4337-a6eb-d678be1c99d7")
+	)
+	(bus
+		(pts
+			(xy 147.32 90.17) (xy 148.59 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d637ae34-54d0-450b-87a2-bb21bc5f1263")
+	)
+	(bus
+		(pts
+			(xy 118.11 92.71) (xy 148.59 92.71)
 		)
 		(stroke
 			(width 0)
@@ -171,6 +207,17 @@
 			(justify right)
 		)
 		(uuid "afeb98dd-d1e9-476e-9cda-c8b151957018")
+	)
+	(hierarchical_label "TIMING_D[0..7]"
+		(shape bidirectional)
+		(at 147.32 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b1ebd9f8-32ee-439c-97db-a1ade67e9860")
 	)
 	(hierarchical_label "TS[1..4]"
 		(shape output)

@@ -33,7 +33,7 @@ Class E signals:
 
 - are local to a CPU subsystem or module
 - are not externally visible
-- are not present on the backplane
+- are not present on the system lines of the backplane (between CPU cards they use the CPU bridge)
 - are not used for communication between independent modules
 - may be single-bit or multi-bit
 - may represent control, decode, derived conditions, or internal transport
@@ -48,7 +48,7 @@ Class E signals remain within module boundaries.
 
 Class E signals:
 
-- must not be placed on the backplane
+- must not be placed on the system lines of the backplane; between CPU cards they travel only on the CPU bridge ([Packaging §4](../10-physical-design/01-packaging.md#4-cpu-bridge))
 - must not be exposed as system interfaces
 - must not be relied upon by independent modules
 - must remain local to the subsystem that implements them
@@ -151,7 +151,7 @@ This document defines IDB as an architectural transport mechanism only.
 ## 6. Global Invariants
 
 - Class E signals are local to a CPU subsystem or module.
-- Class E signals must not be placed on the backplane.
+- Class E signals must not be placed on the system lines of the backplane. Between CPU cards they travel only on the CPU bridge.
 - Class E signals must not be exposed as system interfaces.
 - Class E signals must not be relied upon by independent modules.
 - IDB is a CPU-internal transport mechanism.

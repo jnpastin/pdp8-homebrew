@@ -5,7 +5,7 @@
 	(uuid "d105ec43-702b-4b5f-b311-1e527f068ee7")
 	(paper "USLetter")
 	(title_block
-		(title "PDP-8/JNP - Timing and Control")
+		(title "PDP-8/JNP - Timing & Control")
 		(rev "1.0")
 		(company "Jeremy Pastin")
 	)

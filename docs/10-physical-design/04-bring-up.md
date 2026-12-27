@@ -29,7 +29,7 @@ The debug select switches choose which pair's data reaches the analyzer header. 
 | Setting | Value |
 |---|---|
 | Validate switch | closed |
-| Debug select switches | the pair to check |
+| Debug select switches | the pair to check ([Packaging §6](./01-packaging.md#6-shadow-copy-switches)) |
 | Copy-speed switch ([Packaging §5](./01-packaging.md#5-clock-source)) | open, so the copy runs at full speed |
 | Analyzer channels | the selected pair's 8 data bits, the copy counter's bit 15, and the copy address clock |
 
@@ -79,13 +79,13 @@ An address fault shows in the image compare only where the two aliased addresses
 Each card is checked as it is built, starting with timing and control. The breakout card lets a microcontroller and the logic analyzer reach the signals of cards that are not yet built:
 
 - It plugs into any backplane slot, and brings every backplane line out to 0.1-inch headers with ground pins among them.
-- It has bridge headers on its top edge, like a CPU card. A four-card version of the CPU bridge joins it to the CPU cards in the adjacent slots, so it also reaches every bridge signal ([Packaging §4](./01-packaging.md#4-cpu-bridge)).
+- It connects to the CPU bridge connector like a CPU card, so it also reaches every bridge signal ([Packaging §4](./01-packaging.md#4-cpu-bridge)).
 - It buffers every line, so it presents one load on each, like any other card ([Backplane §5](./02-backplane.md#5-loading)).
 - An Arduino Mega, a 5 V microcontroller, connects to it and stands in for the missing cards: it drives the inputs they would drive and reads the outputs they would receive.
 - The microcontroller drives only through 3-state buffers that are disabled at power-on and enabled only for the lines whose real driver is absent. Series resistors limit the current if two drivers meet.
 - The microcontroller supplies TCLK through the external clock input ([Packaging §5](./01-packaging.md#5-clock-source)), so the machine advances one step at a time in lockstep with it. A slower clock only lengthens setup windows, so a function that works stepped is correct at any speed. Timing at full speed is checked with the logic analyzer once the real cards are in.
 
-The backplane and the production bridge have no headers, so they carry no stubs after bring-up.
+The backplane has no headers, so it carries no stubs after bring-up.
 
 With only timing and control built, the microcontroller can check:
 
@@ -97,6 +97,6 @@ With only timing and control built, the microcontroller can check:
 
 ## 4. Not Yet Defined
 
-- The debug select code of each EEPROM/SRAM pair, and the analyzer header's pinout
+- The analyzer header's pinout
 - Procedures for the other cards, and for the CPU without all of its cards
 - The breakout card's design, and how the microcontroller's I/O reaches more lines than it has pins

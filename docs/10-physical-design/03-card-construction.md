@@ -79,7 +79,7 @@ An optional debugging panel may bring signals to LEDs. It is driven through buff
 
 - Every card has the same outline and mounting holes, and runs in card guides.
 - Every card has ejectors or pull tabs.
-- An extender card raises any card above the others for probing. Because every slot is wired identically, one extender works in every slot.
+- An extender card raises any card above the others for probing. Because every slot is wired identically, one extender works in every slot. It carries both the system connector and the CPU bridge connector.
 - The case is built to fit the card cage and the supply.
 
 ---

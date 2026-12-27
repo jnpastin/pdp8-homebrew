@@ -5,7 +5,7 @@
 	(uuid "ca810b46-ffd1-4bfb-9f68-b8aaa871844c")
 	(paper "USLetter")
 	(title_block
-		(title "PDP-8/JNP - Timing and Control")
+		(title "PDP-8/JNP - Timing & Control")
 		(rev "1.0")
 		(company "Jeremy Pastin")
 	)
@@ -6283,7 +6283,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "008e4da4-237d-4750-bdaa-b397bfa6578e")
-		(property "Reference" "#PWR0195"
+		(property "Reference" "#PWR0211"
 			(at 189.23 147.32 0)
 			(effects
 				(font
@@ -6334,7 +6334,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0195")
+					(reference "#PWR0211")
 					(unit 1)
 				)
 			)
@@ -6351,7 +6351,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "04093bd3-a148-4456-99ea-d96a381eaf0c")
-		(property "Reference" "C46"
+		(property "Reference" "C38"
 			(at 43.18 38.0999 0)
 			(effects
 				(font
@@ -6405,7 +6405,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C46")
+					(reference "C38")
 					(unit 1)
 				)
 			)
@@ -6421,7 +6421,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "05fb9869-30f7-4ab1-9b98-de72b0e3ada8")
-		(property "Reference" "#PWR0316"
+		(property "Reference" "#PWR0206"
 			(at 261.62 85.09 0)
 			(effects
 				(font
@@ -6471,7 +6471,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0316")
+					(reference "#PWR0206")
 					(unit 1)
 				)
 			)
@@ -6487,7 +6487,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0bc3e5c8-f4ab-4b20-bd5e-ab6d9a766a40")
-		(property "Reference" "#PWR0194"
+		(property "Reference" "#PWR0212"
 			(at 113.03 161.29 0)
 			(effects
 				(font
@@ -6537,7 +6537,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0194")
+					(reference "#PWR0212")
 					(unit 1)
 				)
 			)
@@ -6553,7 +6553,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0fa7b87a-1c9c-470e-b7d7-feccd73b862d")
-		(property "Reference" "#PWR0270"
+		(property "Reference" "#PWR0216"
 			(at 128.27 168.91 0)
 			(effects
 				(font
@@ -6603,7 +6603,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0270")
+					(reference "#PWR0216")
 					(unit 1)
 				)
 			)
@@ -6619,7 +6619,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "13d93e07-7318-4378-8a24-3eca7a12e431")
-		(property "Reference" "#PWR0269"
+		(property "Reference" "#PWR0215"
 			(at 49.53 168.91 0)
 			(effects
 				(font
@@ -6669,7 +6669,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0269")
+					(reference "#PWR0215")
 					(unit 1)
 				)
 			)
@@ -6686,7 +6686,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1915ddf6-e93b-4203-bf7a-9be0610d2f62")
-		(property "Reference" "#PWR0271"
+		(property "Reference" "#PWR0207"
 			(at 234.95 93.98 0)
 			(effects
 				(font
@@ -6736,7 +6736,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0271")
+					(reference "#PWR0207")
 					(unit 1)
 				)
 			)
@@ -6752,7 +6752,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "256f7f20-ddd4-43ab-bf9d-91dbc827f9f1")
-		(property "Reference" "U44"
+		(property "Reference" "U68"
 			(at 180.34 149.7898 90)
 			(effects
 				(font
@@ -6846,7 +6846,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U44")
+					(reference "U68")
 					(unit 1)
 				)
 			)
@@ -6863,7 +6863,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "31d2b662-ebb2-447a-9b38-02f5d3fa245d")
-		(property "Reference" "C47"
+		(property "Reference" "C39"
 			(at 120.65 39.3699 0)
 			(effects
 				(font
@@ -6917,7 +6917,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C47")
+					(reference "C39")
 					(unit 1)
 				)
 			)
@@ -6933,7 +6933,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "36b07194-acf8-44c0-8e78-8ae945c41e64")
-		(property "Reference" "C48"
+		(property "Reference" "C41"
 			(at 116.84 149.8599 0)
 			(effects
 				(font
@@ -6987,7 +6987,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C48")
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -7004,7 +7004,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "37e3f475-c942-4a47-8e52-889ac23ed5e1")
-		(property "Reference" "#PWR0200"
+		(property "Reference" "#PWR0209"
 			(at 231.14 116.84 0)
 			(effects
 				(font
@@ -7054,7 +7054,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0200")
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -7071,7 +7071,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3bc21dc4-51da-47bc-9a91-b7931d4e69c7")
-		(property "Reference" "#PWR0192"
+		(property "Reference" "#PWR0202"
 			(at 124.46 50.8 0)
 			(effects
 				(font
@@ -7121,7 +7121,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0192")
+					(reference "#PWR0202")
 					(unit 1)
 				)
 			)
@@ -7137,7 +7137,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "42371513-b845-4446-b773-b5d73620c6c1")
-		(property "Reference" "U42"
+		(property "Reference" "U67"
 			(at 101.6 149.7898 90)
 			(effects
 				(font
@@ -7231,7 +7231,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U42")
+					(reference "U67")
 					(unit 1)
 				)
 			)
@@ -7248,7 +7248,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4f4dfe1c-f9c8-41d4-9fac-6dd79167170f")
-		(property "Reference" "#PWR0189"
+		(property "Reference" "#PWR0199"
 			(at 50.8 35.56 0)
 			(effects
 				(font
@@ -7299,7 +7299,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0189")
+					(reference "#PWR0199")
 					(unit 1)
 				)
 			)
@@ -7315,7 +7315,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4f6ab99a-11c2-43d8-8375-66622fdd9a67")
-		(property "Reference" "C49"
+		(property "Reference" "C42"
 			(at 196.85 149.8599 0)
 			(effects
 				(font
@@ -7369,7 +7369,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C49")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -7386,7 +7386,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6bf580c0-5715-4cf6-bd45-32f842761413")
-		(property "Reference" "#PWR0190"
+		(property "Reference" "#PWR0201"
 			(at 46.99 49.53 0)
 			(effects
 				(font
@@ -7436,7 +7436,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0190")
+					(reference "#PWR0201")
 					(unit 1)
 				)
 			)
@@ -7452,7 +7452,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6c354842-3718-4351-b744-b6a4cd37c87f")
-		(property "Reference" "U45"
+		(property "Reference" "U65"
 			(at 237.0933 34.29 0)
 			(effects
 				(font
@@ -7584,7 +7584,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U45")
+					(reference "U65")
 					(unit 1)
 				)
 			)
@@ -7601,7 +7601,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "74386e8e-ef38-4152-bf2f-81a0b21c7da2")
-		(property "Reference" "C50"
+		(property "Reference" "C37"
 			(at 227.33 25.3999 0)
 			(effects
 				(font
@@ -7655,7 +7655,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C50")
+					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -7672,7 +7672,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7c692c25-4112-4463-b26a-f499ee175f44")
-		(property "Reference" "#PWR0328"
+		(property "Reference" "#PWR0205"
 			(at 163.83 73.66 0)
 			(effects
 				(font
@@ -7722,7 +7722,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0328")
+					(reference "#PWR0205")
 					(unit 1)
 				)
 			)
@@ -7739,7 +7739,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "822a8d6c-6799-4299-8761-ba8f35121872")
-		(property "Reference" "#PWR0199"
+		(property "Reference" "#PWR0208"
 			(at 234.95 102.87 0)
 			(effects
 				(font
@@ -7790,7 +7790,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0199")
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -7807,7 +7807,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83f612e6-3912-4600-ad20-e8a965505c7d")
-		(property "Reference" "C51"
+		(property "Reference" "C40"
 			(at 227.33 105.4099 0)
 			(effects
 				(font
@@ -7861,7 +7861,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "C51")
+					(reference "C40")
 					(unit 1)
 				)
 			)
@@ -7878,7 +7878,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "96c1a460-902b-4825-a97c-cac343675477")
-		(property "Reference" "#PWR0268"
+		(property "Reference" "#PWR0203"
 			(at 106.68 68.58 0)
 			(effects
 				(font
@@ -7928,7 +7928,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0268")
+					(reference "#PWR0203")
 					(unit 1)
 				)
 			)
@@ -7944,7 +7944,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6798933-85e0-416c-83e9-0296684ea1af")
-		(property "Reference" "#PWR0193"
+		(property "Reference" "#PWR0210"
 			(at 109.22 147.32 0)
 			(effects
 				(font
@@ -7995,7 +7995,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0193")
+					(reference "#PWR0210")
 					(unit 1)
 				)
 			)
@@ -8011,7 +8011,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ab34312f-bc7d-406d-ba25-174f30554005")
-		(property "Reference" "U41"
+		(property "Reference" "U63"
 			(at 104.14 37.7346 90)
 			(effects
 				(font
@@ -8105,7 +8105,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U41")
+					(reference "U63")
 					(unit 1)
 				)
 			)
@@ -8190,7 +8190,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b0ee3572-d7a2-4c75-ad3f-775dc9c373ee")
-		(property "Reference" "#PWR0191"
+		(property "Reference" "#PWR0200"
 			(at 128.27 36.83 0)
 			(effects
 				(font
@@ -8241,7 +8241,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0191")
+					(reference "#PWR0200")
 					(unit 1)
 				)
 			)
@@ -8258,7 +8258,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b229609a-6842-47a1-8cb5-7aed57eb1632")
-		(property "Reference" "#PWR0272"
+		(property "Reference" "#PWR0217"
 			(at 234.95 180.34 0)
 			(effects
 				(font
@@ -8308,7 +8308,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0272")
+					(reference "#PWR0217")
 					(unit 1)
 				)
 			)
@@ -8325,7 +8325,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ba8fafde-f4a4-459f-a881-634a8a425630")
-		(property "Reference" "#PWR0267"
+		(property "Reference" "#PWR0204"
 			(at 184.15 68.58 0)
 			(effects
 				(font
@@ -8375,7 +8375,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0267")
+					(reference "#PWR0204")
 					(unit 1)
 				)
 			)
@@ -8458,7 +8458,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d751cdef-c212-4b36-a1c3-133f7bc1a153")
-		(property "Reference" "U43"
+		(property "Reference" "U64"
 			(at 181.61 37.7346 90)
 			(effects
 				(font
@@ -8552,7 +8552,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U43")
+					(reference "U64")
 					(unit 1)
 				)
 			)
@@ -8569,7 +8569,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e755e877-03f1-458a-9865-543f226842b5")
-		(property "Reference" "#PWR0129"
+		(property "Reference" "#PWR0214"
 			(at 218.44 163.83 0)
 			(effects
 				(font
@@ -8620,7 +8620,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0129")
+					(reference "#PWR0214")
 					(unit 1)
 				)
 			)
@@ -8636,7 +8636,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e7882cf6-f894-4411-8845-dde2395f5229")
-		(property "Reference" "U46"
+		(property "Reference" "U66"
 			(at 237.0933 113.03 0)
 			(effects
 				(font
@@ -8768,7 +8768,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "U46")
+					(reference "U66")
 					(unit 1)
 				)
 			)
@@ -8784,7 +8784,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f6e3dba0-2b32-4069-b407-761a89ad78fe")
-		(property "Reference" "#PWR0196"
+		(property "Reference" "#PWR0213"
 			(at 193.04 161.29 0)
 			(effects
 				(font
@@ -8834,7 +8834,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188/0c1b1609-1c0e-429a-ba5e-4cd9ab88cd76"
-					(reference "#PWR0196")
+					(reference "#PWR0213")
 					(unit 1)
 				)
 			)

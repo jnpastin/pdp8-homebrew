@@ -30,7 +30,7 @@ Section 10 does not define:
 ## 3. Summary
 
 - The machine is a set of cards in a card-edge backplane. Every slot is wired identically, so any card works in any slot.
-- The CPU is three cards in adjacent slots, joined across their top edges by a bridge that carries the CPU's internal signals.
+- The CPU is three cards, joined by the CPU bridge: a second backplane connector, in every slot, that carries the CPU's internal signals and is for CPU use only.
 - Each peripheral function has its own card. Sparsely populated controller cards may later be combined.
 - Components are through-hole where available and are hand soldered. Every DIP is socketed.
 

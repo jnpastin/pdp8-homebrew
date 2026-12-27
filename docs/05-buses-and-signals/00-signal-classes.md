@@ -229,7 +229,7 @@ Signals internal to a module used to implement datapath and control behavior.
 
 ### 7.4 Rules
 
-- Must NOT appear on the backplane
+- Must NOT appear on the system lines of the backplane; between CPU cards they travel only on the CPU bridge ([Packaging §4](../10-physical-design/01-packaging.md#4-cpu-bridge)), which only the CPU uses
 - Must remain entirely within module boundaries
 - Must not be relied upon by other modules
 

@@ -18,7 +18,7 @@ This document defines the cards that make up the machine, how the CPU is divided
 | Paper tape | the [PC8E-equivalent paper-tape controller](../07-io/10-controllers/02-pc8e-paper-tape.md), on a high-speed serial link |
 | Disk | the [RK8E-equivalent disk controller](../07-io/10-controllers/03-rk8e-storage.md), with CompactFlash storage |
 
-The first three are the CPU cards. They sit in adjacent slots and are joined by the CPU bridge (section 4).
+The first three are the CPU cards. They are joined by the CPU bridge (section 4).
 
 ---
 
@@ -36,15 +36,15 @@ A new path between two CPU cards must be added to the timing budget with its cro
 
 ## 4. CPU Bridge
 
-The CPU's internal signals ([Class E](../05-buses-and-signals/05-class-e-internal.md)) do not use the backplane. They cross between the CPU cards through the CPU bridge:
+The CPU's internal signals ([Class E](../05-buses-and-signals/05-class-e-internal.md)) do not use the system lines of the backplane. They cross between the CPU cards on the CPU bridge:
 
-- Each CPU card has 0.1-inch box headers on its top edge.
-- The normal connection is a rigid PCB that plugs into the headers of all three cards.
-- The same headers accept a short ribbon cable with a ground on alternate conductors, so that one CPU card can be moved onto an extender card for probing.
-- The bridge has no headers of its own. For bring-up, a four-card version of the bridge also joins the breakout card in the next slot, which brings every bridge signal out ([Bring-Up §3](./04-bring-up.md#3-breakout-card)).
+- The CPU bridge is a second card-edge connector in every slot, beside the system connector, and its lines are bussed across every slot ([Backplane §4](./02-backplane.md#4-connector)).
+- The bridge is for CPU use only. The CPU cards connect to it, and so may a card that serves the CPU, such as a riser or a debug card. Every other card has no contacts there.
+- For bring-up, the breakout card connects to the bridge like a CPU card, which brings every bridge signal out ([Bring-Up §3](./04-bring-up.md#3-breakout-card)).
+- An extender card carries both connectors, so a CPU card on an extender keeps its bridge connection.
 - Each bridge crossing is held to the 5 ns crossing limit of [Timing Architecture §11.4](../09-timing/02-timing-architecture.md#114-timing-budget).
 
-Because the bridge fixes the spacing of the CPU cards, the CPU occupies any three adjacent slots. No slot is reserved for it.
+Because every slot has the bridge, the CPU cards may occupy any slots. No slot is reserved for them.
 
 ---
 
@@ -86,13 +86,25 @@ Four DIP switches on the timing and control card control the shadow copy ([Shado
 
 - The validate switch is read once per copy, on the rising edge of the synchronized supervisor reset that starts it. Changing it while the machine runs has no effect until the next power-on reset.
 - The debug select switches are synchronized to TCLK, so they may change at any time, including while the machine runs. The header then shows the selected pair's live data.
+- A closed switch reads as 1. Switches 1–3 are `CTRL_DBG_SEL[0]` to `CTRL_DBG_SEL[2]`, and switch 4 is validate.
+
+| `CTRL_DBG_SEL[2:0]` | Pair on the analyzer header |
+|---|---|
+| 0 | timing ROM |
+| 1 | mapping ROM |
+| 2 | sequencer slice |
+| 3 | datapath slice, bits 0–7 |
+| 4 | datapath slice, bits 8–15 |
+| 5 | datapath slice, bits 16–23 |
+| 6 | datapath slice, bits 24–31 |
+| 7 | datapath slice, bits 32–39 |
 
 ---
 
 ## 7. Not Yet Defined
 
 - The power-on reset circuit and its supply supervisor
-- The signal assignment of the CPU bridge headers
-- The debug select code of each EEPROM/SRAM pair, and the analyzer header's pinout
+- The CPU bridge's pinout
+- The analyzer header's pinout
 - Which controller cards, if any, are combined
 - The front panel, and an optional debugging panel ([Card Construction §6](./03-card-construction.md#6-observability))

@@ -11,7 +11,7 @@ Which signals the backplane carries, and who may drive them, are defined in [Sig
 ## 2. Overview
 
 - Every slot is wired identically. Any card works in any slot, and moving a card changes nothing about how it behaves.
-- Cards plug into card-edge connectors.
+- Cards plug into card-edge connectors. Each slot has two: the system connector, and the CPU bridge connector, which only the CPU uses ([Packaging §4](./01-packaging.md#4-cpu-bridge)).
 - Each card presents one load on each backplane line.
 - Terminations, pull-ups, and the power feed are on the backplane, not on a card.
 - The backplane has no headers. For bring-up, a breakout card in any slot brings every line out ([Bring-Up §3](./04-bring-up.md#3-breakout-card)).
@@ -38,7 +38,7 @@ The machine needs seven cards (three CPU, memory, console serial, paper tape, di
 
 ### 3.3 Slot Pitch
 
-The slot pitch is set by the tallest assembly on any card that can sit between two others: a socketed adapter, a ZIF socket, or the CPU bridge header ([Card Construction §4](./03-card-construction.md#4-components-and-sockets)).
+The slot pitch is set by the tallest assembly on any card that can sit between two others: a socketed adapter or a ZIF socket ([Card Construction §4](./03-card-construction.md#4-components-and-sockets)).
 
 The end slot that the component sides face has no card in front of it, so a card there may be taller. A card with taller parts, such as a timing and control card with ZIF sockets for the control-store EEPROMs, goes in that slot without widening the pitch. The slot is wired like every other; only its clearance differs.
 
@@ -56,6 +56,14 @@ The end slot that the component sides face has no card in front of it, so a card
 - The connector's key is off-center, so a card cannot be inserted reversed.
 
 The backplane signals ([Signal Classes](../05-buses-and-signals/00-signal-classes.md)) number about 95. With grounds and power they need about 140 contacts, which leaves spares among the 164.
+
+### 4.1 CPU Bridge Connector
+
+- Each slot has a second 164-position PCIe x16 card-edge connector, in line with the system connector, for the CPU bridge ([Packaging §4](./01-packaging.md#4-cpu-bridge)).
+- Its lines are bussed across every slot, so every slot stays identical.
+- It carries only the CPU's internal signals ([Class E](../05-buses-and-signals/05-class-e-internal.md)) and their grounds. No system signal is on it, and no Class E signal is on the system connector.
+- Only the CPU, and cards that serve it, connect to it. Every other card has no contacts there.
+- Grounds alternate with signals, as on the system connector.
 
 ---
 
@@ -91,7 +99,8 @@ Placing terminations and pull-ups on the backplane keeps every slot equal: no ca
 
 ## 8. Not Yet Defined
 
-- The pinout
+- The pinout of each connector
+- How the CPU bridge lines are terminated, given that they run the length of the backplane
 - The slot count and slot pitch
 - Rails another card needs beyond 5 V and ±12 V, and where they are generated
 - How the memory card learns that power is not good, so that it blocks writes while power rises and falls: `/SUPV_RST` carried on the backplane, or a voltage detector on the memory card

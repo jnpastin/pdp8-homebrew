@@ -7,6 +7,7 @@ without one.
 from __future__ import annotations
 
 import io
+import re
 import sys
 import unittest
 from contextlib import redirect_stdout
@@ -39,6 +40,39 @@ class Budget(unittest.TestCase):
 
     def test_one_worse_assumption_still_fits(self):
         self.assertEqual(self.run_budget("--crossing", "10")[0], 0)
+
+    def test_a_10_ns_crossing_fits_only_statistically(self):
+        status, out = self.run_budget("--crossing", "10")
+        self.assertEqual(status, 0)
+        over = re.search(r"0 failing \((\d+) over the stacked maximum, (\d+) of them passing statistically\)", out)
+        self.assertIsNotNone(over)
+        self.assertGreater(int(over.group(1)), 0)
+        self.assertEqual(over.group(1), over.group(2))
+        self.assertNotRegex(out, r"\| fails \|")
+
+    def test_global_fraction_1_is_the_stacked_maximum(self):
+        T.configure(global_fraction=1.0)
+        try:
+            rows, _ = T.budget(T.PULL_STRONG, True)
+            rows += T.edge_checks()
+            for r in rows:                              # the statistical figure is read at G = 1
+                self.assertAlmostEqual(r.stat_margin, r.margin, places=6, msg=r.path)
+        finally:
+            T.configure()
+
+    def test_statistical_figure_never_exceeds_the_stacked_maximum(self):
+        rows, _ = T.budget(T.PULL_STRONG, True)
+        rows += T.edge_checks()
+        for r in rows:
+            self.assertGreaterEqual(r.stat_margin, r.margin - 1e-9, r.path)
+            if not r.statistical:
+                self.assertEqual(r.stat_margin, r.margin, r.path)
+
+    def test_one_part_alone_is_at_its_maximum(self):
+        self.assertAlmostEqual(T.stat(T.COUNT), T.wc(T.COUNT))
+        self.assertAlmostEqual(T.stat(3 * T.GATE), 3 * T.wc(T.GATE))    # one package type: correlated
+        two = T.COUNT + T.EQ
+        self.assertLess(T.stat(two), T.wc(two))
 
     def test_all_three_worse_assumptions_fail(self):
         status, _ = self.run_budget("--oc-load", "300", "--crossing", "10", "--driver-slack", "2")

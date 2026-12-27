@@ -534,6 +534,26 @@
       "Copy Control"
     ],
     [
+      "40185fba-4f4b-4e0e-9f89-050e93afd686",
+      "Debug"
+    ],
+    [
+      "b3ad44a3-4476-4067-9fda-ca297161e561",
+      "Control Debug Mux"
+    ],
+    [
+      "304d875b-ff80-4318-b832-b9c66b57658e",
+      "External Interfaces"
+    ],
+    [
+      "f2c832bd-388e-488c-9593-bbfa5d944a4e",
+      "Backplane"
+    ],
+    [
+      "e4f35b37-4b15-4c17-81c7-924a4dccf368",
+      "CPU Backplane"
+    ],
+    [
       "a51751f3-c9e5-458f-b984-85bed4028188",
       "Control"
     ],

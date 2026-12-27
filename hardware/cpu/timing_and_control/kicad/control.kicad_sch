@@ -5,7 +5,7 @@
 	(uuid "9886e45b-b1ef-418f-9476-e79773f20d8b")
 	(paper "USLetter")
 	(title_block
-		(title "PDP-8/JNP - Timing and Control")
+		(title "PDP-8/JNP - Timing & Control")
 		(rev "1.0")
 		(company "Jeremy Pastin")
 	)
@@ -480,7 +480,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
-					(page "18")
+					(page "23")
 				)
 			)
 		)
@@ -652,7 +652,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
-					(page "20")
+					(page "25")
 				)
 			)
 		)
@@ -774,7 +774,7 @@
 		(instances
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/a51751f3-c9e5-458f-b984-85bed4028188"
-					(page "19")
+					(page "24")
 				)
 			)
 		)
