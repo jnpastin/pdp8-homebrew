@@ -7181,12 +7181,6 @@
 		)
 	)
 	(junction
-		(at 74.93 143.51)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0054f908-72fd-43f5-937c-edc2ee809ee1")
-	)
-	(junction
 		(at 74.93 146.05)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7323,12 +7317,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e01a6b18-18c8-4ec8-86a1-e19ae33685ab")
-	)
-	(junction
-		(at 74.93 148.59)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e5c33f48-f4aa-4f16-add9-932a889f0bdc")
 	)
 	(junction
 		(at 74.93 163.83)
@@ -7470,7 +7458,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 148.59) (xy 74.93 158.75)
+			(xy 74.93 146.05) (xy 74.93 158.75)
 		)
 		(stroke
 			(width 0)
@@ -7620,16 +7608,6 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 146.05) (xy 74.93 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61017a93-5467-4878-8568-b094d1b7c698")
-	)
-	(wire
-		(pts
 			(xy 111.76 83.82) (xy 123.19 83.82)
 		)
 		(stroke
@@ -7687,16 +7665,6 @@
 			(type default)
 		)
 		(uuid "9dca3fb5-8485-44aa-bda3-9be731d0baca")
-	)
-	(wire
-		(pts
-			(xy 74.93 143.51) (xy 74.93 146.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f84befb-be92-4347-a480-43bef13c4db4")
 	)
 	(wire
 		(pts
@@ -7760,7 +7728,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 134.62) (xy 74.93 143.51)
+			(xy 74.93 134.62) (xy 74.93 146.05)
 		)
 		(stroke
 			(width 0)
@@ -8528,110 +8496,6 @@
 			(project "timing_and_control"
 				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/4c5a0d6c-6acd-48ea-9654-77bd4c97d110/2cb6851f-43c8-461c-be7e-6ff6b521798a"
 					(reference "#PWR0403")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "74xx:74ACT08")
-		(at 82.55 146.05 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "44964acd-63e2-40a2-976f-781cbd52b94a")
-		(property "Reference" "U6"
-			(at 82.5417 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74ACT08"
-			(at 82.5417 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 82.55 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd74act08.pdf"
-			(at 82.55 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Quad And2"
-			(at 82.55 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "4"
-			(uuid "d0a613a3-7442-440c-b042-6697a1ffed00")
-		)
-		(pin "2"
-			(uuid "1988d434-4fef-4e07-bd91-19c3338d1248")
-		)
-		(pin "1"
-			(uuid "71b2bcbd-901a-4c9a-ada7-6837d9f5f462")
-		)
-		(pin "3"
-			(uuid "7195e099-0487-41a4-80eb-9fa176b10551")
-		)
-		(pin "5"
-			(uuid "bb090176-eee1-445d-8a7c-fbab42677a67")
-		)
-		(pin "6"
-			(uuid "1d47e31b-464d-4f05-b65b-1bce52ae688c")
-		)
-		(pin "9"
-			(uuid "f76d2132-1c36-4e4d-a610-02c6107fdb85")
-		)
-		(pin "10"
-			(uuid "4a99b800-6bfb-4abb-8ca9-d11331bce1da")
-		)
-		(pin "8"
-			(uuid "c85fad35-96d9-4faf-bc09-ba0552c97db2")
-		)
-		(pin "12"
-			(uuid "5d1fd27c-10e3-481e-a0e4-7ceb20459662")
-		)
-		(pin "13"
-			(uuid "88d7094c-a86f-4fbc-83e8-10ff6406fab5")
-		)
-		(pin "11"
-			(uuid "cd8f7643-302b-478d-8c95-67642e9edcf5")
-		)
-		(pin "14"
-			(uuid "3370c3a9-4b72-4856-9b0e-1336a5ef53b7")
-		)
-		(pin "7"
-			(uuid "1feb18f8-8ec4-4123-b222-e3d7ac8b0cc7")
-		)
-		(instances
-			(project "timing_and_control"
-				(path "/7ed87add-6837-4e80-98e7-4c5be0b7c322/4c5a0d6c-6acd-48ea-9654-77bd4c97d110/2cb6851f-43c8-461c-be7e-6ff6b521798a"
-					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -9665,46 +9529,46 @@
 			)
 		)
 		(pin "1"
-			(uuid "91b1d995-d861-43c3-9edc-9b014d122d69")
+			(uuid "91b1d995-d861-43c3-9edc-9b014d122d6a")
 		)
 		(pin "2"
-			(uuid "b36aa6a3-18e0-44be-a0d9-9cb949e436fd")
+			(uuid "b36aa6a3-18e0-44be-a0d9-9cb949e436fe")
 		)
 		(pin "13"
-			(uuid "be166312-8cab-451b-b584-225f51af231b")
+			(uuid "be166312-8cab-451b-b584-225f51af231c")
 		)
 		(pin "12"
-			(uuid "957c33cf-c379-4066-8f56-48112522eb9c")
+			(uuid "957c33cf-c379-4066-8f56-48112522eb9d")
 		)
 		(pin "3"
-			(uuid "981d1203-23cc-494f-adda-41e9c32f99eb")
+			(uuid "981d1203-23cc-494f-adda-41e9c32f99ec")
 		)
 		(pin "4"
-			(uuid "91720851-13a9-4009-bd32-0394c045674d")
+			(uuid "91720851-13a9-4009-bd32-0394c045674e")
 		)
 		(pin "5"
-			(uuid "7cbdb5ea-fe78-4ce4-8a9b-d94c2e04dbb5")
+			(uuid "7cbdb5ea-fe78-4ce4-8a9b-d94c2e04dbb6")
 		)
 		(pin "6"
-			(uuid "65603810-ab33-4a4b-aeaf-09098434bc86")
+			(uuid "65603810-ab33-4a4b-aeaf-09098434bc87")
 		)
 		(pin "9"
-			(uuid "0e50cb66-3ca1-4356-ad43-88ce9fa8cfeb")
+			(uuid "0e50cb66-3ca1-4356-ad43-88ce9fa8cfec")
 		)
 		(pin "10"
-			(uuid "5f5b7397-611a-4436-a3fa-55fcb68bbcae")
+			(uuid "5f5b7397-611a-4436-a3fa-55fcb68bbcaf")
 		)
 		(pin "11"
-			(uuid "13055e8d-b8dd-4d00-9d31-ae70a259df17")
+			(uuid "13055e8d-b8dd-4d00-9d31-ae70a259df18")
 		)
 		(pin "8"
-			(uuid "0ec2d3e6-419d-4540-8417-cb293d901866")
+			(uuid "0ec2d3e6-419d-4540-8417-cb293d901867")
 		)
 		(pin "14"
-			(uuid "91474821-7a7d-4ff9-b431-ba5e65b7e5a3")
+			(uuid "91474821-7a7d-4ff9-b431-ba5e65b7e5a4")
 		)
 		(pin "7"
-			(uuid "e8dce519-a54b-4031-a563-eb469bb039eb")
+			(uuid "e8dce519-a54b-4031-a563-eb469bb039ec")
 		)
 		(instances
 			(project "timing_and_control"

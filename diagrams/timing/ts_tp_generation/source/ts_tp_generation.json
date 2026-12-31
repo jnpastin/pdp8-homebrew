@@ -1,0 +1,31 @@
+{signal: [
+  {name: 'TCLK', wave: 'p........'},
+  {},
+  ['One-Step TP (setup length 5)',
+   {name: 'TSTEP',          wave: '=========', data: ['last', '1', '2', '3', '4', '5', '6', '1', '2']},
+   {name: 'TS',             wave: '==.....=.', data: ['TSn-1', 'TSn', 'TSn+1']},
+   {name: '<o>TSEQ_CNT3</o>',   wave: '1..01....'},
+   {name: 'CW_VALID',       wave: '10..1..0.'},
+   {name: '<o>TS_SETTLED</o>',  wave: '1....01..'},
+   {name: 'TP',             wave: '10....10.'},
+   {name: '<o>WR_PULSE</o>',    wave: '1........'},
+   {name: '<o>TP_LAST_STEP</o>', wave: '01....01.'},
+   {name: 'TS_COUNT_CLK',   wave: '01....01.'}
+  ],
+  {},
+  ['Two-Step TP (setup length 5)',
+   {name: 'TSTEP',          wave: '=========', data: ['last', '1', '2', '3', '4', '5', '6', '7', '1']},
+   {name: 'TS',             wave: '==......=', data: ['TSn-1', 'TSn', 'TSn+1']},
+   {name: '<o>TSEQ_CNT3</o>',   wave: '1..01....'},
+   {name: 'CW_VALID',       wave: '10..1...0'},
+   {name: '<o>TS_SETTLED</o>',  wave: '1....01..'},
+   {name: 'TP',             wave: '10....1.0'},
+   {name: '<o>WR_PULSE</o>',    wave: '1.....01.'},
+   {name: '<o>TP_LAST_STEP</o>', wave: '01.....01'},
+   {name: 'TS_COUNT_CLK',   wave: '01....0.1'}
+  ]
+ ],
+ config: {hscale: 2},
+ head: {text: 'TS & TP Generation (runtime)', tick: 0},
+ foot: {text: 'TS with setup length = 5 shown.  Registered outputs change on the TCLK edge that ends a step.'}
+}

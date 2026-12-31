@@ -39,15 +39,15 @@ Sockets let any DIP be replaced or moved between cards during bring-up, and let 
 ## 5. Decoupling
 
 - Every chip has a 0.1 µF capacitor placed tight against its power pins, unless the manufacturer's datasheet specifies a different value.
-- Every card has bulk capacitance where power enters it: at least 4,700 µF per amp of the card's 5 V current, sized when the card's design is complete.
+- Every card has bulk capacitance where power enters it: at least 4,800 µF per amp of the card's 5 V current, sized when the card's design is complete.
 
 DIP packages put power and ground on corner pins with long leads, so fast outputs switching together, such as a 12-bit register or bus driver, move the chip's internal ground. Close decoupling is the first defense against this ground bounce. Small series resistors on bus-driver outputs are the second, where a card needs them.
 
 ### 5.1 Bulk Capacitance
 
-The bulk capacitance holds the 5 V rail up long enough for the supply supervisor to assert the power-on reset before the logic leaves its operating range. When the supply stops delivering current, the rail falls at I / C. The supervisor trips at 4.75 V and the parts are specified down to 4.5 V. Allowing for voltage drop across the backplane and for trim error leaves 0.2 V. The supervisor's worst-case response is ~0.45 ms ([Supply Supervisor §3.2.3](../../hardware/cpu/timing_and_control/theory/supply_supervisor.md#323-voltage-droop)). With a margin of 2, the rail must take at least 0.9 ms to fall 0.2 V:
+The bulk capacitance holds the 5 V rail up long enough for the supply supervisor to assert the power-on reset before the logic leaves its operating range. When the supply stops delivering current, the rail falls at I / C. The supervisor trips at 4.75 V and the parts are specified down to 4.5 V. Allowing for voltage drop across the backplane and for trim error leaves 0.2 V. The supervisor's worst-case response is ~0.48 ms ([Power On Reset §3.1.2.2](../../hardware/cpu/timing_and_control/theory/12_power_on_reset.md#3122-response-to-a-droop)). With a margin of 2, the rail must take at least 0.96 ms to fall 0.2 V:
 
-C / I ≥ 0.9 ms / 0.2 V ≈ 4,700 µF/A
+C / I ≥ 0.96 ms / 0.2 V ≈ 4,800 µF/A
 
 Because every card carries capacitance in proportion to its own current, the whole machine has the same ratio whichever cards are installed. The supply's own output capacitance adds to the margin and is not counted.
 

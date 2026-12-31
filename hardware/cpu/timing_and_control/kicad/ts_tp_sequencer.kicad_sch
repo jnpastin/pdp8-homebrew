@@ -3617,6 +3617,12 @@
 		(uuid "8eb90bcf-ad61-44fc-a9be-114775334f9a")
 	)
 	(junction
+		(at 205.74 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "90fe3f03-94a6-4c96-9ed5-8071f61c890d")
+	)
+	(junction
 		(at 121.92 52.07)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4050,6 +4056,16 @@
 			(type default)
 		)
 		(uuid "22b7dbcc-582e-41c7-8263-0ba5ef2a7a21")
+	)
+	(bus
+		(pts
+			(xy 189.23 53.34) (xy 205.74 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27b138ec-06e9-41ac-b926-f4ac53b7ef8d")
 	)
 	(wire
 		(pts
@@ -4681,6 +4697,16 @@
 		)
 		(uuid "89528b48-8f4a-4059-b5e9-714e310bcdea")
 	)
+	(bus
+		(pts
+			(xy 205.74 53.34) (xy 205.74 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89ddecc2-606f-4ee0-ae49-4b1a48bb6e59")
+	)
 	(wire
 		(pts
 			(xy 99.06 135.89) (xy 114.3 135.89)
@@ -5093,7 +5119,7 @@
 	)
 	(bus
 		(pts
-			(xy 205.74 52.07) (xy 205.74 54.61)
+			(xy 205.74 52.07) (xy 205.74 53.34)
 		)
 		(stroke
 			(width 0)
@@ -5411,6 +5437,16 @@
 		)
 		(uuid "9ea1386c-e76a-48a3-9cf5-10a45cfbc37d")
 	)
+	(label "TS_CODE_[0..1]"
+		(at 189.23 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a89366d0-244c-4f8c-ba8a-a834a8c3e6fd")
+	)
 	(label "TSTEP_2"
 		(at 41.91 135.89 0)
 		(effects
@@ -5591,7 +5627,7 @@
 		(uuid "72384fed-edcd-497b-9827-248c70e9f13d")
 	)
 	(hierarchical_label "TS_COUNT_CLK"
-		(shape output)
+		(shape input)
 		(at 129.54 67.31 180)
 		(effects
 			(font
@@ -5688,17 +5724,6 @@
 			(justify left)
 		)
 		(uuid "e5ac9068-dee1-4486-a132-249219b9d14d")
-	)
-	(hierarchical_label "TS_CODE_[0..1]"
-		(shape input)
-		(at 205.74 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "fb49dd35-9f90-40f6-87db-1c3cd16228ec")
 	)
 	(symbol
 		(lib_id "power:+5V")
