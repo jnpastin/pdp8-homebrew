@@ -1,0 +1,20 @@
+{signal: [
+  {name: 'TCLK', wave: 'p...........'},
+  {},
+  ['Console Transaction',
+   {name: 'RUN',            wave: '0...........'},
+   {name: 'FP_CMD_CAPT',    wave: '0.1..................0..', period: 0.5},
+   {name: 'FP_TSTEP',       wave: '============', data: ['1', '1', '2', '3', '4', '5', '6', '7', '8', '9', '1', '1']},
+   {name: '<o>FP_SEQ_CNT3</o>',  wave: '1..01.......'},
+   {name: 'CW_VALID',       wave: '0...1.....0.'},
+   {name: 'FP_TS_SETTLED',  wave: '0......10...'},
+   {name: 'TP (TP_FP)',     wave: '0.......1.0.'},
+   {name: '<o>WR_PULSE</o>',     wave: '1.......01..'},
+   {name: '<o>TP_LAST_STEP</o>', wave: '1........01.'},
+   {name: 'FP_CMD_DONE',    wave: '0.........10'}
+  ]
+ ],
+ config: {hscale: 2},
+ head: {text: 'Console Transaction', tick: 0},
+ foot: {text: 'Setup length is always 7, TP_FP is always two steps'}
+}

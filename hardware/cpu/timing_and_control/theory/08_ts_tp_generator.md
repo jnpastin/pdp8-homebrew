@@ -48,7 +48,7 @@ Sub-sheets:
 
 A TSTEP is one TCLK period, 50ns ([Terminology §3.1](../../../../docs/09-timing/01-terminology.md#31-timing-step-tstep)). Every flip-flop on this sheet is clocked by a buffered TCLK (TCLK_A_Y4 or TCLK_A_Y5), so each output changes only on a TCLK rising edge and cannot glitch. In the truth tables below, an output column gives the value the flip-flop takes on the edge that ends the step in that row.
 
-The diagram below shows one runtime TS with each TP width. Both use a setup length of 5. They are identical through step 5 and differ only in the TP.
+The diagram below shows one runtime TS with each TP width. Both use a setup length of 5. They are identical through step 5 and differ only in the TP. DB_VALID is generated on the [TS & TP Sequencer](09_ts_tp_sequencer.md#33-step-decode) and is shown for comparison with CW_VALID.
 
 ![TS & TP generation, runtime](../../../../diagrams/timing/ts_tp_generation/export/ts_tp_generation.png)
 
